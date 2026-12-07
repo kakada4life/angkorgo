@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../data/auth_repository.dart';
 import '../../data/profile_repository.dart';
+import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/locale_controller.dart';
 import '../../theme/theme_controller.dart';
 import '../../widgets/host/dash_widgets.dart';
 
@@ -24,6 +26,9 @@ class _HostSettingsPageState extends State<HostSettingsPage> {
   final _pass2 = TextEditingController();
   bool _savingProfile = false;
   bool _savingPass = false;
+
+  /// Translated text for the current language.
+  AppLocalizations get _l => AppLocalizations.of(context);
 
   @override
   void initState() {
@@ -48,7 +53,7 @@ class _HostSettingsPageState extends State<HostSettingsPage> {
     setState(() => _savingProfile = true);
     try {
       await ProfileRepository.update(fullName: _name.text, phone: _phone.text);
-      if (mounted) showDashMessage(context, 'Profile saved.');
+      if (mounted) showDashMessage(context, _l.profileSaved);
     } catch (e) {
       if (mounted) showDashMessage(context, e);
     } finally {
@@ -58,11 +63,11 @@ class _HostSettingsPageState extends State<HostSettingsPage> {
 
   Future<void> _savePassword() async {
     if (_pass.text.length < 6) {
-      showDashMessage(context, 'Password needs at least 6 characters.');
+      showDashMessage(context, _l.passwordTooShort);
       return;
     }
     if (_pass.text != _pass2.text) {
-      showDashMessage(context, 'The two passwords are not the same.');
+      showDashMessage(context, _l.passwordsDontMatch);
       return;
     }
     setState(() => _savingPass = true);
@@ -70,7 +75,7 @@ class _HostSettingsPageState extends State<HostSettingsPage> {
       await ProfileRepository.changePassword(_pass.text);
       _pass.clear();
       _pass2.clear();
-      if (mounted) showDashMessage(context, 'Password updated.');
+      if (mounted) showDashMessage(context, _l.passwordUpdated);
     } catch (e) {
       if (mounted) showDashMessage(context, e);
     } finally {
@@ -84,21 +89,18 @@ class _HostSettingsPageState extends State<HostSettingsPage> {
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setDialog) => AlertDialog(
-          title: const Text('Delete your account?'),
+          title: Text(_l.deleteAccountQuestion),
           content: SizedBox(
             width: 440,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'Your profile, all your listings, their photos, bookings and '
-                  'reviews will be deleted forever. This cannot be undone.',
-                ),
+                Text(_l.deleteAccountWarning),
                 const SizedBox(height: 16),
                 DashField(
                   controller: confirm,
-                  label: 'Type DELETE to confirm',
+                  label: _l.typeDeleteToConfirm,
                   onChanged: (_) => setDialog(() {}),
                 ),
               ],
@@ -107,7 +109,7 @@ class _HostSettingsPageState extends State<HostSettingsPage> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Cancel'),
+              child: Text(_l.cancel),
             ),
             TextButton(
               style: TextButton.styleFrom(
@@ -116,7 +118,7 @@ class _HostSettingsPageState extends State<HostSettingsPage> {
               onPressed: confirm.text.trim() == 'DELETE'
                   ? () => Navigator.pop(context, true)
                   : null,
-              child: const Text('Delete forever'),
+              child: Text(_l.deleteForever),
             ),
           ],
         ),
@@ -131,35 +133,53 @@ class _HostSettingsPageState extends State<HostSettingsPage> {
     }
   }
 
+  static final _segmentStyle = SegmentedButton.styleFrom(
+    selectedBackgroundColor: AppColors.saffron400,
+    selectedForegroundColor: Colors.white,
+    side: const BorderSide(color: AppColors.saffron400),
+  );
+
+  Widget _smallLabel(String text, Color ink) => Padding(
+    padding: const EdgeInsets.only(bottom: 8),
+    child: Text(
+      text,
+      style: GoogleFonts.workSans(
+        fontSize: 13,
+        fontWeight: FontWeight.w600,
+        color: ink,
+      ),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final email = AuthRepository.currentEmail ?? '';
     final ink = dashInk(context);
 
     final profile = DashCard(
-      title: 'Profile',
+      title: _l.profile,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Travelers see your name on your listings and review replies.',
+            _l.hostProfileHint,
             style: GoogleFonts.workSans(
               fontSize: 13,
               color: ink.withValues(alpha: 0.7),
             ),
           ),
           const SizedBox(height: 16),
-          DashField(controller: _name, label: 'Name or business name'),
+          DashField(controller: _name, label: _l.nameOrBusiness),
           const SizedBox(height: 14),
           DashField(
             controller: _phone,
-            label: 'Phone',
+            label: _l.phone,
             hint: '+855 12 000 000',
             keyboard: TextInputType.phone,
           ),
           const SizedBox(height: 14),
           Text(
-            'Email: $email',
+            _l.emailLabel(email),
             style: GoogleFonts.workSans(
               fontSize: 13,
               color: ink.withValues(alpha: 0.7),
@@ -167,7 +187,7 @@ class _HostSettingsPageState extends State<HostSettingsPage> {
           ),
           const SizedBox(height: 16),
           DashButton(
-            label: 'Save profile',
+            label: _l.saveProfile,
             busy: _savingProfile,
             onPressed: _saveProfile,
           ),
@@ -176,25 +196,25 @@ class _HostSettingsPageState extends State<HostSettingsPage> {
     );
 
     final password = DashCard(
-      title: 'Update password',
+      title: _l.updatePassword,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           DashField(
             controller: _pass,
-            label: 'New password',
+            label: _l.newPassword,
             obscure: true,
-            helper: 'At least 6 characters.',
+            helper: _l.passwordHelper,
           ),
           const SizedBox(height: 14),
           DashField(
             controller: _pass2,
-            label: 'Repeat new password',
+            label: _l.repeatNewPassword,
             obscure: true,
           ),
           const SizedBox(height: 16),
           DashButton(
-            label: 'Update password',
+            label: _l.updatePassword,
             busy: _savingPass,
             onPressed: _savePassword,
           ),
@@ -203,36 +223,50 @@ class _HostSettingsPageState extends State<HostSettingsPage> {
     );
 
     final appearance = DashCard(
-      title: 'Appearance',
-      child: ValueListenableBuilder<ThemeMode>(
-        valueListenable: themeController,
-        builder: (context, mode, _) => SegmentedButton<ThemeMode>(
-          showSelectedIcon: false,
-          segments: const [
-            ButtonSegment(
-              value: ThemeMode.system,
-              icon: Icon(Icons.computer, size: 18),
-              label: Text('System'),
+      title: _l.appearance,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _smallLabel(_l.theme, ink),
+          ValueListenableBuilder<ThemeMode>(
+            valueListenable: themeController,
+            builder: (context, mode, _) => SegmentedButton<ThemeMode>(
+              showSelectedIcon: false,
+              segments: [
+                ButtonSegment(
+                  value: ThemeMode.system,
+                  icon: const Icon(Icons.computer, size: 18),
+                  label: Text(_l.themeSystem),
+                ),
+                ButtonSegment(
+                  value: ThemeMode.light,
+                  icon: const Icon(Icons.light_mode_outlined, size: 18),
+                  label: Text(_l.themeLight),
+                ),
+                ButtonSegment(
+                  value: ThemeMode.dark,
+                  icon: const Icon(Icons.dark_mode_outlined, size: 18),
+                  label: Text(_l.themeDark),
+                ),
+              ],
+              selected: {mode},
+              onSelectionChanged: (s) => themeController.value = s.first,
+              style: _segmentStyle,
             ),
-            ButtonSegment(
-              value: ThemeMode.light,
-              icon: Icon(Icons.light_mode_outlined, size: 18),
-              label: Text('Light'),
-            ),
-            ButtonSegment(
-              value: ThemeMode.dark,
-              icon: Icon(Icons.dark_mode_outlined, size: 18),
-              label: Text('Dark'),
-            ),
-          ],
-          selected: {mode},
-          onSelectionChanged: (s) => themeController.value = s.first,
-          style: SegmentedButton.styleFrom(
-            selectedBackgroundColor: AppColors.saffron400,
-            selectedForegroundColor: Colors.white,
-            side: const BorderSide(color: AppColors.saffron400),
           ),
-        ),
+          const SizedBox(height: 16),
+          _smallLabel(_l.language, ink),
+          SegmentedButton<String>(
+            showSelectedIcon: false,
+            segments: [
+              for (final e in LocaleController.languages.entries)
+                ButtonSegment(value: e.key, label: Text(e.value)),
+            ],
+            selected: {Localizations.localeOf(context).languageCode},
+            onSelectionChanged: (s) => LocaleController.set(Locale(s.first)),
+            style: _segmentStyle,
+          ),
+        ],
       ),
     );
 
@@ -248,7 +282,7 @@ class _HostSettingsPageState extends State<HostSettingsPage> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Delete account',
+            _l.deleteAccount,
             style: GoogleFonts.fraunces(
               fontSize: 18,
               fontWeight: FontWeight.w600,
@@ -257,12 +291,12 @@ class _HostSettingsPageState extends State<HostSettingsPage> {
           ),
           const SizedBox(height: 6),
           Text(
-            'Permanently remove your account and all your listings.',
+            _l.deleteAccountHint,
             style: GoogleFonts.workSans(fontSize: 13, color: ink),
           ),
           const SizedBox(height: 14),
           DashButton(
-            label: 'Delete my account',
+            label: _l.deleteMyAccount,
             icon: Icons.delete_forever_outlined,
             outlined: true,
             danger: true,
@@ -275,7 +309,7 @@ class _HostSettingsPageState extends State<HostSettingsPage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const DashPageHeader(title: 'Settings'),
+        DashPageHeader(title: _l.settings),
         LayoutBuilder(
           builder: (context, c) {
             const gap = SizedBox(height: 16, width: 16);

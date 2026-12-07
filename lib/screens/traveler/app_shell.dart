@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
 import 'home_screen.dart';
 import 'category_screen.dart';
@@ -23,15 +24,16 @@ class _AppShellState extends State<AppShell> {
   // background/padding logic; the category screens are full Scaffolds
   // themselves for simplicity, swapped in directly.
   Widget _bodyFor(int i) {
+    final l = AppLocalizations.of(context);
     switch (i) {
       case 0:
         return const Scaffold(body: HomeScreen());
       case 1:
-        return const CategoryScreen(title: 'See', category: 'see');
+        return CategoryScreen(title: l.navSee, category: 'see');
       case 2:
-        return const CategoryScreen(title: 'Eat', category: 'eat');
+        return CategoryScreen(title: l.navEat, category: 'eat');
       case 3:
-        return const CategoryScreen(title: 'Do', category: 'do');
+        return CategoryScreen(title: l.navDo, category: 'do');
       default:
         // Rebuilt each time the tab is tapped so new bookings show up.
         return MyTripScreen(key: ValueKey(_tripRefreshKey));
@@ -40,6 +42,7 @@ class _AppShellState extends State<AppShell> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return Scaffold(
       body: IndexedStack(
         index: _index,
@@ -56,27 +59,27 @@ class _AppShellState extends State<AppShell> {
         unselectedItemColor: const Color(0xFFA8998A),
         selectedFontSize: 11,
         unselectedFontSize: 11,
-        items: const [
+        items: [
           BottomNavigationBarItem(
-            icon: Icon(Icons.home_outlined),
-            label: 'Home',
+            icon: const Icon(Icons.home_outlined),
+            label: l.navHome,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.temple_hindu_outlined),
-            label: 'See',
+            icon: const Icon(Icons.temple_hindu_outlined),
+            label: l.navSee,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.restaurant_outlined),
-            label: 'Eat',
+            icon: const Icon(Icons.restaurant_outlined),
+            label: l.navEat,
           ),
           BottomNavigationBarItem(
-            icon: Icon(Icons.hiking_outlined),
-            label: 'Do',
+            icon: const Icon(Icons.hiking_outlined),
+            label: l.navDo,
           ),
           BottomNavigationBarItem(
-            icon: _TripIcon(color: Color(0xFFA8998A)),
-            activeIcon: _TripIcon(color: AppColors.saffron400),
-            label: 'My trip',
+            icon: const _TripIcon(color: Color(0xFFA8998A)),
+            activeIcon: const _TripIcon(color: AppColors.saffron400),
+            label: l.navMyTrip,
           ),
         ],
       ),

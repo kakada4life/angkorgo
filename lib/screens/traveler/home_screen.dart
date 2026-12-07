@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
 import '../../models/place.dart';
 import '../../data/places_repository.dart';
@@ -47,6 +48,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return SafeArea(
       child: Center(
         child: ConstrainedBox(
@@ -77,9 +79,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 const SizedBox(height: _gap),
                 _Padded(
                   child: _PromptCard(
-                    title: 'Not sure where to start?',
-                    subtitle:
-                        'Describe what you want and let AI find it for you',
+                    title: l.homeAiTitle,
+                    subtitle: l.homeAiSubtitle,
                     icon: Icons.auto_awesome_outlined,
                     filled: true,
                     onTap: () => _open(const AiAgentScreen()),
@@ -88,8 +89,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 const SizedBox(height: _gap),
                 _Padded(
                   child: _PromptCard(
-                    title: "What's your mood?",
-                    subtitle: 'City, mountain, sea or countryside',
+                    title: l.homeMoodTitle,
+                    subtitle: l.homeMoodSubtitle,
                     icon: Icons.explore_outlined,
                     filled: false,
                     onTap: () => _open(const MoodScreen()),
@@ -113,7 +114,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         child: Padding(
                           padding: const EdgeInsets.only(top: _section),
                           child: Text(
-                            'Could not load places: ${snap.error}',
+                            l.homeLoadError('${snap.error}'),
                             style: const TextStyle(
                               color: Colors.red,
                               fontSize: 12,
@@ -124,12 +125,10 @@ class _HomeScreenState extends State<HomeScreen> {
                     }
                     final places = snap.data ?? const <Place>[];
                     if (places.isEmpty) {
-                      return const _Padded(
+                      return _Padded(
                         child: Padding(
-                          padding: EdgeInsets.only(top: _section),
-                          child: Text(
-                            'No places yet — add some rows in Supabase.',
-                          ),
+                          padding: const EdgeInsets.only(top: _section),
+                          child: Text(l.homeNoPlaces),
                         ),
                       );
                     }
@@ -143,12 +142,12 @@ class _HomeScreenState extends State<HomeScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         const SizedBox(height: _section),
-                        const _SectionTitle('Popular this week'),
+                        _SectionTitle(l.homePopular),
                         const SizedBox(height: _gap),
                         _PhotoRow(places: popular),
                         if (nearby.isNotEmpty) ...[
                           const SizedBox(height: _section),
-                          const _SectionTitle('Near you'),
+                          _SectionTitle(l.homeNearYou),
                           const SizedBox(height: _gap),
                           _PhotoRow(places: nearby),
                         ],
@@ -187,6 +186,7 @@ class _TopBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return Row(
       children: [
         Text(
@@ -200,7 +200,7 @@ class _TopBar extends StatelessWidget {
         // 44x44 tap area (easy to hit) with the 24px user icon centered.
         IconButton(
           onPressed: onProfile,
-          tooltip: 'Profile & settings',
+          tooltip: l.homeProfileTooltip,
           icon: const Icon(Icons.person_outline, size: 26),
         ),
       ],
@@ -215,8 +215,9 @@ class _Headline extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return Text(
-      'Where shall we wander today?',
+      l.homeHeadline,
       style: GoogleFonts.fraunces(
         fontSize: 28,
         fontWeight: FontWeight.w600,
@@ -252,6 +253,7 @@ class _SearchBarState extends State<_SearchBar> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return SizedBox(
       height: 48,
       child: TextField(
@@ -262,7 +264,7 @@ class _SearchBarState extends State<_SearchBar> {
         decoration: InputDecoration(
           filled: true,
           fillColor: Colors.white,
-          hintText: 'Search temples, food, things to do…',
+          hintText: l.homeSearchHint,
           hintStyle: GoogleFonts.workSans(
             fontSize: 14,
             fontWeight: FontWeight.w300,
@@ -378,6 +380,7 @@ class _FeaturedCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
@@ -399,13 +402,13 @@ class _FeaturedCard extends StatelessWidget {
               borderRadius: BorderRadius.circular(20),
             ),
             child: Text(
-              'Featured this week',
+              l.homeFeaturedBadge,
               style: GoogleFonts.workSans(fontSize: 12, color: Colors.white),
             ),
           ),
           const SizedBox(height: 12),
           Text(
-            'Sunrise over Angkor Wat',
+            l.homeFeaturedTitle,
             style: GoogleFonts.fraunces(
               fontSize: 22,
               fontWeight: FontWeight.w600,
@@ -414,7 +417,7 @@ class _FeaturedCard extends StatelessWidget {
           ),
           const SizedBox(height: 4),
           Text(
-            'Beat the crowds — the best light is before dawn.',
+            l.homeFeaturedSubtitle,
             style: GoogleFonts.workSans(fontSize: 12.5, color: Colors.white),
           ),
           const SizedBox(height: 16),
@@ -432,7 +435,7 @@ class _FeaturedCard extends StatelessWidget {
                 ),
               ),
               child: Text(
-                'Plan the visit',
+                l.homeFeaturedButton,
                 style: GoogleFonts.workSans(
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
@@ -642,6 +645,7 @@ class _PlacesSkeleton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return LayoutBuilder(
       builder: (context, constraints) {
         final w = (constraints.maxWidth - _HomeScreenState._side * 2 - 12) / 2;
@@ -658,7 +662,7 @@ class _PlacesSkeleton extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const SizedBox(height: _HomeScreenState._section),
-            const _SectionTitle('Popular this week'),
+            _SectionTitle(l.homePopular),
             const SizedBox(height: _HomeScreenState._gap),
             row(),
           ],

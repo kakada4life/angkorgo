@@ -4,8 +4,10 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../data/auth_repository.dart';
 import '../../data/profile_repository.dart';
+import '../../l10n/app_localizations.dart';
 import '../../models/profile.dart';
 import '../../theme/app_colors.dart';
+import '../../theme/locale_controller.dart';
 import '../../theme/theme_controller.dart';
 
 /// Settings: profile, account, become a host, appearance, sign out.
@@ -18,6 +20,9 @@ class SettingsScreen extends StatefulWidget {
 
 class _SettingsScreenState extends State<SettingsScreen> {
   static const double _side = 20;
+
+  /// Translated text for the current language.
+  AppLocalizations get _l => AppLocalizations.of(context);
 
   Profile? _profile;
   HostApplication? _application;
@@ -62,7 +67,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
     } on AuthException catch (e) {
       _showMessage(e.message);
     } catch (e) {
-      _showMessage('Something went wrong: $e');
+      _showMessage(_l.somethingWentWrong(e));
     }
     return false;
   }
@@ -73,22 +78,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final name = TextEditingController(text: _profile?.fullName ?? '');
     final phone = TextEditingController(text: _profile?.phone ?? '');
     final saved = await _sheet(
-      title: 'Edit profile',
+      title: _l.editProfile,
       fields: [
-        _SheetField(controller: name, hint: 'Full name'),
+        _SheetField(controller: name, hint: _l.fullName),
         _SheetField(
           controller: phone,
-          hint: 'Phone, e.g. +855 12 000 000',
+          hint: _l.phoneHint,
           keyboard: TextInputType.phone,
         ),
       ],
-      button: 'Save',
+      button: _l.save,
       onSave: () => _run(
         () => ProfileRepository.update(fullName: name.text, phone: phone.text),
       ),
     );
     if (saved) {
-      _showMessage('Profile saved.');
+      _showMessage(_l.profileSaved);
       _load();
     }
   }
@@ -97,29 +102,29 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final pass = TextEditingController();
     final again = TextEditingController();
     final saved = await _sheet(
-      title: 'Change password',
+      title: _l.changePassword,
       fields: [
-        _SheetField(controller: pass, hint: 'New password', obscure: true),
+        _SheetField(controller: pass, hint: _l.newPassword, obscure: true),
         _SheetField(
           controller: again,
-          hint: 'Repeat new password',
+          hint: _l.repeatNewPassword,
           obscure: true,
         ),
       ],
-      button: 'Change password',
+      button: _l.changePassword,
       onSave: () async {
         if (pass.text.length < 6) {
-          _showMessage('Password needs at least 6 characters.');
+          _showMessage(_l.passwordTooShort);
           return false;
         }
         if (pass.text != again.text) {
-          _showMessage('The two passwords are not the same.');
+          _showMessage(_l.passwordsDontMatch);
           return false;
         }
         return _run(() => ProfileRepository.changePassword(pass.text));
       },
     );
-    if (saved) _showMessage('Password changed.');
+    if (saved) _showMessage(_l.passwordChanged);
   }
 
   Future<void> _applyAsHost() async {
@@ -130,34 +135,32 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
     final about = TextEditingController();
     final sent = await _sheet(
-      title: 'Become a host',
-      subtitle:
-          'List your tours, food spots or activities on AngkorGo. '
-          'An admin checks your application, usually within a few days.',
+      title: _l.becomeHost,
+      subtitle: _l.becomeHostIntro,
       fields: [
-        _SheetField(controller: business, hint: 'Business name'),
+        _SheetField(controller: business, hint: _l.businessName),
         _SheetField(
           controller: phone,
-          hint: 'Phone',
+          hint: _l.phone,
           keyboard: TextInputType.phone,
         ),
         _SheetField(
           controller: email,
-          hint: 'Contact email',
+          hint: _l.contactEmail,
           keyboard: TextInputType.emailAddress,
         ),
         _SheetField(
           controller: about,
-          hint: 'What do you offer? (optional)',
+          hint: _l.whatDoYouOffer,
           maxLines: 3,
         ),
       ],
-      button: 'Send application',
+      button: _l.sendApplication,
       onSave: () async {
         if (business.text.trim().isEmpty ||
             phone.text.trim().isEmpty ||
             email.text.trim().isEmpty) {
-          _showMessage('Please fill in business name, phone and email.');
+          _showMessage(_l.fillBusinessFields);
           return false;
         }
         return _run(
@@ -171,7 +174,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       },
     );
     if (sent) {
-      _showMessage('Application sent!');
+      _showMessage(_l.applicationSent);
       _load();
     }
   }
@@ -180,15 +183,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Sign out?'),
+        title: Text(_l.signOutQuestion),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Stay'),
+            child: Text(_l.stay),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Sign out'),
+            child: Text(_l.signOut),
           ),
         ],
       ),
@@ -322,46 +325,48 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   const SizedBox(height: 20),
                   _profileCard(card, ink),
                   const SizedBox(height: 20),
-                  _SectionLabel('Account', ink: ink),
+                  _SectionLabel(_l.account, ink: ink),
                   _Group(
                     color: card,
                     children: [
                       _Row(
                         icon: Icons.person_outline,
-                        title: 'Edit profile',
-                        subtitle: 'Name and phone',
+                        title: _l.editProfile,
+                        subtitle: _l.editProfileSubtitle,
                         onTap: _editProfile,
                       ),
                       _Row(
                         icon: Icons.lock_outline,
-                        title: 'Change password',
+                        title: _l.changePassword,
                         onTap: _changePassword,
                       ),
                     ],
                   ),
                   if (_profile != null && !_profile!.isAdmin) ...[
                     const SizedBox(height: 20),
-                    _SectionLabel('Hosting', ink: ink),
+                    _SectionLabel(_l.hosting, ink: ink),
                     _Group(color: card, children: [_hostRow()]),
                   ],
                   const SizedBox(height: 20),
-                  _SectionLabel('Appearance', ink: ink),
-                  _Group(color: card, children: [_themePicker(ink)]),
+                  _SectionLabel(_l.appearance, ink: ink),
+                  _Group(
+                    color: card,
+                    children: [_themePicker(ink), _languagePicker(ink)],
+                  ),
                   const SizedBox(height: 20),
-                  _SectionLabel('About', ink: ink),
+                  _SectionLabel(_l.about, ink: ink),
                   _Group(
                     color: card,
                     children: [
                       _Row(
                         icon: Icons.info_outline,
-                        title: 'About AngkorGo',
-                        subtitle: 'Version 1.0',
+                        title: _l.aboutAngkorGo,
+                        subtitle: _l.version('1.0'),
                         onTap: () => showAboutDialog(
                           context: context,
                           applicationName: 'AngkorGo',
                           applicationVersion: '1.0',
-                          applicationLegalese:
-                              'A Cambodia travel app made by a university team.',
+                          applicationLegalese: _l.aboutLegalese,
                         ),
                       ),
                     ],
@@ -373,7 +378,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       onPressed: _signOut,
                       icon: const Icon(Icons.logout, size: 18),
                       label: Text(
-                        'Sign out',
+                        _l.signOut,
                         style: GoogleFonts.workSans(
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
@@ -402,7 +407,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
       children: [
         Semantics(
           button: true,
-          label: 'Back',
+          label: _l.back,
           child: InkResponse(
             onTap: () => Navigator.of(context).maybePop(),
             child: Container(
@@ -424,7 +429,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ),
         const SizedBox(width: 16),
         Text(
-          'Settings',
+          _l.settings,
           style: GoogleFonts.fraunces(
             fontSize: 24,
             fontWeight: FontWeight.w600,
@@ -489,7 +494,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: Text(
-                            role[0].toUpperCase() + role.substring(1),
+                            _roleName(role),
                             style: GoogleFonts.workSans(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
@@ -508,27 +513,72 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Widget _hostRow() {
     if (_profile!.isHost) {
-      return const _Row(
+      return _Row(
         icon: Icons.storefront_outlined,
-        title: "You're a host",
-        subtitle: 'Manage listings on the web dashboard (open in Chrome)',
+        title: _l.youreHost,
+        subtitle: _l.youreHostSubtitle,
       );
     }
     final app = _application;
     if (app != null && app.status == 'pending') {
-      return const _Row(
+      return _Row(
         icon: Icons.hourglass_top,
-        title: 'Host application sent',
-        subtitle: 'Waiting for an admin to check it',
+        title: _l.applicationPending,
+        subtitle: _l.applicationPendingSubtitle,
       );
     }
     return _Row(
       icon: Icons.storefront_outlined,
-      title: 'Become a host',
+      title: _l.becomeHost,
       subtitle: app?.status == 'rejected'
-          ? 'Not approved${app!.rejectReason == null ? '' : ': ${app.rejectReason}'} · Tap to apply again'
-          : 'List your own tours, food or activities',
+          ? '${_l.notApproved}${app!.rejectReason == null ? '' : ': ${app.rejectReason}'} · ${_l.tapToApplyAgain}'
+          : _l.becomeHostSubtitle,
       onTap: _applyAsHost,
+    );
+  }
+
+  String _roleName(String role) => switch (role) {
+    'host' => _l.roleHost,
+    'admin' => _l.roleAdmin,
+    _ => _l.roleTraveler,
+  };
+
+  /// Settings → Appearance → Language (English / Khmer / Chinese).
+  Widget _languagePicker(Color ink) {
+    final current = Localizations.localeOf(context).languageCode;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(14, 4, 14, 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            _l.language,
+            style: GoogleFonts.workSans(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: ink,
+            ),
+          ),
+          const SizedBox(height: 10),
+          SizedBox(
+            width: double.infinity,
+            child: SegmentedButton<String>(
+              showSelectedIcon: false,
+              segments: [
+                for (final e in LocaleController.languages.entries)
+                  ButtonSegment(value: e.key, label: Text(e.value)),
+              ],
+              selected: {current},
+              onSelectionChanged: (s) => LocaleController.set(Locale(s.first)),
+              style: SegmentedButton.styleFrom(
+                selectedBackgroundColor: AppColors.saffron400,
+                selectedForegroundColor: Colors.white,
+                side: const BorderSide(color: AppColors.saffron400),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -541,7 +591,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Theme',
+              _l.theme,
               style: GoogleFonts.workSans(
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
@@ -553,21 +603,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
               width: double.infinity,
               child: SegmentedButton<ThemeMode>(
                 showSelectedIcon: false,
-                segments: const [
+                segments: [
                   ButtonSegment(
                     value: ThemeMode.system,
-                    icon: Icon(Icons.phone_android, size: 18),
-                    label: Text('System'),
+                    icon: const Icon(Icons.phone_android, size: 18),
+                    label: Text(_l.themeSystem),
                   ),
                   ButtonSegment(
                     value: ThemeMode.light,
-                    icon: Icon(Icons.light_mode_outlined, size: 18),
-                    label: Text('Light'),
+                    icon: const Icon(Icons.light_mode_outlined, size: 18),
+                    label: Text(_l.themeLight),
                   ),
                   ButtonSegment(
                     value: ThemeMode.dark,
-                    icon: Icon(Icons.dark_mode_outlined, size: 18),
-                    label: Text('Dark'),
+                    icon: const Icon(Icons.dark_mode_outlined, size: 18),
+                    label: Text(_l.themeDark),
                   ),
                 ],
                 selected: {mode},
