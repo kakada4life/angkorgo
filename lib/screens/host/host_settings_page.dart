@@ -7,6 +7,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/locale_controller.dart';
 import '../../theme/theme_controller.dart';
 import '../../widgets/host/dash_widgets.dart';
+import '../../widgets/suspended_banner.dart';
 
 /// Host settings (Figma "Setting", "update pwd", "delete acc").
 /// Also used by the admin dashboard (Figma "setting_admin") with
@@ -26,6 +27,8 @@ class _HostSettingsPageState extends State<HostSettingsPage> {
   final _pass2 = TextEditingController();
   bool _savingProfile = false;
   bool _savingPass = false;
+  bool _suspended = false;
+  String? _suspendReason;
 
   /// Translated text for the current language.
   AppLocalizations get _l => AppLocalizations.of(context);
@@ -37,6 +40,12 @@ class _HostSettingsPageState extends State<HostSettingsPage> {
         .then((p) {
           _name.text = p.fullName ?? '';
           _phone.text = p.phone ?? '';
+          if (mounted) {
+            setState(() {
+              _suspended = p.suspended;
+              _suspendReason = p.suspendReason;
+            });
+          }
         })
         .catchError((_) {});
   }
@@ -310,6 +319,10 @@ class _HostSettingsPageState extends State<HostSettingsPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         DashPageHeader(title: _l.settings),
+        if (_suspended) ...[
+          SuspendedBanner(reason: _suspendReason),
+          const SizedBox(height: 16),
+        ],
         LayoutBuilder(
           builder: (context, c) {
             const gap = SizedBox(height: 16, width: 16);

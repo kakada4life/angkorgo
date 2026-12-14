@@ -12,8 +12,6 @@
   "homeSearchHint": "Search temples, food, things to do…",
   "homeAiTitle": "Not sure where to start?",
   "homeAiSubtitle": "Describe what you want and let AI find it for you",
-  "homeMoodTitle": "What's your mood?",
-  "homeMoodSubtitle": "City, mountain, sea or countryside",
   "homeFeaturedBadge": "Featured this week",
   "homeFeaturedTitle": "Sunrise over Angkor Wat",
   "homeFeaturedSubtitle": "Beat the crowds — the best light is before dawn.",
@@ -23,6 +21,11 @@
   "homeNoPlaces": "No places yet.",
   "homeLoadError": "Could not load places: {error}",
   "@homeLoadError": { "placeholders": { "error": {} } },
+
+  "accountSuspendedTitle": "Account suspended",
+  "accountSuspendedBody": "An admin has suspended your account. You can still browse, but you can't book, review, report or manage listings. If you think this is a mistake, please contact the AngkorGo team.",
+  "accountSuspendedReason": "Reason: {reason}",
+  "@accountSuspendedReason": { "placeholders": { "reason": {} } },
 
   "settings": "Settings",
   "back": "Back",

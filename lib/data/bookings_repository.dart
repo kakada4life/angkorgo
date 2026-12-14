@@ -45,6 +45,15 @@ class BookingsRepository {
         .eq('booking_id', bookingId);
   }
 
+  /// Traveler: mark a confirmed trip as finished (on or after the trip day).
+  /// The database sets the real time and checks the rules.
+  static Future<void> finishTrip(int bookingId) async {
+    await _client
+        .from('bookings')
+        .update({'finished_at': DateTime.now().toUtc().toIso8601String()})
+        .eq('booking_id', bookingId);
+  }
+
   /// Host: requests for my places. Pass status: 'pending' for the inbox.
   static Future<List<Booking>> forMyPlaces({String? status}) async {
     final uid = _client.auth.currentUser!.id;

@@ -160,18 +160,6 @@ abstract class AppLocalizations {
   /// **'Describe what you want and let AI find it for you'**
   String get homeAiSubtitle;
 
-  /// No description provided for @homeMoodTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'What\'s your mood?'**
-  String get homeMoodTitle;
-
-  /// No description provided for @homeMoodSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'City, mountain, sea or countryside'**
-  String get homeMoodSubtitle;
-
   /// No description provided for @homeFeaturedBadge.
   ///
   /// In en, this message translates to:
@@ -219,6 +207,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not load places: {error}'**
   String homeLoadError(Object error);
+
+  /// No description provided for @accountSuspendedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Account suspended'**
+  String get accountSuspendedTitle;
+
+  /// No description provided for @accountSuspendedBody.
+  ///
+  /// In en, this message translates to:
+  /// **'An admin has suspended your account. You can still browse, but you can\'t book, review, report or manage listings. If you think this is a mistake, please contact the AngkorGo team.'**
+  String get accountSuspendedBody;
+
+  /// No description provided for @accountSuspendedReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String accountSuspendedReason(Object reason);
 
   /// No description provided for @settings.
   ///

@@ -12,8 +12,6 @@
   "homeSearchHint": "搜索寺庙、美食、活动…",
   "homeAiTitle": "不知道从哪里开始？",
   "homeAiSubtitle": "描述你想要的，让 AI 帮你找",
-  "homeMoodTitle": "你现在是什么心情？",
-  "homeMoodSubtitle": "城市、山区、海边或乡村",
   "homeFeaturedBadge": "本周精选",
   "homeFeaturedTitle": "吴哥窟日出",
   "homeFeaturedSubtitle": "避开人潮 —— 最美的光线在黎明之前。",
@@ -22,6 +20,10 @@
   "homeNearYou": "你附近",
   "homeNoPlaces": "暂时还没有地点。",
   "homeLoadError": "无法加载地点：{error}",
+
+  "accountSuspendedTitle": "账户已被暂停",
+  "accountSuspendedBody": "管理员已暂停你的账户。你仍可浏览，但无法预订、评价、举报或管理房源。如果你认为这是误操作，请联系 AngkorGo 团队。",
+  "accountSuspendedReason": "原因：{reason}",
 
   "settings": "设置",
   "back": "返回",

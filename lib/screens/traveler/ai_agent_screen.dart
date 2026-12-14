@@ -70,7 +70,7 @@ class _AiAgentScreenState extends State<AiAgentScreen> {
 
     try {
       final allPlaces = await PlacesRepository.fetchAll();
-      final (reply, ids) = await AiService.recommend(query, allPlaces);
+      final (reply, ids) = await AiService.recommend(query);
       if (!mounted) return;
       setState(() {
         _reply = reply;

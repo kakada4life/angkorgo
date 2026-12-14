@@ -28,7 +28,9 @@ class _HostBookingsPageState extends State<HostBookingsPage> {
   }
 
   void _reload() {
-    setState(() => _future = BookingsRepository.forMyPlaces());
+    setState(() {
+      _future = BookingsRepository.forMyPlaces();
+    });
     widget.onChanged?.call();
   }
 

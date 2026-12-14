@@ -65,13 +65,17 @@ class _AdminOverviewPageState extends State<AdminOverviewPage> {
               label: 'Refresh',
               icon: Icons.refresh,
               outlined: true,
-              onPressed: () => setState(() => _future = _load()),
+              onPressed: () => setState(() {
+                _future = _load();
+              }),
             ),
           ],
         ),
         DashFuture<_Data>(
           future: _future,
-          onRetry: () => setState(() => _future = _load()),
+          onRetry: () => setState(() {
+            _future = _load();
+          }),
           builder: _body,
         ),
       ],

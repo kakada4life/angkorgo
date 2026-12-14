@@ -51,7 +51,9 @@ class _HostHomePageState extends State<HostHomePage> {
     );
   }
 
-  void _reload() => setState(() => _future = _load());
+  void _reload() => setState(() {
+    _future = _load();
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -113,7 +115,7 @@ class _HostHomePageState extends State<HostHomePage> {
         : d.reviews.map((r) => r.rating).reduce((a, b) => a + b) /
               d.reviews.length;
     final earnings = d.bookings
-        .where((b) => b.status == 'accepted')
+        .where((b) => b.isCompleted)
         .fold<num>(0, (sum, b) => sum + (b.price ?? 0) * b.people);
 
     return LayoutBuilder(
@@ -153,7 +155,7 @@ class _HostHomePageState extends State<HostHomePage> {
           StatTile(
             label: 'Estimated earnings',
             value: dashMoney(earnings),
-            hint: 'From accepted bookings',
+            hint: 'From finished trips',
             icon: Icons.payments_outlined,
             color: AppColors.seaside,
             onTap: () => widget.onGo(HostPage.earnings),

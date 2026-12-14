@@ -5,6 +5,7 @@ import 'home_screen.dart';
 import 'category_screen.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'my_trip_screen.dart';
+import 'settings_screen.dart';
 
 /// The single Scaffold that owns the bottom nav bar. Every tab's content
 /// is just a body Widget (no Scaffold of its own) so the nav bar stays
@@ -34,9 +35,12 @@ class _AppShellState extends State<AppShell> {
         return CategoryScreen(title: l.navEat, category: 'eat');
       case 3:
         return CategoryScreen(title: l.navDo, category: 'do');
-      default:
+      case 4:
         // Rebuilt each time the tab is tapped so new bookings show up.
         return MyTripScreen(key: ValueKey(_tripRefreshKey));
+      default:
+        // Settings tab (far right) — no back arrow inside a tab.
+        return const SettingsScreen(showBack: false);
     }
   }
 
@@ -46,7 +50,7 @@ class _AppShellState extends State<AppShell> {
     return Scaffold(
       body: IndexedStack(
         index: _index,
-        children: List.generate(5, (i) => _bodyFor(i)),
+        children: List.generate(6, (i) => _bodyFor(i)),
       ),
       bottomNavigationBar: BottomNavigationBar(
         currentIndex: _index,
@@ -80,6 +84,11 @@ class _AppShellState extends State<AppShell> {
             icon: const _TripIcon(color: Color(0xFFA8998A)),
             activeIcon: const _TripIcon(color: AppColors.saffron400),
             label: l.navMyTrip,
+          ),
+          BottomNavigationBarItem(
+            icon: const Icon(Icons.settings_outlined),
+            activeIcon: const Icon(Icons.settings),
+            label: l.settings,
           ),
         ],
       ),

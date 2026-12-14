@@ -48,7 +48,9 @@ class _AdminLogPageState extends State<AdminLogPage> {
               label: 'Refresh',
               icon: Icons.refresh,
               outlined: true,
-              onPressed: () => setState(() => _future = _load()),
+              onPressed: () => setState(() {
+                _future = _load();
+              }),
             ),
           ],
         ),
@@ -74,7 +76,9 @@ class _AdminLogPageState extends State<AdminLogPage> {
         const SizedBox(height: 16),
         DashFuture(
           future: _future,
-          onRetry: () => setState(() => _future = _load()),
+          onRetry: () => setState(() {
+            _future = _load();
+          }),
           builder: (data) {
             final (log, users) = data;
             final list = log

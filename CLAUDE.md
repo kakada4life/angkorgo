@@ -39,7 +39,7 @@ table (SQL + RLS) → model (lib/models, fromMap) → repository (lib/data, stat
 - `reports_repository.dart` — reportReview, reportPlace, mine, `reportReasons`
 - `host_repository.dart` — myPlaces, addPlace, updatePlace, deletePlace, uploadPhoto, deletePhoto, estimatedEarnings
 - `admin_repository.dart` — lists + decisions via RPC (decideHostApplication, setPlaceStatus, decideReport, setSuspended, reporterStats)
-- `ai_service.dart` — Gemini (key must move to an Edge Function, see Security)
+- `ai_service.dart` — AI search; calls the Edge Function `ai-recommend` (Groq), never the AI directly
 
 ## Key business rules (enforced in schema_v1.sql)
 - New signup = traveler. Become host by applying; admin approves.
@@ -52,7 +52,7 @@ table (SQL + RLS) → model (lib/models, fromMap) → repository (lib/data, stat
 
 ## Security — never break these
 - Never put API keys or secrets in Dart code. The Supabase anon key in main.dart is OK (it's public by design).
-- The Gemini key in `lib/data/ai_service.dart` must move to a Supabase Edge Function `ai-recommend`.
+- The Groq key lives only as the Supabase secret `GROQ_API_KEY`, used by `angkorgo-backend/supabase/functions/ai-recommend`.
 - Every table has RLS. Never disable it or add "allow all" policies.
 - Never store bank details.
 

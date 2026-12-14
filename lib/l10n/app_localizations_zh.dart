@@ -39,12 +39,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeAiSubtitle => '描述你想要的，让 AI 帮你找';
 
   @override
-  String get homeMoodTitle => '你现在是什么心情？';
-
-  @override
-  String get homeMoodSubtitle => '城市、山区、海边或乡村';
-
-  @override
   String get homeFeaturedBadge => '本周精选';
 
   @override
@@ -68,6 +62,18 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String homeLoadError(Object error) {
     return '无法加载地点：$error';
+  }
+
+  @override
+  String get accountSuspendedTitle => '账户已被暂停';
+
+  @override
+  String get accountSuspendedBody =>
+      '管理员已暂停你的账户。你仍可浏览，但无法预订、评价、举报或管理房源。如果你认为这是误操作，请联系 AngkorGo 团队。';
+
+  @override
+  String accountSuspendedReason(Object reason) {
+    return '原因：$reason';
   }
 
   @override

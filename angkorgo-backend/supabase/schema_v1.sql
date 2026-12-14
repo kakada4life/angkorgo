@@ -28,8 +28,10 @@ create table if not exists public.profiles (
   role       text not null default 'traveler'
              check (role in ('traveler', 'host', 'admin')),
   suspended  boolean not null default false,
+  suspend_reason text,  -- shown to the user in Settings
   created_at timestamptz not null default now()
 );
+alter table public.profiles add column if not exists suspend_reason text;
 
 -- Every new signup gets a profile automatically (role = traveler).
 create or replace function public.handle_new_user()
@@ -172,9 +174,11 @@ create table if not exists public.bookings (
   status         text not null default 'pending'
                  check (status in ('pending', 'accepted', 'declined', 'cancelled')),
   decline_reason text,
+  finished_at    timestamptz,  -- traveler tapped "Finish trip"
   created_at     timestamptz not null default now(),
   updated_at     timestamptz not null default now()
 );
+alter table public.bookings add column if not exists finished_at timestamptz;
 
 
 -- ---------------------------------------------------------------------
@@ -248,6 +252,7 @@ begin
   if auth.uid() is null or public.is_admin() then return new; end if;
   if new.role is distinct from old.role
      or new.suspended is distinct from old.suspended
+     or new.suspend_reason is distinct from old.suspend_reason
      or new.user_id <> old.user_id then
     raise exception 'You cannot change your role or account status';
   end if;
@@ -263,6 +268,11 @@ create or replace function public.places_guard()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
   if auth.uid() is null or public.is_admin() then return new; end if;
+
+  -- A listing that takes bookings needs a price (it feeds host earnings).
+  if new.bookable and new.price is null then
+    raise exception 'Please set a price per person. It is required when travelers can book this listing.';
+  end if;
 
   if tg_op = 'INSERT' then
     new.host_id := auth.uid();
@@ -307,6 +317,7 @@ begin
       raise exception 'This place is not available';
     end if;
     if not p.bookable then raise exception 'This place does not take bookings'; end if;
+    if p.price is null then raise exception 'This place has no price yet, so it cannot be booked'; end if;
     if new.booking_date < current_date then raise exception 'Booking date cannot be in the past'; end if;
     if new.people > p.max_people then
       raise exception 'Maximum % people for this place', p.max_people;
@@ -330,15 +341,33 @@ begin
   end if;
 
   if auth.uid() = old.user_id then
-    -- traveler: cancel only
+    if new.finished_at is distinct from old.finished_at then
+      -- traveler: finish a confirmed trip (on or after the trip date)
+      if old.status <> 'accepted' or new.status <> old.status
+         or old.finished_at is not null then
+        raise exception 'You can only finish a confirmed trip';
+      end if;
+      if old.booking_date > (now() at time zone 'Asia/Phnom_Penh')::date then
+        raise exception 'You can finish this trip on the trip day';
+      end if;
+      new.finished_at := now();
+      return new;
+    end if;
+    -- traveler: cancel
     if new.status <> 'cancelled' or old.status not in ('pending', 'accepted') then
       raise exception 'You can only cancel a pending or accepted booking';
+    end if;
+    if old.finished_at is not null then
+      raise exception 'This trip is already finished';
     end if;
     if old.booking_date < current_date then
       raise exception 'This booking date has already passed';
     end if;
   elsif auth.uid() = old.host_id then
     -- host: accept or decline a pending request
+    if new.finished_at is distinct from old.finished_at then
+      raise exception 'Only the traveler can finish a trip';
+    end if;
     if old.status <> 'pending' or new.status not in ('accepted', 'declined') then
       raise exception 'You can only accept or decline a pending booking';
     end if;
@@ -649,7 +678,10 @@ begin
   if p_suspended and coalesce(trim(p_reason), '') = '' then
     raise exception 'A reason is required to suspend';
   end if;
-  update public.profiles set suspended = p_suspended where user_id = p_user_id;
+  update public.profiles
+     set suspended = p_suspended,
+         suspend_reason = case when p_suspended then trim(p_reason) else null end
+   where user_id = p_user_id;
   if not found then raise exception 'User not found'; end if;
   perform public.log_admin(case when p_suspended then 'suspend_user' else 'unsuspend_user' end,
                            'user', p_user_id::text, p_reason);

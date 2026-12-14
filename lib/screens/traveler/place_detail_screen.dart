@@ -4,6 +4,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../theme/app_colors.dart';
+import '../../data/places_repository.dart';
 import '../../data/saved_places_repository.dart';
 import 'request_booking_screen.dart';
 
@@ -43,7 +44,6 @@ class PlaceDetailScreen extends StatefulWidget {
 /// (places: price/hours/duration/area, profile: host, reviews_repository).
 class _Demo {
   static const area = 'Siem Reap : Boat trip';
-  static const price = 18;
   static const todayHours = 'Open  3-7 pm';
   static const duration = '2 hours';
   static const hostName = 'kakada';
@@ -64,6 +64,8 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
   bool? _isSaved; // null = still checking
   bool _toggling = false;
   bool _aboutExpanded = false;
+  num? _price; // real price from the listing; null = not set by the host
+  bool _priceLoaded = false;
 
   // Spacing rules from CLAUDE.md: side padding 20, gap 16.
   static const double _side = 20;
@@ -75,6 +77,14 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
     SavedPlacesRepository.isSaved(widget.placeId).then((saved) {
       if (mounted) setState(() => _isSaved = saved);
     });
+    PlacesRepository.fetchById(widget.placeId).then((p) {
+      if (mounted) {
+        setState(() {
+          _price = p?.price;
+          _priceLoaded = true;
+        });
+      }
+    }, onError: (_) {});
   }
 
   void _showMessage(String text) {
@@ -120,7 +130,7 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
           placeName: widget.name,
           photoUrl: widget.photoUrl,
           subtitle: _Demo.hostName,
-          price: _Demo.price,
+          price: _price,
         ),
       ),
     );
@@ -135,8 +145,9 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
       backgroundColor: bg,
       // The footer lives here, so it stays fixed while the body scrolls.
       bottomNavigationBar: _BookingFooter(
-        price: _Demo.price,
-        onBook: _requestToBook,
+        price: _price,
+        // No price yet → can't be booked (the database blocks it too).
+        onBook: _priceLoaded && _price == null ? null : _requestToBook,
         isDark: isDark,
       ),
       body: LayoutBuilder(
@@ -256,7 +267,9 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
                 Expanded(
                   child: _InfoCard(
                     label: 'Price',
-                    value: '\$${_Demo.price} / person',
+                    value: _price == null
+                        ? 'Ask the host'
+                        : '${_money(_price!)} / person',
                     isDark: isDark,
                   ),
                 ),
@@ -917,10 +930,16 @@ class _LocationBox extends StatelessWidget {
   }
 }
 
+/// $18 or $18.50.
+String _money(num v) => v == v.roundToDouble()
+    ? '\$${v.toStringAsFixed(0)}'
+    : '\$${v.toStringAsFixed(2)}';
+
 /// Fixed footer: "From $18 / person" + "Request to book".
+/// With no price set it says "Price: ask the host".
 class _BookingFooter extends StatelessWidget {
-  final int price;
-  final VoidCallback onBook;
+  final num? price;
+  final VoidCallback? onBook; // null = button disabled
   final bool isDark;
   const _BookingFooter({
     required this.price,
@@ -946,29 +965,35 @@ class _BookingFooter extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'From',
+                      price == null ? 'Price' : 'From',
                       style: GoogleFonts.workSans(fontSize: 12, color: ink),
                     ),
-                    Text.rich(
-                      TextSpan(
-                        children: [
-                          TextSpan(
-                            text: '\$$price  ',
-                            style: GoogleFonts.fraunces(
-                              fontSize: 24,
-                              color: ink,
+                    if (price == null)
+                      Text(
+                        'Ask the host',
+                        style: GoogleFonts.fraunces(fontSize: 20, color: ink),
+                      )
+                    else
+                      Text.rich(
+                        TextSpan(
+                          children: [
+                            TextSpan(
+                              text: '${_money(price!)}  ',
+                              style: GoogleFonts.fraunces(
+                                fontSize: 24,
+                                color: ink,
+                              ),
                             ),
-                          ),
-                          TextSpan(
-                            text: '/ person',
-                            style: GoogleFonts.workSans(
-                              fontSize: 12,
-                              color: ink,
+                            TextSpan(
+                              text: '/ person',
+                              style: GoogleFonts.workSans(
+                                fontSize: 12,
+                                color: ink,
+                              ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
-                    ),
                   ],
                 ),
               ),
@@ -991,7 +1016,9 @@ class _BookingFooter extends StatelessWidget {
                       ),
                       child: FittedBox(
                         child: Text(
-                          'Request to book',
+                          onBook == null
+                              ? 'Not bookable yet'
+                              : 'Request to book',
                           style: GoogleFonts.workSans(
                             fontSize: 15,
                             fontWeight: FontWeight.w600,

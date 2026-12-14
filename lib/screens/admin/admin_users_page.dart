@@ -21,7 +21,9 @@ class _AdminUsersPageState extends State<AdminUsersPage> {
   bool _onlySuspended = false;
   String _query = '';
 
-  void _reload() => setState(() => _future = AdminRepository.users());
+  void _reload() => setState(() {
+    _future = AdminRepository.users();
+  });
 
   Future<void> _toggle(Profile u) async {
     String? reason;

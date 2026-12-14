@@ -9,10 +9,14 @@ import '../../models/profile.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/locale_controller.dart';
 import '../../theme/theme_controller.dart';
+import '../../widgets/suspended_banner.dart';
 
 /// Settings: profile, account, become a host, appearance, sign out.
 class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({super.key});
+  /// false when shown as a bottom-bar tab (there is nothing to go back to).
+  final bool showBack;
+
+  const SettingsScreen({super.key, this.showBack = true});
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
@@ -149,11 +153,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           hint: _l.contactEmail,
           keyboard: TextInputType.emailAddress,
         ),
-        _SheetField(
-          controller: about,
-          hint: _l.whatDoYouOffer,
-          maxLines: 3,
-        ),
+        _SheetField(controller: about, hint: _l.whatDoYouOffer, maxLines: 3),
       ],
       button: _l.sendApplication,
       onSave: () async {
@@ -323,6 +323,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 children: [
                   _header(card, ink),
                   const SizedBox(height: 20),
+                  if (_profile?.suspended == true) ...[
+                    SuspendedBanner(reason: _profile!.suspendReason),
+                    const SizedBox(height: 20),
+                  ],
                   _profileCard(card, ink),
                   const SizedBox(height: 20),
                   _SectionLabel(_l.account, ink: ink),
@@ -405,29 +409,31 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget _header(Color card, Color ink) {
     return Row(
       children: [
-        Semantics(
-          button: true,
-          label: _l.back,
-          child: InkResponse(
-            onTap: () => Navigator.of(context).maybePop(),
-            child: Container(
-              width: 38,
-              height: 38,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(color: card, shape: BoxShape.circle),
-              child: Transform.flip(
-                flipX: true,
-                child: SvgPicture.asset(
-                  'assets/icons/arrow_back_dark.svg',
-                  width: 19,
-                  height: 19,
-                  colorFilter: ColorFilter.mode(ink, BlendMode.srcIn),
+        if (widget.showBack) ...[
+          Semantics(
+            button: true,
+            label: _l.back,
+            child: InkResponse(
+              onTap: () => Navigator.of(context).maybePop(),
+              child: Container(
+                width: 38,
+                height: 38,
+                alignment: Alignment.center,
+                decoration: BoxDecoration(color: card, shape: BoxShape.circle),
+                child: Transform.flip(
+                  flipX: true,
+                  child: SvgPicture.asset(
+                    'assets/icons/arrow_back_dark.svg',
+                    width: 19,
+                    height: 19,
+                    colorFilter: ColorFilter.mode(ink, BlendMode.srcIn),
+                  ),
                 ),
               ),
             ),
           ),
-        ),
-        const SizedBox(width: 16),
+          const SizedBox(width: 16),
+        ],
         Text(
           _l.settings,
           style: GoogleFonts.fraunces(

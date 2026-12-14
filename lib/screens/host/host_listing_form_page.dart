@@ -123,6 +123,10 @@ class _HostListingFormPageState extends State<HostListingFormPage> {
         (num.tryParse(_price.text.trim()) ?? -1) < 0) {
       return 'Price must be a number, e.g. 18 or 12.50';
     }
+    if (_bookable && _price.text.trim().isEmpty) {
+      return 'Please set a price per person. It is required when '
+          'travelers can book this listing.';
+    }
     final max = int.tryParse(_maxPeople.text.trim());
     if (max == null || max < 1 || max > 100) {
       return 'Max people must be between 1 and 100.';
@@ -379,7 +383,9 @@ class _HostListingFormPageState extends State<HostListingFormPage> {
                   keyboard: const TextInputType.numberWithOptions(
                     decimal: true,
                   ),
-                  helper: 'Leave empty if free.',
+                  helper: _bookable
+                      ? 'Required when travelers can book.'
+                      : 'Leave empty if free.',
                 ),
                 DashField(
                   controller: _hours,

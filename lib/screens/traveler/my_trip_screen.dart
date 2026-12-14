@@ -11,7 +11,8 @@ import 'write_review_screen.dart';
 /// "My trips" tab — the traveler's booking requests (Figma "my trip").
 ///
 /// Upcoming: waiting for host (with progress steps + cancel) or confirmed
-/// (directions + call host). Past: completed trips get "Write a review".
+/// (directions + call host; on the trip day also "Finish trip").
+/// Past: completed or finished trips get "Write a review".
 class MyTripScreen extends StatefulWidget {
   const MyTripScreen({super.key});
 
@@ -34,7 +35,9 @@ class _MyTripScreenState extends State<MyTripScreen> {
 
   Future<void> _reload() async {
     final f = BookingsRepository.mine();
-    setState(() => _future = f);
+    setState(() {
+      _future = f;
+    });
     await f;
   }
 
@@ -93,6 +96,39 @@ class _MyTripScreenState extends State<MyTripScreen> {
     }
     if (!await launchUrl(Uri.parse('tel:$phone')) && mounted) {
       _showMessage('Could not open the phone app.');
+    }
+  }
+
+  Future<void> _finishTrip(Booking b) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Finish this trip?'),
+        content: Text(
+          '${b.placeName ?? 'This place'} · ${_dateLabel(b.date)}\n'
+          'You can then write a review.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Not yet'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Finish trip'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    try {
+      await BookingsRepository.finishTrip(b.id);
+      if (!mounted) return;
+      setState(() => _showPast = true);
+      _reload();
+      _writeReview(b);
+    } on PostgrestException catch (e) {
+      if (mounted) _showMessage(e.message);
     }
   }
 
@@ -180,7 +216,10 @@ class _MyTripScreenState extends State<MyTripScreen> {
         final upcoming =
             all
                 .where(
-                  (b) => !b.isPast && (b.isPending || b.status == 'accepted'),
+                  (b) =>
+                      !b.isPast &&
+                      !b.isFinished &&
+                      (b.isPending || b.status == 'accepted'),
                 )
                 .toList()
               ..sort((a, b) => a.date.compareTo(b.date)); // soonest first
@@ -207,6 +246,7 @@ class _MyTripScreenState extends State<MyTripScreen> {
               onCancel: () => _cancel(items[i]),
               onDirections: () => _directions(items[i]),
               onCallHost: () => _callHost(items[i]),
+              onFinish: () => _finishTrip(items[i]),
               onReview: () => _writeReview(items[i]),
             ),
           ),
@@ -403,6 +443,7 @@ class _TripCard extends StatelessWidget {
   final VoidCallback onCancel;
   final VoidCallback onDirections;
   final VoidCallback onCallHost;
+  final VoidCallback onFinish;
   final VoidCallback onReview;
 
   const _TripCard({
@@ -411,6 +452,7 @@ class _TripCard extends StatelessWidget {
     required this.onCancel,
     required this.onDirections,
     required this.onCallHost,
+    required this.onFinish,
     required this.onReview,
   });
 
@@ -426,7 +468,7 @@ class _TripCard extends StatelessWidget {
     // Status pill text + color.
     final (String label, Color color) = switch (b.status) {
       'pending' => ('Waiting for host', _waiting),
-      'accepted' when b.isPast => ('Completed', _waiting),
+      'accepted' when b.isPast || b.isFinished => ('Completed', _waiting),
       'accepted' => ('Confirmed', AppColors.successBg),
       'declined' => ('Declined', _red),
       _ => ('Cancelled', _grey),
@@ -440,8 +482,9 @@ class _TripCard extends StatelessWidget {
     ].join(' · ');
 
     final showSteps = b.isPending && !b.isPast;
-    final confirmed = b.status == 'accepted' && !b.isPast;
-    final completed = b.status == 'accepted' && b.isPast;
+    final done = b.isPast || b.isFinished;
+    final confirmed = b.status == 'accepted' && !done;
+    final completed = b.status == 'accepted' && done;
 
     return Container(
       padding: const EdgeInsets.fromLTRB(18, 10, 12, 14),
@@ -508,6 +551,13 @@ class _TripCard extends StatelessWidget {
                   onTap: onDirections,
                 ),
                 _SmallButton(label: 'Call host', onTap: onCallHost),
+                // Only on the trip day (the database checks this too).
+                if (b.isToday)
+                  _SmallButton(
+                    label: 'Finish trip',
+                    icon: Icons.check,
+                    onTap: onFinish,
+                  ),
               ],
             ),
           ],

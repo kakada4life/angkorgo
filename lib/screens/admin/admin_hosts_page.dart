@@ -30,7 +30,9 @@ class _AdminHostsPageState extends State<AdminHostsPage> {
   }
 
   void _reload() {
-    setState(() => _future = _load());
+    setState(() {
+      _future = _load();
+    });
     widget.onChanged();
   }
 

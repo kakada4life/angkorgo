@@ -33,7 +33,9 @@ class _AdminReportsPageState extends State<AdminReportsPage> {
   }
 
   void _reload() {
-    setState(() => _future = _load());
+    setState(() {
+      _future = _load();
+    });
     widget.onChanged();
   }
 

@@ -26,7 +26,9 @@ class _HostReviewsPageState extends State<HostReviewsPage> {
     _future = ReviewsRepository.forMyPlaces();
   }
 
-  void _reload() => setState(() => _future = ReviewsRepository.forMyPlaces());
+  void _reload() => setState(() {
+    _future = ReviewsRepository.forMyPlaces();
+  });
 
   @override
   Widget build(BuildContext context) {

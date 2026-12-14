@@ -39,12 +39,6 @@ class AppLocalizationsKm extends AppLocalizations {
   String get homeAiSubtitle => 'ប្រាប់ពីអ្វីដែលអ្នកចង់បាន ហើយឱ្យ AI ស្វែងរកជូន';
 
   @override
-  String get homeMoodTitle => 'តើអ្នកចង់បានអារម្មណ៍បែបណា?';
-
-  @override
-  String get homeMoodSubtitle => 'ទីក្រុង ភ្នំ សមុទ្រ ឬជនបទ';
-
-  @override
   String get homeFeaturedBadge => 'ពិសេសសប្តាហ៍នេះ';
 
   @override
@@ -69,6 +63,18 @@ class AppLocalizationsKm extends AppLocalizations {
   @override
   String homeLoadError(Object error) {
     return 'មិនអាចផ្ទុកទីកន្លែងបានទេ៖ $error';
+  }
+
+  @override
+  String get accountSuspendedTitle => 'គណនីត្រូវបានផ្អាក';
+
+  @override
+  String get accountSuspendedBody =>
+      'អ្នកគ្រប់គ្រងបានផ្អាកគណនីរបស់អ្នក។ អ្នកនៅតែអាចមើលបាន ប៉ុន្តែមិនអាចកក់ ផ្តល់មតិ រាយការណ៍ ឬគ្រប់គ្រងទីកន្លែងបានទេ។ ប្រសិនបើអ្នកគិតថានេះជាកំហុស សូមទាក់ទងក្រុម AngkorGo។';
+
+  @override
+  String accountSuspendedReason(Object reason) {
+    return 'មូលហេតុ៖ $reason';
   }
 
   @override

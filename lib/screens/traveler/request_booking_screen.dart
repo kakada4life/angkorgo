@@ -19,14 +19,14 @@ class RequestBookingScreen extends StatefulWidget {
   final String placeName;
   final String? photoUrl;
   final String? subtitle; // e.g. host or area name
-  final num price; // per person
+  final num? price; // per person; null = host hasn't set a price
   final int maxPeople;
 
   const RequestBookingScreen({
     super.key,
     required this.placeId,
     required this.placeName,
-    required this.price,
+    this.price,
     this.photoUrl,
     this.subtitle,
     this.maxPeople = 20,
@@ -115,7 +115,8 @@ class _RequestBookingScreenState extends State<RequestBookingScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final ink = Theme.of(context).textTheme.bodyMedium?.color ?? AppColors.ink;
     final card = isDark ? AppColors.darkSurface : Colors.white;
-    final total = widget.price * _people;
+    final price = widget.price;
+    final total = (price ?? 0) * _people;
 
     return Scaffold(
       // Fixed footer, like the place screen.
@@ -218,7 +219,7 @@ class _RequestBookingScreenState extends State<RequestBookingScreen> {
                   photoUrl: widget.photoUrl,
                   line:
                       '${widget.subtitle != null ? '${widget.subtitle} · ' : ''}'
-                      '${_money(widget.price)} / person',
+                      '${price == null ? 'Price: ask the host' : '${_money(price)} / person'}',
                   card: card,
                   ink: ink,
                 ),
@@ -321,32 +322,39 @@ class _RequestBookingScreenState extends State<RequestBookingScreen> {
                 ),
                 const SizedBox(height: 8),
 
-                // ---- Price breakdown ----
-                Container(
-                  padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
-                  decoration: BoxDecoration(
-                    color: card,
-                    borderRadius: BorderRadius.circular(10),
+                // ---- Price breakdown (only when the host set a price) ----
+                if (price == null)
+                  Text(
+                    'This listing has no price yet. Agree on the price with '
+                    'the host by phone or email.',
+                    style: TextStyle(color: ink.withValues(alpha: 0.7)),
+                  )
+                else
+                  Container(
+                    padding: const EdgeInsets.fromLTRB(14, 10, 14, 12),
+                    decoration: BoxDecoration(
+                      color: card,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Column(
+                      children: [
+                        _PriceRow(
+                          '${_money(price)} x $_people '
+                          '${_people == 1 ? 'person' : 'people'}',
+                          _money(total, cents: true),
+                          ink: ink,
+                        ),
+                        _PriceRow('Service fee', '\$0.00', ink: ink),
+                        const SizedBox(height: 6),
+                        _PriceRow(
+                          'Total',
+                          _money(total, cents: true),
+                          ink: ink,
+                          big: true,
+                        ),
+                      ],
+                    ),
                   ),
-                  child: Column(
-                    children: [
-                      _PriceRow(
-                        '${_money(widget.price)} x $_people '
-                        '${_people == 1 ? 'person' : 'people'}',
-                        _money(total, cents: true),
-                        ink: ink,
-                      ),
-                      _PriceRow('Service fee', '\$0.00', ink: ink),
-                      const SizedBox(height: 6),
-                      _PriceRow(
-                        'Total',
-                        _money(total, cents: true),
-                        ink: ink,
-                        big: true,
-                      ),
-                    ],
-                  ),
-                ),
                 const SizedBox(height: 10),
 
                 // ---- Info note ----

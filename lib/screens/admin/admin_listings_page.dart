@@ -23,7 +23,9 @@ class _AdminListingsPageState extends State<AdminListingsPage> {
   );
 
   void _reload() {
-    setState(() => _future = AdminRepository.places(status: _status));
+    setState(() {
+      _future = AdminRepository.places(status: _status);
+    });
     widget.onChanged();
   }
 

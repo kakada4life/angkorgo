@@ -6,6 +6,7 @@ class Profile {
   final String? avatarUrl;
   final String role; // 'traveler' | 'host' | 'admin'
   final bool suspended;
+  final String? suspendReason; // why an admin suspended them
   final DateTime createdAt;
 
   const Profile({
@@ -16,6 +17,7 @@ class Profile {
     this.fullName,
     this.phone,
     this.avatarUrl,
+    this.suspendReason,
   });
 
   bool get isAdmin => role == 'admin';
@@ -29,6 +31,7 @@ class Profile {
     avatarUrl: m['avatar_url'] as String?,
     role: m['role'] as String,
     suspended: m['suspended'] as bool,
+    suspendReason: m['suspend_reason'] as String?,
     createdAt: DateTime.parse(m['created_at'] as String),
   );
 }

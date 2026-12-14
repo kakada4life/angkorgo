@@ -26,7 +26,9 @@ class _HostListingsPageState extends State<HostListingsPage> {
     _future = HostRepository.myPlaces();
   }
 
-  void _reload() => setState(() => _future = HostRepository.myPlaces());
+  void _reload() => setState(() {
+    _future = HostRepository.myPlaces();
+  });
 
   Future<void> _delete(HostPlace p) async {
     final ok = await showDialog<bool>(

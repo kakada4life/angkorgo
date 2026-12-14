@@ -8,6 +8,7 @@ class Place {
   final String? photoUrl;
   final double? latitude;
   final double? longitude;
+  final num? price; // USD per person; null = host hasn't set one
 
   const Place({
     required this.id,
@@ -18,6 +19,7 @@ class Place {
     this.photoUrl,
     this.latitude,
     this.longitude,
+    this.price,
   });
 
   factory Place.fromMap(Map<String, dynamic> map) {
@@ -36,6 +38,7 @@ class Place {
       photoUrl: map['place_photo_url'] as String?,
       latitude: (map['latitude'] as num?)?.toDouble(),
       longitude: (map['longitude'] as num?)?.toDouble(),
+      price: map['price'] as num?,
     );
   }
 

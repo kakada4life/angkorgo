@@ -14,6 +14,16 @@ class PlacesRepository {
         .toList();
   }
 
+  /// One place by id (null if it's hidden or gone).
+  static Future<Place?> fetchById(int id) async {
+    final row = await _client
+        .from('places')
+        .select()
+        .eq('place_id', id)
+        .maybeSingle();
+    return row == null ? null : Place.fromMap(row);
+  }
+
   /// category should be 'see', 'eat', or 'do' — matching the values you
   /// type into the `place_cats` column when adding rows in Supabase.
   static Future<List<Place>> fetchByCategory(String category) async {

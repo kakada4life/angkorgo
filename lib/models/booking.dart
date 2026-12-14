@@ -9,6 +9,7 @@ class Booking {
   final String? message;
   final String status; // 'pending' | 'accepted' | 'declined' | 'cancelled'
   final String? declineReason;
+  final DateTime? finishedAt; // traveler tapped "Finish trip"
   final DateTime createdAt;
   // Filled when fetched together with the place:
   final String? placeName;
@@ -29,6 +30,7 @@ class Booking {
     this.hostId,
     this.message,
     this.declineReason,
+    this.finishedAt,
     this.placeName,
     this.placePhotoUrl,
     this.latitude,
@@ -42,6 +44,21 @@ class Booking {
     final now = DateTime.now();
     return date.isBefore(DateTime(now.year, now.month, now.day));
   }
+
+  /// The booking date is today.
+  bool get isToday {
+    final now = DateTime.now();
+    return date.year == now.year &&
+        date.month == now.month &&
+        date.day == now.day;
+  }
+
+  /// The traveler marked this trip as finished.
+  bool get isFinished => finishedAt != null;
+
+  /// A confirmed trip that is over: the traveler tapped "Finish trip",
+  /// or the date has passed. Counts as earned money for the host.
+  bool get isCompleted => status == 'accepted' && (isFinished || isPast);
 
   bool get isPending => status == 'pending';
   bool get canCancel =>
@@ -62,6 +79,9 @@ class Booking {
       message: m['message'] as String?,
       status: m['status'] as String,
       declineReason: m['decline_reason'] as String?,
+      finishedAt: m['finished_at'] == null
+          ? null
+          : DateTime.parse(m['finished_at'] as String),
       createdAt: DateTime.parse(m['created_at'] as String),
       placeName: place?['place_name'] as String?,
       placePhotoUrl: place?['place_photo_url'] as String?,

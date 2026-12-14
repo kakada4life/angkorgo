@@ -21,7 +21,9 @@ class _SavedScreenState extends State<SavedScreen> {
   }
 
   Future<void> _refresh() async {
-    setState(() => _future = SavedPlacesRepository.fetchSaved());
+    setState(() {
+      _future = SavedPlacesRepository.fetchSaved();
+    });
     await _future;
   }
 

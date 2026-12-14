@@ -245,6 +245,8 @@ class StatusChip extends StatelessWidget {
     'suspended' => ('Suspended', const Color(0xFF7A1FA0)),
     'cancelled' => ('Cancelled', const Color(0xFF757575)),
     'completed' => ('Completed', AppColors.saffron500),
+    'earned' => ('Earned', AppColors.success),
+    'upcoming' => ('Coming up', AppColors.saffron400),
     _ => (s, const Color(0xFF757575)),
   };
 

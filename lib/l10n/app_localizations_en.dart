@@ -40,12 +40,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Describe what you want and let AI find it for you';
 
   @override
-  String get homeMoodTitle => 'What\'s your mood?';
-
-  @override
-  String get homeMoodSubtitle => 'City, mountain, sea or countryside';
-
-  @override
   String get homeFeaturedBadge => 'Featured this week';
 
   @override
@@ -70,6 +64,18 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String homeLoadError(Object error) {
     return 'Could not load places: $error';
+  }
+
+  @override
+  String get accountSuspendedTitle => 'Account suspended';
+
+  @override
+  String get accountSuspendedBody =>
+      'An admin has suspended your account. You can still browse, but you can\'t book, review, report or manage listings. If you think this is a mistake, please contact the AngkorGo team.';
+
+  @override
+  String accountSuspendedReason(Object reason) {
+    return 'Reason: $reason';
   }
 
   @override

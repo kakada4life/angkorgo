@@ -5,7 +5,6 @@ import '../../theme/app_colors.dart';
 import '../../models/place.dart';
 import '../../data/places_repository.dart';
 import 'place_detail_screen.dart';
-import 'mood_screen.dart';
 import 'ai_agent_screen.dart';
 import 'search_results_screen.dart';
 import 'settings_screen.dart';
@@ -38,7 +37,9 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _refresh() async {
-    setState(() => _placesFuture = PlacesRepository.fetchAll());
+    setState(() {
+      _placesFuture = PlacesRepository.fetchAll();
+    });
     await _placesFuture;
   }
 
@@ -84,16 +85,6 @@ class _HomeScreenState extends State<HomeScreen> {
                     icon: Icons.auto_awesome_outlined,
                     filled: true,
                     onTap: () => _open(const AiAgentScreen()),
-                  ),
-                ),
-                const SizedBox(height: _gap),
-                _Padded(
-                  child: _PromptCard(
-                    title: l.homeMoodTitle,
-                    subtitle: l.homeMoodSubtitle,
-                    icon: Icons.explore_outlined,
-                    filled: false,
-                    onTap: () => _open(const MoodScreen()),
                   ),
                 ),
                 const SizedBox(height: _section),
