@@ -12,7 +12,7 @@ The PM is a hardware person, not a backend dev. Explain things simply and keep c
 ## Tech
 - Flutter (Dart ^3.12), packages: supabase_flutter, google_fonts (Fraunces headings, Work Sans body), flutter_map, latlong2, http, url_launcher
 - Backend: Supabase (Postgres + RLS + Auth + Storage + Edge Functions). URL: https://jfdmjetitbejqdjllvys.supabase.co
-- The whole database is in `supabase/schema_v1.sql`. **Business rules live in the database** (triggers + RLS), not in Dart.
+- The whole database is in `angkorgo-backend/supabase/schema_v1.sql` (later changes: `update_01_…`, `update_02_…`, `update_03_…` in the same folder). **Business rules live in the database** (triggers + RLS), not in Dart.
 - Design: Figma file `BwJ0ekXxqLVI5Z0TXGrZJo` ("AngkorGo"). Colors are in `lib/theme/app_colors.dart` (cream, ink, saffron…). Follow the Figma, symmetrical spacing (side padding 20, gap 16).
 
 ## Architecture — always follow this
@@ -60,9 +60,9 @@ table (SQL + RLS) → model (lib/models, fromMap) → repository (lib/data, stat
 - Run phone app: `flutter run`
 - Run web dashboards: `flutter run -d chrome`
 - Check code: `flutter analyze`
-- Database changes: write SQL in `supabase/`, PM runs it in Supabase → SQL Editor.
+- Database changes: write a new `update_NN_name.sql` in `angkorgo-backend/supabase/`, PM runs it in Supabase → SQL Editor.
 
 ## Team workflow
-- Tasks are GitHub issues in kakada4life/angkorgo. Plan: `docs/TEAM_PLAN.md`.
+- Tasks are GitHub issues in kakada4life/angkorgo. Plan: `angkorgo-backend/docs/TEAM_PLAN.md`.
 - One branch per issue (`git checkout -b b2-my-trip`), then a Pull Request to main.
 - Commit messages short and clear. Don't commit `.env` files or scripts with tokens.
