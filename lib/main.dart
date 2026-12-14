@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'l10n/app_localizations.dart';
 import 'theme/app_theme.dart';
 import 'theme/theme_controller.dart';
-import 'screens/auth_gate.dart';
+import 'theme/locale_controller.dart';
+import 'screens/auth/auth_gate.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -11,6 +13,7 @@ Future<void> main() async {
     url: 'https://jfdmjetitbejqdjllvys.supabase.co',
     anonKey: 'sb_publishable_wJjWbQ01iedMbAuBzOsg3g_MvVRdT3b',
   );
+  await LocaleController.load();
 
   runApp(const AngkorGoApp());
 }
@@ -20,15 +23,19 @@ class AngkorGoApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ValueListenableBuilder<ThemeMode>(
-      valueListenable: themeController,
-      builder: (context, mode, _) {
+    // Redraw the whole app when the theme OR the language changes.
+    return ListenableBuilder(
+      listenable: Listenable.merge([themeController, localeController]),
+      builder: (context, _) {
         return MaterialApp(
           title: 'AngkorGo',
           debugShowCheckedModeBanner: false,
-          themeMode: mode,
+          themeMode: themeController.value,
           theme: AppTheme.light(),
           darkTheme: AppTheme.dark(),
+          locale: localeController.value,
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
           home: const AuthGate(),
         );
       },

@@ -23,6 +23,15 @@ class AppColors {
   static const saffron500 = Color(0xFFB36A06);
   static const saffron600 = Color(0xFF8A5205);
 
+  static const saffronSoft = Color(0xFFFAD6A2); // host reply bubble
+  static const star = Color(0xFFE8A020);
+
+  // ---- Status (open now, verified badges) ----
+  static const success = Color(0xFF1D8049);
+  static const successDark = Color(0xFF0F5D30);
+  static const successBg = Color(0x8032A161); // #32A161 at 50%
+  static const cardBorder = Color(0xFF757575);
+
   // ---- Dark mode saffron ----
   static const darkBg = Color(0xFF1C1712);
   static const darkSurface = Color(0xFF26201A);
