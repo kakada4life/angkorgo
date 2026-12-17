@@ -1,6 +1,6 @@
-# iOS 13 is the lowest version Flutter and all our packages
-# (supabase_flutter, url_launcher, file_picker, shared_preferences) support.
-platform :ios, '13.0'
+# iOS 15 is the lowest version the newest Xcode (used on Codemagic) allows.
+# All our packages (supabase_flutter, url_launcher, file_picker...) work on it.
+platform :ios, '15.0'
 
 # CocoaPods analytics sends network stats synchronously affecting flutter build latency.
 ENV['COCOAPODS_DISABLE_STATS'] = 'true'
@@ -40,9 +40,9 @@ end
 post_install do |installer|
   installer.pods_project.targets.each do |target|
     flutter_additional_ios_build_settings(target)
-    # Keep every package on at least iOS 13 (avoids old-target warnings/errors).
+    # Keep every package on at least iOS 15 (avoids old-target warnings/errors).
     target.build_configurations.each do |config|
-      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '13.0'
+      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.0'
     end
   end
 end
