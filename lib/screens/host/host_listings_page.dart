@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../data/host_repository.dart';
+import '../../l10n/app_localizations.dart';
 import '../../models/host_place.dart';
 import '../../theme/app_colors.dart';
 import '../../widgets/host/dash_widgets.dart';
@@ -31,25 +32,23 @@ class _HostListingsPageState extends State<HostListingsPage> {
   });
 
   Future<void> _delete(HostPlace p) async {
+    final l = AppLocalizations.of(context);
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('Delete “${p.name}”?'),
-        content: const Text(
-          'This removes the listing, its photos, bookings and reviews. '
-          'It cannot be undone.',
-        ),
+        title: Text(l.hostDeleteListingQuestion(p.name)),
+        content: Text(l.hostDeleteListingWarning),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Keep it'),
+            child: Text(l.hostKeepIt),
           ),
           TextButton(
             style: TextButton.styleFrom(
               foregroundColor: const Color(0xFFC0392B),
             ),
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Delete'),
+            child: Text(l.delete),
           ),
         ],
       ),
@@ -58,7 +57,7 @@ class _HostListingsPageState extends State<HostListingsPage> {
     try {
       await HostRepository.deletePlace(p.id);
       if (!mounted) return;
-      showDashMessage(context, 'Listing deleted.');
+      showDashMessage(context, l.hostListingDeleted);
       _reload();
     } catch (e) {
       if (mounted) showDashMessage(context, e);
@@ -67,17 +66,16 @@ class _HostListingsPageState extends State<HostListingsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         DashPageHeader(
-          title: 'My listings',
-          subtitle:
-              'New and edited listings are checked by an admin before '
-              'travelers can see them.',
+          title: l.hostMyListings,
+          subtitle: l.hostListingsSubtitle,
           actions: [
             DashButton(
-              label: 'New listing',
+              label: l.hostNewListing,
               icon: Icons.add,
               onPressed: () => widget.onGo(HostPage.newListing),
             ),
@@ -96,9 +94,9 @@ class _HostListingsPageState extends State<HostListingsPage> {
               return DashCard(
                 child: DashEmpty(
                   icon: Icons.cloud_off,
-                  title: "Couldn't load your listings",
+                  title: l.hostCouldNotLoadListings,
                   message: '${snap.error}',
-                  action: DashButton(label: 'Try again', onPressed: _reload),
+                  action: DashButton(label: l.tryAgain, onPressed: _reload),
                 ),
               );
             }
@@ -107,12 +105,10 @@ class _HostListingsPageState extends State<HostListingsPage> {
               return DashCard(
                 child: DashEmpty(
                   icon: Icons.add_business_outlined,
-                  title: 'No listings yet',
-                  message:
-                      'Add your first tour, restaurant or activity. '
-                      'It goes live once an admin approves it.',
+                  title: l.hostNoListingsYet,
+                  message: l.hostNoListingsYetMessage,
                   action: DashButton(
-                    label: 'Create a listing',
+                    label: l.hostCreateListing,
                     icon: Icons.add,
                     onPressed: () => widget.onGo(HostPage.newListing),
                   ),
@@ -131,10 +127,10 @@ class _HostListingsPageState extends State<HostListingsPage> {
                 _toolbar(all),
                 const SizedBox(height: 16),
                 if (list.isEmpty)
-                  const DashCard(
+                  DashCard(
                     child: DashEmpty(
                       icon: Icons.search_off,
-                      title: 'No listings match',
+                      title: l.hostNoListingsMatch,
                     ),
                   )
                 else
@@ -172,14 +168,15 @@ class _HostListingsPageState extends State<HostListingsPage> {
   }
 
   Widget _toolbar(List<HostPlace> all) {
+    final l = AppLocalizations.of(context);
     int count(String s) => all.where((p) => p.status == s).length;
     final filters = <(String?, String)>[
-      (null, 'All (${all.length})'),
-      ('approved', 'Live (${count('approved')})'),
-      ('pending', 'Pending (${count('pending')})'),
-      ('rejected', 'Rejected (${count('rejected')})'),
+      (null, l.hostFilterAll(all.length)),
+      ('approved', l.hostFilterLive(count('approved'))),
+      ('pending', l.hostFilterPending(count('pending'))),
+      ('rejected', l.hostFilterRejected(count('rejected'))),
       if (count('suspended') > 0)
-        ('suspended', 'Suspended (${count('suspended')})'),
+        ('suspended', l.hostFilterSuspended(count('suspended'))),
     ];
     return Wrap(
       spacing: 12,
@@ -191,7 +188,7 @@ class _HostListingsPageState extends State<HostListingsPage> {
           child: TextField(
             onChanged: (v) => setState(() => _query = v),
             decoration: InputDecoration(
-              hintText: 'Search my listings',
+              hintText: l.hostSearchListings,
               prefixIcon: const Icon(Icons.search),
               isDense: true,
               filled: true,
@@ -232,6 +229,7 @@ class _ListingCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = place;
+    final l = AppLocalizations.of(context);
     final ink = dashInk(context);
     final muted = ink.withValues(alpha: 0.65);
     const fallback = DecoratedBox(
@@ -244,9 +242,12 @@ class _ListingCard extends StatelessWidget {
         child: Icon(Icons.image_outlined, color: Colors.white, size: 36),
       ),
     );
-    final cat = p.category.isEmpty
-        ? ''
-        : p.category[0].toUpperCase() + p.category.substring(1);
+    final cat = switch (p.category) {
+      'see' => l.navSee,
+      'eat' => l.navEat,
+      'do' => l.navDo,
+      _ => p.category,
+    };
 
     return Material(
       color: dashCard(context),
@@ -294,7 +295,7 @@ class _ListingCard extends StatelessWidget {
                           borderRadius: BorderRadius.circular(10),
                         ),
                         child: Text(
-                          '${p.photos.length} photo${p.photos.length == 1 ? '' : 's'}',
+                          l.photoCount(p.photos.length),
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 11,
@@ -324,11 +325,11 @@ class _ListingCard extends StatelessWidget {
                   Text(
                     [
                       if (cat.isNotEmpty) cat,
-                      if (p.mood != null) p.mood!,
+                      if (p.mood != null) moodLabel(l, p.mood!),
                       p.price == null
-                          ? 'No price'
-                          : '${dashMoney(p.price!)} / person',
-                      p.bookable ? 'Bookable' : 'Not bookable',
+                          ? l.hostNoPrice
+                          : l.hostPerPerson(dashMoney(p.price!)),
+                      p.bookable ? l.hostBookable : l.hostNotBookable,
                     ].join(' · '),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -338,7 +339,7 @@ class _ListingCard extends StatelessWidget {
                     Padding(
                       padding: const EdgeInsets.only(top: 6),
                       child: Text(
-                        'Admin: ${p.rejectReason}',
+                        l.hostAdminNote(p.rejectReason!),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: GoogleFonts.workSans(
@@ -352,11 +353,11 @@ class _ListingCard extends StatelessWidget {
                       TextButton.icon(
                         onPressed: onEdit,
                         icon: const Icon(Icons.edit_outlined, size: 18),
-                        label: const Text('Edit'),
+                        label: Text(l.edit),
                       ),
                       const Spacer(),
                       IconButton(
-                        tooltip: 'Delete',
+                        tooltip: l.delete,
                         onPressed: onDelete,
                         icon: Icon(Icons.delete_outline, color: muted),
                       ),

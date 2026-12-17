@@ -277,4 +277,629 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get deleteForever => '永久删除';
+
+  @override
+  String dashServerError(Object status) {
+    return '服务器错误（$status）。请重试。';
+  }
+
+  @override
+  String get tryAgain => '重试';
+
+  @override
+  String get refresh => '刷新';
+
+  @override
+  String get seeAll => '查看全部';
+
+  @override
+  String get edit => '编辑';
+
+  @override
+  String get delete => '删除';
+
+  @override
+  String get dashCouldNotLoadPage => '无法加载此页面';
+
+  @override
+  String get reasonRequired => '原因（必填）';
+
+  @override
+  String get noteOptional => '备注（选填）';
+
+  @override
+  String get statusLive => '已上线';
+
+  @override
+  String get statusAccepted => '已接受';
+
+  @override
+  String get statusPending => '待处理';
+
+  @override
+  String get statusRejected => '未通过';
+
+  @override
+  String get statusDeclined => '已拒绝';
+
+  @override
+  String get statusSuspended => '已暂停';
+
+  @override
+  String get statusCancelled => '已取消';
+
+  @override
+  String get statusCompleted => '已完成';
+
+  @override
+  String get statusEarned => '已赚取';
+
+  @override
+  String get statusComingUp => '即将到来';
+
+  @override
+  String peopleCount(int count) {
+    return '$count 人';
+  }
+
+  @override
+  String bookingCount(int count) {
+    return '$count 个预订';
+  }
+
+  @override
+  String photoCount(int count) {
+    return '$count 张照片';
+  }
+
+  @override
+  String reviewCount(int count) {
+    return '$count 条评价';
+  }
+
+  @override
+  String get moodCity => '城市';
+
+  @override
+  String get moodMountain => '山区';
+
+  @override
+  String get moodSea => '海边';
+
+  @override
+  String get moodCountryside => '乡村';
+
+  @override
+  String get reasonFake => '虚假或不实';
+
+  @override
+  String get reasonOffensive => '冒犯性内容';
+
+  @override
+  String get reasonSpam => '垃圾信息';
+
+  @override
+  String get reasonScam => '诈骗';
+
+  @override
+  String get reasonUnsafe => '不安全';
+
+  @override
+  String get reasonWrongInfo => '信息错误';
+
+  @override
+  String get reasonBadTreatment => '房东态度恶劣';
+
+  @override
+  String get reasonOther => '其他';
+
+  @override
+  String get hostDashboard => '房东后台';
+
+  @override
+  String get hostMyListings => '我的房源';
+
+  @override
+  String get hostNewListing => '新建房源';
+
+  @override
+  String get hostEditListing => '编辑房源';
+
+  @override
+  String get hostBookingRequests => '预订请求';
+
+  @override
+  String get hostReviews => '评价';
+
+  @override
+  String get hostEarnings => '收入';
+
+  @override
+  String get hostGoodMorning => '早上好';
+
+  @override
+  String get hostGoodAfternoon => '下午好';
+
+  @override
+  String get hostGoodEvening => '晚上好';
+
+  @override
+  String get hostHomeSubtitle => '这是您的房源今天的情况。';
+
+  @override
+  String get hostCouldNotLoadDashboard => '无法加载您的后台';
+
+  @override
+  String get hostLiveListings => '已上线房源';
+
+  @override
+  String hostWaitingApproval(int count) {
+    return '$count 个等待审核';
+  }
+
+  @override
+  String get hostNewBookingRequests => '新预订请求';
+
+  @override
+  String get hostAverageRating => '平均评分';
+
+  @override
+  String get hostEstimatedEarnings => '预计收入';
+
+  @override
+  String get hostFromFinishedTrips => '来自已完成的行程';
+
+  @override
+  String get hostNoNewRequests => '没有新请求';
+
+  @override
+  String get hostAllCaughtUp => '您已处理完毕。';
+
+  @override
+  String get hostLatestReviews => '最新评价';
+
+  @override
+  String get hostNoReviewsYet => '暂无评价';
+
+  @override
+  String get hostReviewsWillShow => '旅行者的评价会显示在这里。';
+
+  @override
+  String get hostNeedsAttention => '需要您处理';
+
+  @override
+  String hostListingNotApproved(Object name) {
+    return '“$name”未通过审核';
+  }
+
+  @override
+  String hostListingNotApprovedReason(Object name, Object reason) {
+    return '“$name”未通过审核：$reason';
+  }
+
+  @override
+  String get hostFixAndResend => '修改并重新提交';
+
+  @override
+  String get hostBookingsSubtitle => '接受或拒绝。接受后请电话联系旅行者——付款由双方直接进行。';
+
+  @override
+  String get hostFilterNew => '新的';
+
+  @override
+  String get hostFilterUpcoming => '即将到来';
+
+  @override
+  String get hostFilterPast => '过去和已关闭';
+
+  @override
+  String get hostCouldNotLoadBookings => '无法加载预订';
+
+  @override
+  String get hostNoUpcomingBookings => '没有即将到来的预订';
+
+  @override
+  String get hostNothingHereYet => '这里还没有内容';
+
+  @override
+  String get hostBookingAccepted => '已接受预订。请联系旅行者。';
+
+  @override
+  String get hostDeclineQuestion => '拒绝此请求？';
+
+  @override
+  String get hostDeclineReasonLabel => '原因（旅行者可见）';
+
+  @override
+  String get hostDeclineReasonHint => '例如：当天已订满';
+
+  @override
+  String get hostDecline => '拒绝';
+
+  @override
+  String get hostAccept => '接受';
+
+  @override
+  String get hostRequestDeclined => '已拒绝请求。';
+
+  @override
+  String get hostListingFallback => '房源';
+
+  @override
+  String hostYourReason(Object reason) {
+    return '您的原因：$reason';
+  }
+
+  @override
+  String hostDeleteListingQuestion(Object name) {
+    return '删除“$name”？';
+  }
+
+  @override
+  String get hostDeleteListingWarning => '这将删除该房源及其照片、预订和评价，且无法撤销。';
+
+  @override
+  String get hostKeepIt => '保留';
+
+  @override
+  String get hostListingDeleted => '房源已删除。';
+
+  @override
+  String get hostListingsSubtitle => '新建和编辑过的房源需经管理员审核后旅行者才能看到。';
+
+  @override
+  String get hostCouldNotLoadListings => '无法加载您的房源';
+
+  @override
+  String get hostNoListingsYet => '暂无房源';
+
+  @override
+  String get hostNoListingsYetMessage => '添加您的第一个旅游、餐厅或活动。管理员批准后即可上线。';
+
+  @override
+  String get hostCreateListing => '创建房源';
+
+  @override
+  String get hostNoListingsMatch => '没有匹配的房源';
+
+  @override
+  String hostFilterAll(int count) {
+    return '全部（$count）';
+  }
+
+  @override
+  String hostFilterLive(int count) {
+    return '已上线（$count）';
+  }
+
+  @override
+  String hostFilterPending(int count) {
+    return '待审核（$count）';
+  }
+
+  @override
+  String hostFilterRejected(int count) {
+    return '未通过（$count）';
+  }
+
+  @override
+  String hostFilterSuspended(int count) {
+    return '已暂停（$count）';
+  }
+
+  @override
+  String get hostSearchListings => '搜索我的房源';
+
+  @override
+  String get hostNoPrice => '无价格';
+
+  @override
+  String hostPerPerson(Object price) {
+    return '$price / 人';
+  }
+
+  @override
+  String get hostBookable => '可预订';
+
+  @override
+  String get hostNotBookable => '不可预订';
+
+  @override
+  String hostAdminNote(Object reason) {
+    return '管理员：$reason';
+  }
+
+  @override
+  String get hostEarningsSubtitle => '根据您已完成的行程估算。';
+
+  @override
+  String get hostCouldNotLoadEarnings => '无法加载收入';
+
+  @override
+  String get hostEarnedSoFar => '目前已赚取';
+
+  @override
+  String hostFinishedTrips(int count) {
+    return '$count 个已完成行程';
+  }
+
+  @override
+  String get hostComingUp => '即将到来';
+
+  @override
+  String hostAcceptedNotFinished(int count) {
+    return '$count 个已接受，尚未完成';
+  }
+
+  @override
+  String get hostThisMonth => '本月';
+
+  @override
+  String get hostGuestsHosted => '已接待客人';
+
+  @override
+  String get hostLast6Months => '最近 6 个月';
+
+  @override
+  String get hostByListing => '按房源';
+
+  @override
+  String get hostNoFinishedTrips => '暂无已完成的行程';
+
+  @override
+  String get hostNoFinishedTripsMessage => '行程完成后收入会显示在这里。';
+
+  @override
+  String get hostMoneyPerBooking => '每个预订的金额';
+
+  @override
+  String get hostNoAcceptedBookings => '暂无已接受的预订';
+
+  @override
+  String get hostNoAcceptedBookingsMessage => '接受预订请求后会显示在这里。';
+
+  @override
+  String get hostNoPriceSet => '未设置价格';
+
+  @override
+  String hostNoPriceWarning(int count) {
+    return '有 $count 个预订按 \$0 计算，因为该房源没有价格。请打开 房源 → 编辑，填写“每人价格”（房源会重新交由管理员审核）。';
+  }
+
+  @override
+  String get hostPaymentInfo =>
+      '旅行者直接向您付款——AngkorGo 目前不经手资金，因此没有结算，我们也绝不会索要银行信息。应用内结算计划在第 2 版推出。';
+
+  @override
+  String get hostReviewsSubtitle => '感谢旅行者并回答问题——回复是公开的。';
+
+  @override
+  String get hostCouldNotLoadReviews => '无法加载评价';
+
+  @override
+  String get hostNoReviewsYetMessage => '旅行者评价您的房源后会显示在这里。';
+
+  @override
+  String hostNeedsReply(int count) {
+    return '待回复（$count）';
+  }
+
+  @override
+  String get hostNoReviewsMatch => '没有符合筛选条件的评价';
+
+  @override
+  String hostVerifiedCount(int count) {
+    return '$count 条已验证';
+  }
+
+  @override
+  String get hostReplyRemoved => '回复已删除。';
+
+  @override
+  String get hostReplyPosted => '回复已发布。';
+
+  @override
+  String get hostReportReview => '举报此评价';
+
+  @override
+  String get hostReportReviewInfo =>
+      '管理员会进行审核。如果举报成立，该评价将被删除。房东同时最多可有 3 个未处理的举报。';
+
+  @override
+  String get reason => '原因';
+
+  @override
+  String get hostExplainWrong => '说明问题所在';
+
+  @override
+  String get hostAtLeast20 => '至少 20 个字符。';
+
+  @override
+  String get hostSendReport => '提交举报';
+
+  @override
+  String get hostReportSent => '举报已发送给管理员。';
+
+  @override
+  String get hostVerifiedVisit => '✓ 已验证到访';
+
+  @override
+  String get hostYourReply => '您的回复';
+
+  @override
+  String get hostYourPublicReply => '您的公开回复';
+
+  @override
+  String get hostReplyHint => '感谢您的光临……';
+
+  @override
+  String get hostPostReply => '发布回复';
+
+  @override
+  String get hostRemoveReply => '删除回复';
+
+  @override
+  String get hostReply => '回复';
+
+  @override
+  String get hostEditReply => '编辑回复';
+
+  @override
+  String get hostReport => '举报';
+
+  @override
+  String hostBadFileType(Object file) {
+    return '$file：请使用 JPG、PNG 或 WEBP。';
+  }
+
+  @override
+  String hostFileTooBig(Object file) {
+    return '$file 超过 5 MB。';
+  }
+
+  @override
+  String get hostNeedName => '请为您的房源命名。';
+
+  @override
+  String get hostPriceNumber => '价格必须是数字，例如 18 或 12.50';
+
+  @override
+  String get hostPriceRequired => '请设置每人价格。旅行者可预订此房源时必须填写。';
+
+  @override
+  String get hostMaxPeopleRange => '最多人数必须在 1 到 100 之间。';
+
+  @override
+  String get hostLatLngError => '请同时填写纬度和经度数字（或都留空）。';
+
+  @override
+  String get hostSavedNeedsReview => '已保存。主要信息的修改需先经管理员审核。';
+
+  @override
+  String get hostSentForApproval => '房源已提交审核！';
+
+  @override
+  String hostStatusLine(Object status) {
+    return '状态：$status';
+  }
+
+  @override
+  String get hostNewListingSubtitle => '告诉旅行者您的地方有什么特别之处。';
+
+  @override
+  String get hostSaveChanges => '保存修改';
+
+  @override
+  String get hostSendForApproval => '提交审核';
+
+  @override
+  String get hostLiveEditNote =>
+      '此房源已上线。修改名称、描述、照片、类别、氛围或价格后，房源会被隐藏，直到管理员再次批准。营业时间、联系方式、预订和位置会立即更新。';
+
+  @override
+  String get hostBasics => '基本信息';
+
+  @override
+  String get hostListingName => '房源名称';
+
+  @override
+  String get hostListingNameHint => '例如：洞里萨湖日落游船';
+
+  @override
+  String get hostCategory => '类别';
+
+  @override
+  String get hostCatSee => '看——景点和地标';
+
+  @override
+  String get hostCatEat => '吃——美食和饮品';
+
+  @override
+  String get hostCatDo => '玩——旅游和活动';
+
+  @override
+  String get hostMood => '氛围';
+
+  @override
+  String get hostNoMood => '无氛围';
+
+  @override
+  String get hostDescription => '描述';
+
+  @override
+  String get hostDescriptionHint => '旅行者会看到、吃到或做什么？需要带什么？';
+
+  @override
+  String get hostPriceAndBooking => '价格和预订';
+
+  @override
+  String get hostPriceLabel => '每人价格（美元）';
+
+  @override
+  String get hostPriceRequiredHelper => '旅行者可预订时必填。';
+
+  @override
+  String get hostLeaveEmptyIfFree => '免费请留空。';
+
+  @override
+  String get hostOpeningHours => '营业时间';
+
+  @override
+  String get hostOpeningHoursHint => '例如：每天下午 3–7 点';
+
+  @override
+  String get hostCanBook => '旅行者可以发送预订请求';
+
+  @override
+  String get hostCanBookSubtitle => '您可以接受或拒绝每个请求。应用内不付款。';
+
+  @override
+  String get hostMaxPeople => '每次预订最多人数';
+
+  @override
+  String get hostContactLocation => '联系方式和位置';
+
+  @override
+  String get hostContactPhone => '联系电话';
+
+  @override
+  String get hostLatitude => '纬度';
+
+  @override
+  String get hostLongitude => '经度';
+
+  @override
+  String get hostMapsTip => '提示：在 Google 地图中右键点击您的位置，再点击数字即可复制。';
+
+  @override
+  String get hostPhotos => '照片';
+
+  @override
+  String get hostAdd => '添加';
+
+  @override
+  String get hostClickToAddPhotos => '点击添加照片';
+
+  @override
+  String get hostPhotoRules => 'JPG、PNG 或 WEBP · 每张最大 5 MB';
+
+  @override
+  String get hostNewPhoto => '新';
+
+  @override
+  String get hostPreview => '预览';
+
+  @override
+  String get hostWhatNext => '接下来：管理员通常会在一天内审核您的房源。批准后，您会在“我的房源”中看到它显示为“已上线”。';
+
+  @override
+  String get hostPreviewName => '您的房源名称';
+
+  @override
+  String get hostPreviewDesc => '您的描述会显示在这里。';
+
+  @override
+  String hostFromPrice(Object price) {
+    return '$price 起 / 人';
+  }
 }

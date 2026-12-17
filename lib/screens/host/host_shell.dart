@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../data/bookings_repository.dart';
 import '../../data/profile_repository.dart';
+import '../../l10n/app_localizations.dart';
 import '../../models/host_place.dart';
 import '../../widgets/host/dash_shell.dart';
 import 'host_bookings_page.dart';
@@ -86,27 +87,28 @@ class _HostShellState extends State<HostShell> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return DashShell(
-      subtitle: 'Host dashboard',
+      subtitle: l.hostDashboard,
       userName: _name,
       selected: _page.index,
       onSelect: (i) => go(HostPage.values[i]),
       pageKey: '${_page.name}-${_editing?.id}',
       items: [
-        const DashNavItem(Icons.space_dashboard_outlined, 'Home'),
-        const DashNavItem(Icons.list_alt, 'My listings'),
+        DashNavItem(Icons.space_dashboard_outlined, l.navHome),
+        DashNavItem(Icons.list_alt, l.hostMyListings),
         DashNavItem(
           Icons.add_box_outlined,
-          _editing == null ? 'New listing' : 'Edit listing',
+          _editing == null ? l.hostNewListing : l.hostEditListing,
         ),
         DashNavItem(
           Icons.inbox_outlined,
-          'Booking requests',
+          l.hostBookingRequests,
           badge: _pendingRequests,
         ),
-        const DashNavItem(Icons.star_outline, 'Reviews'),
-        const DashNavItem(Icons.payments_outlined, 'Earnings'),
-        const DashNavItem(Icons.settings_outlined, 'Settings'),
+        DashNavItem(Icons.star_outline, l.hostReviews),
+        DashNavItem(Icons.payments_outlined, l.hostEarnings),
+        DashNavItem(Icons.settings_outlined, l.settings),
       ],
       child: _content(),
     );

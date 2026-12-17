@@ -285,4 +285,683 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteForever => 'Delete forever';
+
+  @override
+  String dashServerError(Object status) {
+    return 'Server error ($status). Please try again.';
+  }
+
+  @override
+  String get tryAgain => 'Try again';
+
+  @override
+  String get refresh => 'Refresh';
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
+  String get edit => 'Edit';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get dashCouldNotLoadPage => 'Couldn\'t load this page';
+
+  @override
+  String get reasonRequired => 'Reason (required)';
+
+  @override
+  String get noteOptional => 'Note (optional)';
+
+  @override
+  String get statusLive => 'Live';
+
+  @override
+  String get statusAccepted => 'Accepted';
+
+  @override
+  String get statusPending => 'Pending';
+
+  @override
+  String get statusRejected => 'Rejected';
+
+  @override
+  String get statusDeclined => 'Declined';
+
+  @override
+  String get statusSuspended => 'Suspended';
+
+  @override
+  String get statusCancelled => 'Cancelled';
+
+  @override
+  String get statusCompleted => 'Completed';
+
+  @override
+  String get statusEarned => 'Earned';
+
+  @override
+  String get statusComingUp => 'Coming up';
+
+  @override
+  String peopleCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count people',
+      one: '1 person',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String bookingCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bookings',
+      one: '1 booking',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String photoCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count photos',
+      one: '1 photo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String reviewCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count reviews',
+      one: '1 review',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get moodCity => 'City';
+
+  @override
+  String get moodMountain => 'Mountain';
+
+  @override
+  String get moodSea => 'Seaside';
+
+  @override
+  String get moodCountryside => 'Countryside';
+
+  @override
+  String get reasonFake => 'Fake or untrue';
+
+  @override
+  String get reasonOffensive => 'Offensive';
+
+  @override
+  String get reasonSpam => 'Spam';
+
+  @override
+  String get reasonScam => 'Scam';
+
+  @override
+  String get reasonUnsafe => 'Unsafe';
+
+  @override
+  String get reasonWrongInfo => 'Wrong information';
+
+  @override
+  String get reasonBadTreatment => 'Bad treatment by host';
+
+  @override
+  String get reasonOther => 'Other';
+
+  @override
+  String get hostDashboard => 'Host dashboard';
+
+  @override
+  String get hostMyListings => 'My listings';
+
+  @override
+  String get hostNewListing => 'New listing';
+
+  @override
+  String get hostEditListing => 'Edit listing';
+
+  @override
+  String get hostBookingRequests => 'Booking requests';
+
+  @override
+  String get hostReviews => 'Reviews';
+
+  @override
+  String get hostEarnings => 'Earnings';
+
+  @override
+  String get hostGoodMorning => 'Good morning';
+
+  @override
+  String get hostGoodAfternoon => 'Good afternoon';
+
+  @override
+  String get hostGoodEvening => 'Good evening';
+
+  @override
+  String get hostHomeSubtitle =>
+      'Here\'s what\'s happening with your listings today.';
+
+  @override
+  String get hostCouldNotLoadDashboard => 'Couldn\'t load your dashboard';
+
+  @override
+  String get hostLiveListings => 'Live listings';
+
+  @override
+  String hostWaitingApproval(int count) {
+    return '$count waiting for approval';
+  }
+
+  @override
+  String get hostNewBookingRequests => 'New booking requests';
+
+  @override
+  String get hostAverageRating => 'Average rating';
+
+  @override
+  String get hostEstimatedEarnings => 'Estimated earnings';
+
+  @override
+  String get hostFromFinishedTrips => 'From finished trips';
+
+  @override
+  String get hostNoNewRequests => 'No new requests';
+
+  @override
+  String get hostAllCaughtUp => 'You\'re all caught up.';
+
+  @override
+  String get hostLatestReviews => 'Latest reviews';
+
+  @override
+  String get hostNoReviewsYet => 'No reviews yet';
+
+  @override
+  String get hostReviewsWillShow => 'Reviews from travelers will show here.';
+
+  @override
+  String get hostNeedsAttention => 'Needs your attention';
+
+  @override
+  String hostListingNotApproved(Object name) {
+    return '“$name” was not approved';
+  }
+
+  @override
+  String hostListingNotApprovedReason(Object name, Object reason) {
+    return '“$name” was not approved: $reason';
+  }
+
+  @override
+  String get hostFixAndResend => 'Fix and resend';
+
+  @override
+  String get hostBookingsSubtitle =>
+      'Accept or decline. After you accept, contact the traveler by phone — payment happens directly between you.';
+
+  @override
+  String get hostFilterNew => 'New';
+
+  @override
+  String get hostFilterUpcoming => 'Upcoming';
+
+  @override
+  String get hostFilterPast => 'Past & closed';
+
+  @override
+  String get hostCouldNotLoadBookings => 'Couldn\'t load bookings';
+
+  @override
+  String get hostNoUpcomingBookings => 'No upcoming bookings';
+
+  @override
+  String get hostNothingHereYet => 'Nothing here yet';
+
+  @override
+  String get hostBookingAccepted =>
+      'Booking accepted. Please contact the traveler.';
+
+  @override
+  String get hostDeclineQuestion => 'Decline this request?';
+
+  @override
+  String get hostDeclineReasonLabel => 'Reason (the traveler will see this)';
+
+  @override
+  String get hostDeclineReasonHint => 'e.g. Fully booked that day';
+
+  @override
+  String get hostDecline => 'Decline';
+
+  @override
+  String get hostAccept => 'Accept';
+
+  @override
+  String get hostRequestDeclined => 'Request declined.';
+
+  @override
+  String get hostListingFallback => 'Listing';
+
+  @override
+  String hostYourReason(Object reason) {
+    return 'Your reason: $reason';
+  }
+
+  @override
+  String hostDeleteListingQuestion(Object name) {
+    return 'Delete “$name”?';
+  }
+
+  @override
+  String get hostDeleteListingWarning =>
+      'This removes the listing, its photos, bookings and reviews. It cannot be undone.';
+
+  @override
+  String get hostKeepIt => 'Keep it';
+
+  @override
+  String get hostListingDeleted => 'Listing deleted.';
+
+  @override
+  String get hostListingsSubtitle =>
+      'New and edited listings are checked by an admin before travelers can see them.';
+
+  @override
+  String get hostCouldNotLoadListings => 'Couldn\'t load your listings';
+
+  @override
+  String get hostNoListingsYet => 'No listings yet';
+
+  @override
+  String get hostNoListingsYetMessage =>
+      'Add your first tour, restaurant or activity. It goes live once an admin approves it.';
+
+  @override
+  String get hostCreateListing => 'Create a listing';
+
+  @override
+  String get hostNoListingsMatch => 'No listings match';
+
+  @override
+  String hostFilterAll(int count) {
+    return 'All ($count)';
+  }
+
+  @override
+  String hostFilterLive(int count) {
+    return 'Live ($count)';
+  }
+
+  @override
+  String hostFilterPending(int count) {
+    return 'Pending ($count)';
+  }
+
+  @override
+  String hostFilterRejected(int count) {
+    return 'Rejected ($count)';
+  }
+
+  @override
+  String hostFilterSuspended(int count) {
+    return 'Suspended ($count)';
+  }
+
+  @override
+  String get hostSearchListings => 'Search my listings';
+
+  @override
+  String get hostNoPrice => 'No price';
+
+  @override
+  String hostPerPerson(Object price) {
+    return '$price / person';
+  }
+
+  @override
+  String get hostBookable => 'Bookable';
+
+  @override
+  String get hostNotBookable => 'Not bookable';
+
+  @override
+  String hostAdminNote(Object reason) {
+    return 'Admin: $reason';
+  }
+
+  @override
+  String get hostEarningsSubtitle => 'An estimate from your finished trips.';
+
+  @override
+  String get hostCouldNotLoadEarnings => 'Couldn\'t load earnings';
+
+  @override
+  String get hostEarnedSoFar => 'Earned so far';
+
+  @override
+  String hostFinishedTrips(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count finished trips',
+      one: '1 finished trip',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get hostComingUp => 'Coming up';
+
+  @override
+  String hostAcceptedNotFinished(int count) {
+    return '$count accepted, not finished yet';
+  }
+
+  @override
+  String get hostThisMonth => 'This month';
+
+  @override
+  String get hostGuestsHosted => 'Guests hosted';
+
+  @override
+  String get hostLast6Months => 'Last 6 months';
+
+  @override
+  String get hostByListing => 'By listing';
+
+  @override
+  String get hostNoFinishedTrips => 'No finished trips yet';
+
+  @override
+  String get hostNoFinishedTripsMessage =>
+      'Earnings show here once a trip is finished.';
+
+  @override
+  String get hostMoneyPerBooking => 'Money per booking';
+
+  @override
+  String get hostNoAcceptedBookings => 'No accepted bookings yet';
+
+  @override
+  String get hostNoAcceptedBookingsMessage =>
+      'Accept a booking request and it shows up here.';
+
+  @override
+  String get hostNoPriceSet => 'no price set';
+
+  @override
+  String hostNoPriceWarning(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count bookings count',
+      one: '1 booking counts',
+    );
+    return '$_temp0 as \$0 because the listing has no price. Open Listings → Edit and fill in \"Price per person\" (the listing goes back to admin review).';
+  }
+
+  @override
+  String get hostPaymentInfo =>
+      'Travelers pay you directly — AngkorGo does not handle money yet, so there are no payouts and we never ask for bank details. In-app payouts are planned for version 2.';
+
+  @override
+  String get hostReviewsSubtitle =>
+      'Thank travelers and answer questions — replies are public.';
+
+  @override
+  String get hostCouldNotLoadReviews => 'Couldn\'t load reviews';
+
+  @override
+  String get hostNoReviewsYetMessage =>
+      'When travelers review your listings, they show here.';
+
+  @override
+  String hostNeedsReply(int count) {
+    return 'Needs a reply ($count)';
+  }
+
+  @override
+  String get hostNoReviewsMatch => 'No reviews match these filters';
+
+  @override
+  String hostVerifiedCount(int count) {
+    return '$count verified';
+  }
+
+  @override
+  String get hostReplyRemoved => 'Reply removed.';
+
+  @override
+  String get hostReplyPosted => 'Reply posted.';
+
+  @override
+  String get hostReportReview => 'Report this review';
+
+  @override
+  String get hostReportReviewInfo =>
+      'An admin will check it. If the report is upheld, the review is removed. Hosts can have 3 open reports at a time.';
+
+  @override
+  String get reason => 'Reason';
+
+  @override
+  String get hostExplainWrong => 'Explain what is wrong';
+
+  @override
+  String get hostAtLeast20 => 'At least 20 characters.';
+
+  @override
+  String get hostSendReport => 'Send report';
+
+  @override
+  String get hostReportSent => 'Report sent to the admin.';
+
+  @override
+  String get hostVerifiedVisit => '✓ Verified visit';
+
+  @override
+  String get hostYourReply => 'Your reply';
+
+  @override
+  String get hostYourPublicReply => 'Your public reply';
+
+  @override
+  String get hostReplyHint => 'Thank you for visiting…';
+
+  @override
+  String get hostPostReply => 'Post reply';
+
+  @override
+  String get hostRemoveReply => 'Remove reply';
+
+  @override
+  String get hostReply => 'Reply';
+
+  @override
+  String get hostEditReply => 'Edit reply';
+
+  @override
+  String get hostReport => 'Report';
+
+  @override
+  String hostBadFileType(Object file) {
+    return '$file: use JPG, PNG or WEBP.';
+  }
+
+  @override
+  String hostFileTooBig(Object file) {
+    return '$file is bigger than 5 MB.';
+  }
+
+  @override
+  String get hostNeedName => 'Please give your listing a name.';
+
+  @override
+  String get hostPriceNumber => 'Price must be a number, e.g. 18 or 12.50';
+
+  @override
+  String get hostPriceRequired =>
+      'Please set a price per person. It is required when travelers can book this listing.';
+
+  @override
+  String get hostMaxPeopleRange => 'Max people must be between 1 and 100.';
+
+  @override
+  String get hostLatLngError =>
+      'Enter both latitude and longitude as numbers (or leave both empty).';
+
+  @override
+  String get hostSavedNeedsReview =>
+      'Saved. Changes to the main details are checked by an admin first.';
+
+  @override
+  String get hostSentForApproval => 'Listing sent for approval!';
+
+  @override
+  String hostStatusLine(Object status) {
+    return 'Status: $status';
+  }
+
+  @override
+  String get hostNewListingSubtitle =>
+      'Tell travelers what makes your place special.';
+
+  @override
+  String get hostSaveChanges => 'Save changes';
+
+  @override
+  String get hostSendForApproval => 'Send for approval';
+
+  @override
+  String get hostLiveEditNote =>
+      'This listing is live. Changing the name, description, photo, category, mood or price hides it until an admin approves it again. Hours, contact, booking and location update right away.';
+
+  @override
+  String get hostBasics => 'Basics';
+
+  @override
+  String get hostListingName => 'Listing name';
+
+  @override
+  String get hostListingNameHint => 'e.g. Tonle Sap Sunset Cruise';
+
+  @override
+  String get hostCategory => 'Category';
+
+  @override
+  String get hostCatSee => 'See — sights & landmarks';
+
+  @override
+  String get hostCatEat => 'Eat — food & drink';
+
+  @override
+  String get hostCatDo => 'Do — tours & activities';
+
+  @override
+  String get hostMood => 'Mood';
+
+  @override
+  String get hostNoMood => 'No mood';
+
+  @override
+  String get hostDescription => 'Description';
+
+  @override
+  String get hostDescriptionHint =>
+      'What will travelers see, eat or do? What should they bring?';
+
+  @override
+  String get hostPriceAndBooking => 'Price & booking';
+
+  @override
+  String get hostPriceLabel => 'Price per person (USD)';
+
+  @override
+  String get hostPriceRequiredHelper => 'Required when travelers can book.';
+
+  @override
+  String get hostLeaveEmptyIfFree => 'Leave empty if free.';
+
+  @override
+  String get hostOpeningHours => 'Opening hours';
+
+  @override
+  String get hostOpeningHoursHint => 'e.g. Daily 3–7 pm';
+
+  @override
+  String get hostCanBook => 'Travelers can send booking requests';
+
+  @override
+  String get hostCanBookSubtitle =>
+      'You accept or decline each request. No payment in the app.';
+
+  @override
+  String get hostMaxPeople => 'Max people per booking';
+
+  @override
+  String get hostContactLocation => 'Contact & location';
+
+  @override
+  String get hostContactPhone => 'Contact phone';
+
+  @override
+  String get hostLatitude => 'Latitude';
+
+  @override
+  String get hostLongitude => 'Longitude';
+
+  @override
+  String get hostMapsTip =>
+      'Tip: in Google Maps, right-click your place and click the numbers to copy them.';
+
+  @override
+  String get hostPhotos => 'Photos';
+
+  @override
+  String get hostAdd => 'Add';
+
+  @override
+  String get hostClickToAddPhotos => 'Click to add photos';
+
+  @override
+  String get hostPhotoRules => 'JPG, PNG or WEBP · max 5 MB each';
+
+  @override
+  String get hostNewPhoto => 'New';
+
+  @override
+  String get hostPreview => 'Preview';
+
+  @override
+  String get hostWhatNext =>
+      'What happens next: an admin checks your listing, usually within a day. You will see it as “Live” in My listings once approved.';
+
+  @override
+  String get hostPreviewName => 'Your listing name';
+
+  @override
+  String get hostPreviewDesc => 'Your description will show here.';
+
+  @override
+  String hostFromPrice(Object price) {
+    return 'From $price / person';
+  }
 }

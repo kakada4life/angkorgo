@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../data/auth_repository.dart';
 import '../../data/profile_repository.dart';
+import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
 import 'dash_widgets.dart';
 
@@ -126,7 +127,7 @@ class _Sidebar extends StatelessWidget {
     final email = AuthRepository.currentEmail ?? '';
     final display = userName.isNotEmpty ? userName : email.split('@').first;
     final signOut = IconButton(
-      tooltip: 'Sign out',
+      tooltip: AppLocalizations.of(context).signOut,
       onPressed: ProfileRepository.signOut,
       icon: const Icon(Icons.logout, color: Colors.white70),
     );

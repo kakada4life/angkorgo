@@ -3,6 +3,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../data/host_repository.dart';
+import '../../l10n/app_localizations.dart';
 import '../../models/host_place.dart';
 import '../../theme/app_colors.dart';
 import '../../widgets/host/dash_widgets.dart';
@@ -57,6 +58,8 @@ class _HostListingFormPageState extends State<HostListingFormPage> {
 
   bool get _isEdit => widget.place != null;
 
+  AppLocalizations get _l => AppLocalizations.of(context);
+
   @override
   void initState() {
     super.initState();
@@ -92,13 +95,13 @@ class _HostListingFormPageState extends State<HostListingFormPage> {
       final ext = (f.extension ?? '').toLowerCase();
       if (!['jpg', 'jpeg', 'png', 'webp'].contains(ext)) {
         if (mounted) {
-          showDashMessage(context, '${f.name}: use JPG, PNG or WEBP.');
+          showDashMessage(context, _l.hostBadFileType(f.name));
         }
         continue;
       }
       final bytes = await f.readAsBytes();
       if (bytes.length > _maxPhotoBytes) {
-        if (mounted) showDashMessage(context, '${f.name} is bigger than 5 MB.');
+        if (mounted) showDashMessage(context, _l.hostFileTooBig(f.name));
         continue;
       }
       setState(() => _newPhotos.add(_NewPhoto(f.name, bytes)));
@@ -118,25 +121,24 @@ class _HostListingFormPageState extends State<HostListingFormPage> {
 
   /// Friendly checks before sending — the database checks again.
   String? _check() {
-    if (_name.text.trim().isEmpty) return 'Please give your listing a name.';
+    if (_name.text.trim().isEmpty) return _l.hostNeedName;
     if (_price.text.trim().isNotEmpty &&
         (num.tryParse(_price.text.trim()) ?? -1) < 0) {
-      return 'Price must be a number, e.g. 18 or 12.50';
+      return _l.hostPriceNumber;
     }
     if (_bookable && _price.text.trim().isEmpty) {
-      return 'Please set a price per person. It is required when '
-          'travelers can book this listing.';
+      return _l.hostPriceRequired;
     }
     final max = int.tryParse(_maxPeople.text.trim());
     if (max == null || max < 1 || max > 100) {
-      return 'Max people must be between 1 and 100.';
+      return _l.hostMaxPeopleRange;
     }
     final hasLat = _lat.text.trim().isNotEmpty;
     final hasLng = _lng.text.trim().isNotEmpty;
     if (hasLat != hasLng ||
         (hasLat && double.tryParse(_lat.text.trim()) == null) ||
         (hasLng && double.tryParse(_lng.text.trim()) == null)) {
-      return 'Enter both latitude and longitude as numbers (or leave both empty).';
+      return _l.hostLatLngError;
     }
     return null;
   }
@@ -193,9 +195,7 @@ class _HostListingFormPageState extends State<HostListingFormPage> {
       if (!mounted) return;
       showDashMessage(
         context,
-        _isEdit
-            ? 'Saved. Changes to the main details are checked by an admin first.'
-            : 'Listing sent for approval!',
+        _isEdit ? _l.hostSavedNeedsReview : _l.hostSentForApproval,
       );
       widget.onDone();
     } catch (e) {
@@ -209,22 +209,23 @@ class _HostListingFormPageState extends State<HostListingFormPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l = _l;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         DashPageHeader(
-          title: _isEdit ? 'Edit listing' : 'New listing',
+          title: _isEdit ? l.hostEditListing : l.hostNewListing,
           subtitle: _isEdit
-              ? 'Status: ${widget.place!.status}'
-              : 'Tell travelers what makes your place special.',
+              ? l.hostStatusLine(statusLabel(l, widget.place!.status))
+              : l.hostNewListingSubtitle,
           actions: [
             DashButton(
-              label: 'Cancel',
+              label: l.cancel,
               outlined: true,
               onPressed: widget.onDone,
             ),
             DashButton(
-              label: _isEdit ? 'Save changes' : 'Send for approval',
+              label: _isEdit ? l.hostSaveChanges : l.hostSendForApproval,
               icon: Icons.check,
               busy: _saving,
               onPressed: _save,
@@ -234,13 +235,7 @@ class _HostListingFormPageState extends State<HostListingFormPage> {
         if (_isEdit && widget.place!.isLive)
           Padding(
             padding: const EdgeInsets.only(bottom: 16),
-            child: _Note(
-              icon: Icons.info_outline,
-              text:
-                  'This listing is live. Changing the name, description, photo, '
-                  'category, mood or price hides it until an admin approves it '
-                  'again. Hours, contact, booking and location update right away.',
-            ),
+            child: _Note(icon: Icons.info_outline, text: l.hostLiveEditNote),
           ),
         LayoutBuilder(
           builder: (context, c) {
@@ -321,39 +316,38 @@ class _HostListingFormPageState extends State<HostListingFormPage> {
   }
 
   Widget _form() {
+    final l = _l;
     const gap = SizedBox(height: 14);
     return Column(
       children: [
         DashCard(
-          title: 'Basics',
+          title: l.hostBasics,
           child: Column(
             children: [
               DashField(
                 controller: _name,
-                label: 'Listing name',
-                hint: 'e.g. Tonle Sap Sunset Cruise',
+                label: l.hostListingName,
+                hint: l.hostListingNameHint,
               ),
               gap,
               _pair(
                 _dropdown<String>(
-                  label: 'Category',
+                  label: l.hostCategory,
                   value: _category,
-                  options: const {
-                    'see': 'See — sights & landmarks',
-                    'eat': 'Eat — food & drink',
-                    'do': 'Do — tours & activities',
+                  options: {
+                    'see': l.hostCatSee,
+                    'eat': l.hostCatEat,
+                    'do': l.hostCatDo,
                   },
                   onChanged: (v) => setState(() => _category = v),
                 ),
                 _dropdown<String?>(
-                  label: 'Mood',
+                  label: l.hostMood,
                   value: _mood,
-                  options: const {
-                    null: 'No mood',
-                    'city': 'City',
-                    'mountain': 'Mountain',
-                    'sea': 'Seaside',
-                    'countryside': 'Countryside',
+                  options: {
+                    null: l.hostNoMood,
+                    for (final m in ['city', 'mountain', 'sea', 'countryside'])
+                      m: moodLabel(l, m),
                   },
                   onChanged: (v) => setState(() => _mood = v),
                 ),
@@ -361,9 +355,8 @@ class _HostListingFormPageState extends State<HostListingFormPage> {
               gap,
               DashField(
                 controller: _desc,
-                label: 'Description',
-                hint:
-                    'What will travelers see, eat or do? What should they bring?',
+                label: l.hostDescription,
+                hint: l.hostDescriptionHint,
                 maxLines: 6,
               ),
             ],
@@ -371,26 +364,26 @@ class _HostListingFormPageState extends State<HostListingFormPage> {
         ),
         const SizedBox(height: 16),
         DashCard(
-          title: 'Price & booking',
+          title: l.hostPriceAndBooking,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _pair(
                 DashField(
                   controller: _price,
-                  label: 'Price per person (USD)',
+                  label: l.hostPriceLabel,
                   hint: '18',
                   keyboard: const TextInputType.numberWithOptions(
                     decimal: true,
                   ),
                   helper: _bookable
-                      ? 'Required when travelers can book.'
-                      : 'Leave empty if free.',
+                      ? l.hostPriceRequiredHelper
+                      : l.hostLeaveEmptyIfFree,
                 ),
                 DashField(
                   controller: _hours,
-                  label: 'Opening hours',
-                  hint: 'e.g. Daily 3–7 pm',
+                  label: l.hostOpeningHours,
+                  hint: l.hostOpeningHoursHint,
                 ),
               ),
               gap,
@@ -399,17 +392,15 @@ class _HostListingFormPageState extends State<HostListingFormPage> {
                 activeThumbColor: AppColors.saffron400,
                 value: _bookable,
                 onChanged: (v) => setState(() => _bookable = v),
-                title: const Text('Travelers can send booking requests'),
-                subtitle: const Text(
-                  'You accept or decline each request. No payment in the app.',
-                ),
+                title: Text(l.hostCanBook),
+                subtitle: Text(l.hostCanBookSubtitle),
               ),
               if (_bookable)
                 SizedBox(
                   width: 220,
                   child: DashField(
                     controller: _maxPeople,
-                    label: 'Max people per booking',
+                    label: l.hostMaxPeople,
                     keyboard: TextInputType.number,
                   ),
                 ),
@@ -418,19 +409,19 @@ class _HostListingFormPageState extends State<HostListingFormPage> {
         ),
         const SizedBox(height: 16),
         DashCard(
-          title: 'Contact & location',
+          title: l.hostContactLocation,
           child: Column(
             children: [
               _pair(
                 DashField(
                   controller: _phone,
-                  label: 'Contact phone',
+                  label: l.hostContactPhone,
                   hint: '+855 12 000 000',
                   keyboard: TextInputType.phone,
                 ),
                 DashField(
                   controller: _email,
-                  label: 'Contact email',
+                  label: l.contactEmail,
                   keyboard: TextInputType.emailAddress,
                 ),
               ),
@@ -438,7 +429,7 @@ class _HostListingFormPageState extends State<HostListingFormPage> {
               _pair(
                 DashField(
                   controller: _lat,
-                  label: 'Latitude',
+                  label: l.hostLatitude,
                   hint: '13.4125',
                   keyboard: const TextInputType.numberWithOptions(
                     decimal: true,
@@ -447,7 +438,7 @@ class _HostListingFormPageState extends State<HostListingFormPage> {
                 ),
                 DashField(
                   controller: _lng,
-                  label: 'Longitude',
+                  label: l.hostLongitude,
                   hint: '103.8670',
                   keyboard: const TextInputType.numberWithOptions(
                     decimal: true,
@@ -459,8 +450,7 @@ class _HostListingFormPageState extends State<HostListingFormPage> {
               Align(
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  'Tip: in Google Maps, right-click your place and click the '
-                  'numbers to copy them.',
+                  l.hostMapsTip,
                   style: GoogleFonts.workSans(
                     fontSize: 12,
                     color: dashInk(context).withValues(alpha: 0.6),
@@ -475,14 +465,15 @@ class _HostListingFormPageState extends State<HostListingFormPage> {
   }
 
   Widget _side() {
+    final l = _l;
     return Column(
       children: [
         DashCard(
-          title: 'Photos',
+          title: l.hostPhotos,
           trailing: TextButton.icon(
             onPressed: _pickPhotos,
             icon: const Icon(Icons.add_photo_alternate_outlined),
-            label: const Text('Add'),
+            label: Text(l.hostAdd),
           ),
           child: _photos.isEmpty && _newPhotos.isEmpty
               ? InkWell(
@@ -506,14 +497,14 @@ class _HostListingFormPageState extends State<HostListingFormPage> {
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          'Click to add photos',
+                          l.hostClickToAddPhotos,
                           style: GoogleFonts.workSans(
                             fontWeight: FontWeight.w600,
                             color: AppColors.saffron600,
                           ),
                         ),
                         Text(
-                          'JPG, PNG or WEBP · max 5 MB each',
+                          l.hostPhotoRules,
                           style: GoogleFonts.workSans(
                             fontSize: 12,
                             color: AppColors.inkSoft,
@@ -535,21 +526,16 @@ class _HostListingFormPageState extends State<HostListingFormPage> {
                     for (final p in _newPhotos)
                       _Thumb(
                         image: Image.memory(p.bytes, fit: BoxFit.cover),
-                        label: 'New',
+                        label: l.hostNewPhoto,
                         onRemove: () => setState(() => _newPhotos.remove(p)),
                       ),
                   ],
                 ),
         ),
         const SizedBox(height: 16),
-        DashCard(title: 'Preview', child: _preview()),
+        DashCard(title: l.hostPreview, child: _preview()),
         const SizedBox(height: 16),
-        const _Note(
-          icon: Icons.verified_user_outlined,
-          text:
-              'What happens next: an admin checks your listing, usually within '
-              'a day. You will see it as “Live” in My listings once approved.',
-        ),
+        _Note(icon: Icons.verified_user_outlined, text: l.hostWhatNext),
       ],
     );
   }
@@ -575,14 +561,12 @@ class _HostListingFormPageState extends State<HostListingFormPage> {
         ),
         const SizedBox(height: 10),
         Text(
-          _name.text.trim().isEmpty ? 'Your listing name' : _name.text.trim(),
+          _name.text.trim().isEmpty ? _l.hostPreviewName : _name.text.trim(),
           style: GoogleFonts.fraunces(fontSize: 20, color: ink),
         ),
         const SizedBox(height: 4),
         Text(
-          _desc.text.trim().isEmpty
-              ? 'Your description will show here.'
-              : _desc.text.trim(),
+          _desc.text.trim().isEmpty ? _l.hostPreviewDesc : _desc.text.trim(),
           maxLines: 3,
           overflow: TextOverflow.ellipsis,
           style: GoogleFonts.workSans(
@@ -593,7 +577,7 @@ class _HostListingFormPageState extends State<HostListingFormPage> {
         if (price != null) ...[
           const SizedBox(height: 8),
           Text(
-            'From ${dashMoney(price)} / person',
+            _l.hostFromPrice(dashMoney(price)),
             style: GoogleFonts.workSans(
               fontWeight: FontWeight.w600,
               color: AppColors.saffron500,
