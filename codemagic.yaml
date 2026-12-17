@@ -1,0 +1,36 @@
+# Codemagic cloud build for the traveler iPhone app.
+# Makes an UNSIGNED app.ipa for testing only. Install it on the iPhone
+# with Sideloadly + a free Apple ID (Sideloadly signs it for you).
+# No code signing, no App Store / TestFlight publishing here.
+
+workflows:
+  ios-unsigned-test:
+    name: iOS unsigned test build
+    instance_type: mac_mini_m2        # Codemagic Mac machine
+    max_build_duration: 60            # minutes
+    environment:
+      flutter: 3.44.1                 # same Flutter version we use locally
+      xcode: latest
+      cocoapods: default
+    scripts:
+      - name: Get Flutter packages
+        script: flutter pub get
+
+      - name: Install CocoaPods
+        script: |
+          cd ios
+          pod install --repo-update
+
+      - name: Build iOS app (no code signing)
+        script: flutter build ios --release --no-codesign
+
+      - name: Pack Runner.app into app.ipa
+        script: |
+          rm -rf Payload app.ipa
+          mkdir Payload
+          cp -R build/ios/iphoneos/Runner.app Payload/
+          zip -qry app.ipa Payload
+          ls -lh app.ipa
+
+    artifacts:
+      - app.ipa
