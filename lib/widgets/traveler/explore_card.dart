@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
 
 /// The white place card used in the See / Eat / Do grids (Figma):
@@ -32,6 +33,7 @@ class ExploreCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final ink = Theme.of(context).textTheme.bodyMedium?.color ?? AppColors.ink;
     const grey = Color(0xFF757575);
@@ -110,7 +112,7 @@ class ExploreCard extends StatelessWidget {
                             const SizedBox(width: 4),
                             Expanded(
                               child: Text(
-                                'Explore',
+                                l.explore,
                                 style: GoogleFonts.workSans(
                                   fontSize: 14,
                                   fontWeight: FontWeight.w300,
@@ -120,7 +122,7 @@ class ExploreCard extends StatelessWidget {
                             ),
                             Semantics(
                               button: true,
-                              label: saved ? 'Remove bookmark' : 'Bookmark',
+                              label: saved ? l.removeBookmark : l.bookmark,
                               child: InkResponse(
                                 onTap: onBookmark,
                                 radius: 20,

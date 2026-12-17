@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../data/admin_repository.dart';
+import '../../l10n/app_localizations.dart';
 import '../../models/host_place.dart';
 import '../../theme/app_colors.dart';
 import '../../widgets/host/dash_widgets.dart';
@@ -30,20 +31,21 @@ class _AdminListingsPageState extends State<AdminListingsPage> {
   }
 
   Future<void> _set(HostPlace p, String status) async {
+    final l = AppLocalizations.of(context);
     String? reason;
     if (status == 'rejected' || status == 'suspended') {
       reason = await askDashReason(
         context,
         title: status == 'rejected'
-            ? 'Reject “${p.name}”?'
-            : 'Suspend “${p.name}”?',
+            ? l.adminRejectQuestion('“${p.name}”')
+            : l.adminSuspendQuestion('“${p.name}”'),
         message: status == 'rejected'
-            ? 'The host sees this reason and can fix the listing.'
-            : 'The listing is hidden from travelers right away.',
+            ? l.adminRejectListingMessage
+            : l.adminSuspendListingMessage,
         hint: status == 'rejected'
-            ? 'e.g. Photos are blurry, please add clearer ones'
-            : 'e.g. Several reports of unsafe boats',
-        confirmLabel: status == 'rejected' ? 'Reject' : 'Suspend',
+            ? l.adminRejectListingHint
+            : l.adminSuspendListingHint,
+        confirmLabel: status == 'rejected' ? l.adminReject : l.adminSuspend,
         danger: true,
       );
       if (reason == null) return;
@@ -52,9 +54,9 @@ class _AdminListingsPageState extends State<AdminListingsPage> {
       await AdminRepository.setPlaceStatus(p.id, status, reason: reason);
       if (!mounted) return;
       showDashMessage(context, switch (status) {
-        'approved' => '“${p.name}” is live.',
-        'rejected' => 'Listing rejected.',
-        _ => 'Listing suspended.',
+        'approved' => l.adminListingLive(p.name),
+        'rejected' => l.adminListingRejected,
+        _ => l.adminListingSuspended,
       });
       _reload();
     } catch (e) {
@@ -64,12 +66,13 @@ class _AdminListingsPageState extends State<AdminListingsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const DashPageHeader(
-          title: 'All listings',
-          subtitle: 'Check new and edited listings before travelers see them.',
+        DashPageHeader(
+          title: l.adminAllListings,
+          subtitle: l.adminListingsSubtitle,
         ),
         Wrap(
           spacing: 12,
@@ -77,11 +80,11 @@ class _AdminListingsPageState extends State<AdminListingsPage> {
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             DashTabs<String>(
-              tabs: const {
-                'pending': 'To review',
-                'approved': 'Live',
-                'rejected': 'Rejected',
-                'suspended': 'Suspended',
+              tabs: {
+                'pending': l.adminTabToReview,
+                'approved': l.statusLive,
+                'rejected': l.statusRejected,
+                'suspended': l.statusSuspended,
               },
               selected: _status,
               onChanged: (s) => setState(() {
@@ -94,7 +97,7 @@ class _AdminListingsPageState extends State<AdminListingsPage> {
               child: TextField(
                 onChanged: (v) => setState(() => _query = v.toLowerCase()),
                 decoration: InputDecoration(
-                  hintText: 'Search name or host',
+                  hintText: l.adminSearchNameOrHost,
                   prefixIcon: const Icon(Icons.search),
                   isDense: true,
                   filled: true,
@@ -129,9 +132,9 @@ class _AdminListingsPageState extends State<AdminListingsPage> {
                 child: DashEmpty(
                   icon: Icons.storefront_outlined,
                   title: _status == 'pending'
-                      ? 'Nothing to review'
-                      : 'No listings here',
-                  message: _status == 'pending' ? 'Nice work!' : null,
+                      ? l.adminNothingToReview
+                      : l.adminNoListingsHere,
+                  message: _status == 'pending' ? l.adminNiceWork : null,
                 ),
               );
             }
@@ -172,14 +175,19 @@ class _PlaceReviewCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = place;
+    final l = AppLocalizations.of(context);
     final ink = dashInk(context);
     final images = [
       if (p.coverUrl?.isNotEmpty ?? false) p.coverUrl!,
       ...p.photos.map((ph) => ph.url).where((u) => u != p.coverUrl),
     ];
-    final cat = p.category.isEmpty
-        ? '—'
-        : p.category[0].toUpperCase() + p.category.substring(1);
+    final cat = switch (p.category) {
+      'see' => l.navSee,
+      'eat' => l.navEat,
+      'do' => l.navDo,
+      '' => '—',
+      _ => p.category,
+    };
 
     final buttons = Wrap(
       spacing: 8,
@@ -187,16 +195,20 @@ class _PlaceReviewCard extends StatelessWidget {
       children: switch (p.status) {
         'pending' => [
           DashButton(
-            label: 'Reject',
+            label: l.adminReject,
             outlined: true,
             danger: true,
             onPressed: onReject,
           ),
-          DashButton(label: 'Approve', icon: Icons.check, onPressed: onApprove),
+          DashButton(
+            label: l.adminApprove,
+            icon: Icons.check,
+            onPressed: onApprove,
+          ),
         ],
         'approved' => [
           DashButton(
-            label: 'Suspend',
+            label: l.adminSuspend,
             icon: Icons.block,
             outlined: true,
             danger: true,
@@ -205,7 +217,7 @@ class _PlaceReviewCard extends StatelessWidget {
         ],
         _ => [
           DashButton(
-            label: 'Approve now',
+            label: l.adminApproveNow,
             icon: Icons.check,
             onPressed: onApprove,
           ),
@@ -233,14 +245,19 @@ class _PlaceReviewCard extends StatelessWidget {
           ],
         ),
         const SizedBox(height: 4),
-        DashInfoLine(Icons.person_outline, 'Host: ${p.hostName ?? 'none'}'),
+        DashInfoLine(
+          Icons.person_outline,
+          l.adminHostLine(p.hostName ?? l.adminNone),
+        ),
         DashInfoLine(
           Icons.category_outlined,
           [
             cat,
-            if (p.mood != null) p.mood!,
-            p.price == null ? 'no price' : '${dashMoney(p.price!)} / person',
-            p.bookable ? 'bookable (max ${p.maxPeople})' : 'not bookable',
+            if (p.mood != null) moodLabel(l, p.mood!),
+            p.price == null
+                ? l.hostNoPrice
+                : l.hostPerPerson(dashMoney(p.price!)),
+            p.bookable ? l.adminBookableMax(p.maxPeople) : l.hostNotBookable,
           ].join(' · '),
         ),
         if (p.openingHours != null)
@@ -260,7 +277,7 @@ class _PlaceReviewCard extends StatelessWidget {
                 ),
               ),
               icon: const Icon(Icons.map_outlined, size: 18),
-              label: const Text('Check on Google Maps'),
+              label: Text(l.adminCheckMaps),
             ),
           ),
         if ((p.description ?? '').isNotEmpty) ...[
@@ -272,7 +289,7 @@ class _PlaceReviewCard extends StatelessWidget {
         ],
         if (p.rejectReason != null && p.status != 'approved') ...[
           const SizedBox(height: 8),
-          DashInfoLine(Icons.info_outline, 'Last reason: ${p.rejectReason}'),
+          DashInfoLine(Icons.info_outline, l.adminLastReason(p.rejectReason!)),
         ],
         const SizedBox(height: 14),
         buttons,
@@ -286,10 +303,10 @@ class _PlaceReviewCard extends StatelessWidget {
               color: AppColors.saffron50,
               borderRadius: BorderRadius.circular(10),
             ),
-            child: const Center(
+            child: Center(
               child: Text(
-                'No photos',
-                style: TextStyle(color: AppColors.saffron600),
+                l.adminNoPhotos,
+                style: const TextStyle(color: AppColors.saffron600),
               ),
             ),
           )

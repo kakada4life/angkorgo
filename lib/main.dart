@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:intl/intl.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'l10n/app_localizations.dart';
 import 'theme/app_theme.dart';
@@ -36,6 +37,11 @@ class AngkorGoApp extends StatelessWidget {
           locale: localeController.value,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
+          // Dates (e.g. "Wed, 21 Oct") follow the chosen language too.
+          builder: (context, child) {
+            Intl.defaultLocale = Localizations.localeOf(context).toString();
+            return child!;
+          },
           home: const AuthGate(),
         );
       },

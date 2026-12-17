@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../data/admin_repository.dart';
-import '../../data/reports_repository.dart';
+import '../../l10n/app_localizations.dart';
 import '../../models/admin_models.dart';
 import '../../models/host_place.dart';
 import '../../models/profile.dart';
@@ -41,20 +41,16 @@ class _AdminReportsPageState extends State<AdminReportsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const DashPageHeader(
-          title: 'Reports',
-          subtitle:
-              'Check what travelers and hosts flagged. Look at the '
-              "reporter's track record before deciding.",
-        ),
+        DashPageHeader(title: l.adminReports, subtitle: l.adminReportsSubtitle),
         DashTabs<String>(
-          tabs: const {
-            'open': 'Open',
-            'upheld': 'Upheld',
-            'rejected': 'Rejected',
+          tabs: {
+            'open': l.adminTabOpen,
+            'upheld': l.adminTabUpheld,
+            'rejected': l.adminTabRejected,
           },
           selected: _status,
           onChanged: (s) => setState(() {
@@ -72,10 +68,10 @@ class _AdminReportsPageState extends State<AdminReportsPage> {
               return DashCard(
                 child: DashEmpty(
                   icon: Icons.verified_user_outlined,
-                  title: _status == 'open' ? 'No open reports' : 'Nothing here',
-                  message: _status == 'open'
-                      ? 'The community is behaving!'
-                      : null,
+                  title: _status == 'open'
+                      ? l.adminNoOpenReports
+                      : l.adminNothingHere,
+                  message: _status == 'open' ? l.adminCommunityGood : null,
                 ),
               );
             }
@@ -124,19 +120,18 @@ class _ReportCardState extends State<_ReportCard> {
 
   Future<void> _decide(bool uphold) async {
     final r = widget.report;
+    final l = AppLocalizations.of(context);
     final note = await askDashReason(
       context,
       title: uphold
-          ? (r.isReview
-                ? 'Uphold and delete the review?'
-                : 'Uphold this report?')
-          : 'Reject this report?',
+          ? (r.isReview ? l.adminUpholdDeleteQuestion : l.adminUpholdQuestion)
+          : l.adminRejectReportQuestion,
       message: uphold && r.isReview
-          ? 'The review is deleted and every other open report on it is closed.'
+          ? l.adminUpholdReviewMessage
           : uphold
-          ? 'After this, suspend the listing or its host if needed.'
-          : 'Nothing changes for the reported content.',
-      confirmLabel: uphold ? 'Uphold' : 'Reject report',
+          ? l.adminUpholdPlaceMessage
+          : l.adminRejectReportMessage,
+      confirmLabel: uphold ? l.adminUphold : l.adminRejectReport,
       required: false,
       danger: uphold,
     );
@@ -144,7 +139,10 @@ class _ReportCardState extends State<_ReportCard> {
     try {
       await AdminRepository.decideReport(r.id, uphold: uphold, note: note);
       if (!mounted) return;
-      showDashMessage(context, uphold ? 'Report upheld.' : 'Report rejected.');
+      showDashMessage(
+        context,
+        uphold ? l.adminReportUpheld : l.adminReportRejected,
+      );
       widget.onDecided();
     } catch (e) {
       if (mounted) showDashMessage(context, e);
@@ -152,11 +150,12 @@ class _ReportCardState extends State<_ReportCard> {
   }
 
   Future<void> _suspendPlace() async {
+    final l = AppLocalizations.of(context);
     final reason = await askDashReason(
       context,
-      title: 'Suspend this listing?',
-      message: 'It is hidden from travelers right away.',
-      confirmLabel: 'Suspend',
+      title: l.adminSuspendListingQuestion,
+      message: l.adminHiddenRightAway,
+      confirmLabel: l.adminSuspend,
       danger: true,
     );
     if (reason == null) return;
@@ -166,7 +165,7 @@ class _ReportCardState extends State<_ReportCard> {
         'suspended',
         reason: reason,
       );
-      if (mounted) showDashMessage(context, 'Listing suspended.');
+      if (mounted) showDashMessage(context, l.adminListingSuspended);
     } catch (e) {
       if (mounted) showDashMessage(context, e);
     }
@@ -175,6 +174,7 @@ class _ReportCardState extends State<_ReportCard> {
   @override
   Widget build(BuildContext context) {
     final r = widget.report;
+    final l = AppLocalizations.of(context);
     final ink = dashInk(context);
     final muted = ink.withValues(alpha: 0.7);
 
@@ -188,7 +188,7 @@ class _ReportCardState extends State<_ReportCard> {
           color: AppColors.saffron500,
         ),
         Text(
-          reportReasons[r.reason] ?? r.reason,
+          reportReasonLabel(l, r.reason),
           style: GoogleFonts.fraunces(
             fontSize: 18,
             fontWeight: FontWeight.w600,
@@ -201,7 +201,10 @@ class _ReportCardState extends State<_ReportCard> {
           _ => 'rejected',
         }),
         Text(
-          'on a ${r.targetType} · ${dashDate(r.createdAt.toLocal())}',
+          l.adminOnTarget(
+            targetTypeLabel(l, r.targetType),
+            dashDate(r.createdAt.toLocal()),
+          ),
           style: GoogleFonts.workSans(fontSize: 12, color: muted),
         ),
       ],
@@ -217,8 +220,12 @@ class _ReportCardState extends State<_ReportCard> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Reported by ${widget.reporter?.fullName ?? 'a user'}'
-            ' (${widget.reporter?.role ?? '?'})',
+            l.adminReportedBy(
+              widget.reporter?.fullName ?? l.adminAUser,
+              widget.reporter == null
+                  ? '?'
+                  : roleLabel(l, widget.reporter!.role),
+            ),
             style: GoogleFonts.workSans(
               fontWeight: FontWeight.w600,
               color: ink,
@@ -229,7 +236,7 @@ class _ReportCardState extends State<_ReportCard> {
             builder: (context, s) {
               if (!s.hasData) {
                 return Text(
-                  'Loading track record…',
+                  l.adminLoadingTrackRecord,
                   style: TextStyle(color: muted),
                 );
               }
@@ -239,9 +246,8 @@ class _ReportCardState extends State<_ReportCard> {
                   ? null
                   : (st.upheld / decided * 100).round();
               return Text(
-                '${st.sent} reports sent · ${st.upheld} upheld · '
-                '${st.rejected} rejected'
-                '${rate == null ? '' : ' · $rate% were right'}',
+                l.adminTrackRecord(st.sent, st.upheld, st.rejected) +
+                    (rate == null ? '' : ' · ${l.adminRightRate(rate)}'),
                 style: GoogleFonts.workSans(fontSize: 12, color: muted),
               );
             },
@@ -260,7 +266,7 @@ class _ReportCardState extends State<_ReportCard> {
           if (r.adminNote != null && r.adminNote!.isNotEmpty) ...[
             const SizedBox(height: 8),
             Text(
-              'Admin note: ${r.adminNote}',
+              l.adminNoteLine(r.adminNote!),
               style: GoogleFonts.workSans(fontSize: 12, color: muted),
             ),
           ],
@@ -277,9 +283,7 @@ class _ReportCardState extends State<_ReportCard> {
         final t = s.data;
         if (t == null) {
           return Text(
-            r.isReview
-                ? 'This review no longer exists (deleted).'
-                : 'This listing no longer exists.',
+            r.isReview ? l.adminReviewGone : l.adminListingGone,
             style: TextStyle(color: muted),
           );
         }
@@ -304,13 +308,13 @@ class _ReportCardState extends State<_ReportCard> {
                   ),
                 ),
                 Text(
-                  'on ${review.placeName ?? 'a listing'}'
-                  '${review.verified ? ' · verified visit' : ''}',
+                  l.adminOnPlace(review.placeName ?? l.adminAListing) +
+                      (review.verified ? ' · ${l.adminVerifiedVisitTag}' : ''),
                   style: GoogleFonts.workSans(fontSize: 12, color: muted),
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  review.comment ?? '(no text)',
+                  review.comment ?? l.adminNoText,
                   style: GoogleFonts.workSans(fontSize: 14, color: ink),
                 ),
               ],
@@ -339,7 +343,7 @@ class _ReportCardState extends State<_ReportCard> {
                       ),
                     ),
                     Text(
-                      'Host: ${place.hostName ?? 'none'}',
+                      l.adminHostLine(place.hostName ?? l.adminNone),
                       style: GoogleFonts.workSans(fontSize: 12, color: muted),
                     ),
                   ],
@@ -350,7 +354,7 @@ class _ReportCardState extends State<_ReportCard> {
                 const SizedBox(width: 8),
                 TextButton(
                   onPressed: _suspendPlace,
-                  child: const Text('Suspend listing'),
+                  child: Text(l.adminSuspendListing),
                 ),
               ],
             ],
@@ -386,12 +390,12 @@ class _ReportCardState extends State<_ReportCard> {
               runSpacing: 8,
               children: [
                 DashButton(
-                  label: 'Reject report',
+                  label: l.adminRejectReport,
                   outlined: true,
                   onPressed: () => _decide(false),
                 ),
                 DashButton(
-                  label: r.isReview ? 'Uphold & delete review' : 'Uphold',
+                  label: r.isReview ? l.adminUpholdDelete : l.adminUphold,
                   icon: Icons.gavel,
                   danger: true,
                   onPressed: () => _decide(true),

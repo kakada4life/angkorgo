@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/intl.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../data/bookings_repository.dart';
+import '../../l10n/app_localizations.dart';
 import '../../models/booking.dart';
 import '../../theme/app_colors.dart';
 import 'write_review_screen.dart';
@@ -45,20 +47,23 @@ class _MyTripScreenState extends State<MyTripScreen> {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
   }
 
+  AppLocalizations get _l => AppLocalizations.of(context);
+
   Future<void> _cancel(Booking b) async {
+    final l = _l;
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Cancel this request?'),
-        content: Text('${b.placeName ?? 'This place'} · ${_dateLabel(b.date)}'),
+        title: Text(l.tripCancelQuestion),
+        content: Text('${b.placeName ?? l.thisPlace} · ${_dateLabel(b.date)}'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Keep it'),
+            child: Text(l.hostKeepIt),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Cancel request'),
+            child: Text(l.tripCancelRequest),
           ),
         ],
       ),
@@ -67,7 +72,7 @@ class _MyTripScreenState extends State<MyTripScreen> {
     try {
       await BookingsRepository.cancel(b.id);
       if (!mounted) return;
-      _showMessage('Request cancelled.');
+      _showMessage(l.tripRequestCancelled);
       _reload();
     } on PostgrestException catch (e) {
       if (mounted) _showMessage(e.message);
@@ -76,7 +81,7 @@ class _MyTripScreenState extends State<MyTripScreen> {
 
   Future<void> _directions(Booking b) async {
     if (b.latitude == null || b.longitude == null) {
-      _showMessage('No location set for this place yet.');
+      _showMessage(_l.noLocationYet);
       return;
     }
     final uri = Uri.parse(
@@ -84,38 +89,39 @@ class _MyTripScreenState extends State<MyTripScreen> {
     );
     if (!await launchUrl(uri, mode: LaunchMode.externalApplication) &&
         mounted) {
-      _showMessage('Could not open Google Maps.');
+      _showMessage(_l.couldNotOpenMaps);
     }
   }
 
   Future<void> _callHost(Booking b) async {
     final phone = b.hostPhone?.replaceAll(' ', '');
     if (phone == null || phone.isEmpty) {
-      _showMessage("The host hasn't added a phone number yet.");
+      _showMessage(_l.tripNoHostPhone);
       return;
     }
     if (!await launchUrl(Uri.parse('tel:$phone')) && mounted) {
-      _showMessage('Could not open the phone app.');
+      _showMessage(_l.tripCouldNotOpenPhone);
     }
   }
 
   Future<void> _finishTrip(Booking b) async {
+    final l = _l;
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Finish this trip?'),
+        title: Text(l.tripFinishQuestion),
         content: Text(
-          '${b.placeName ?? 'This place'} · ${_dateLabel(b.date)}\n'
-          'You can then write a review.',
+          '${b.placeName ?? l.thisPlace} · ${_dateLabel(b.date)}\n'
+          '${l.tripFinishThenReview}',
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Not yet'),
+            child: Text(l.tripNotYet),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Finish trip'),
+            child: Text(l.tripFinish),
           ),
         ],
       ),
@@ -137,7 +143,7 @@ class _MyTripScreenState extends State<MyTripScreen> {
       MaterialPageRoute(
         builder: (_) => WriteReviewScreen(
           placeId: b.placeId,
-          placeName: b.placeName ?? 'This place',
+          placeName: b.placeName ?? _l.thisPlace,
           photoUrl: b.placePhotoUrl,
           visitLabel: _dateLabel(b.date),
           verified: b.status == 'accepted',
@@ -162,7 +168,7 @@ class _MyTripScreenState extends State<MyTripScreen> {
                 Padding(
                   padding: const EdgeInsets.fromLTRB(_side, 24, _side, 16),
                   child: Text(
-                    'My trips',
+                    _l.tripMyTrips,
                     style: GoogleFonts.fraunces(
                       fontSize: 24,
                       fontWeight: FontWeight.w600,
@@ -175,13 +181,13 @@ class _MyTripScreenState extends State<MyTripScreen> {
                   child: Row(
                     children: [
                       _TabPill(
-                        label: 'Upcoming',
+                        label: _l.tripUpcoming,
                         active: !_showPast,
                         onTap: () => setState(() => _showPast = false),
                       ),
                       const SizedBox(width: 9),
                       _TabPill(
-                        label: 'Past',
+                        label: _l.tripPast,
                         active: _showPast,
                         onTap: () => setState(() => _showPast = true),
                       ),
@@ -208,7 +214,7 @@ class _MyTripScreenState extends State<MyTripScreen> {
         if (snapshot.hasError) {
           final e = snapshot.error;
           return _Empty(
-            text: e is PostgrestException ? e.message : 'Error: $e',
+            text: e is PostgrestException ? e.message : _l.errorWith('$e'),
             onRefresh: _reload,
           );
         }
@@ -228,9 +234,7 @@ class _MyTripScreenState extends State<MyTripScreen> {
 
         if (items.isEmpty) {
           return _Empty(
-            text: _showPast
-                ? 'No past trips yet.'
-                : 'No upcoming trips.\nOpen a place and tap "Request to book".',
+            text: _showPast ? _l.tripNoPast : _l.tripNoUpcoming,
             onRefresh: _reload,
           );
         }
@@ -260,36 +264,19 @@ class _MyTripScreenState extends State<MyTripScreen> {
 // Helpers
 // ======================================================================
 
-const _weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-const _months = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'May',
-  'Jun',
-  'Jul',
-  'Aug',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dec',
-];
+// Dates follow the app's language (main.dart sets Intl.defaultLocale).
 
-/// "Wed 21 Oct"
-String _dateLabel(DateTime d) =>
-    '${_weekdays[d.weekday - 1]} ${d.day} ${_months[d.month - 1]}';
+/// "Wed, Oct 21"
+String _dateLabel(DateTime d) => DateFormat.MMMEd().format(d);
 
-/// "Today, 1:37 PM" or "21 Oct, 1:37 PM"
-String _sentLabel(DateTime utc) {
+/// "Today, 1:37 PM" or "Oct 21, 1:37 PM"
+String _sentLabel(AppLocalizations l, DateTime utc) {
   final d = utc.toLocal();
   final now = DateTime.now();
-  final h = d.hour % 12 == 0 ? 12 : d.hour % 12;
-  final time =
-      '$h:${d.minute.toString().padLeft(2, '0')} ${d.hour < 12 ? 'AM' : 'PM'}';
+  final time = DateFormat.jm().format(d);
   final sameDay =
       d.year == now.year && d.month == now.month && d.day == now.day;
-  return '${sameDay ? 'Today' : '${d.day} ${_months[d.month - 1]}'}, $time';
+  return sameDay ? l.tripToday(time) : '${DateFormat.MMMd().format(d)}, $time';
 }
 
 String _money(num v) => v == v.roundToDouble()
@@ -466,18 +453,19 @@ class _TripCard extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     // Status pill text + color.
+    final l = AppLocalizations.of(context);
     final (String label, Color color) = switch (b.status) {
-      'pending' => ('Waiting for host', _waiting),
-      'accepted' when b.isPast || b.isFinished => ('Completed', _waiting),
-      'accepted' => ('Confirmed', AppColors.successBg),
-      'declined' => ('Declined', _red),
-      _ => ('Cancelled', _grey),
+      'pending' => (l.tripWaitingHost, _waiting),
+      'accepted' when b.isPast || b.isFinished => (l.statusCompleted, _waiting),
+      'accepted' => (l.tripConfirmed, AppColors.successBg),
+      'declined' => (l.statusDeclined, _red),
+      _ => (l.statusCancelled, _grey),
     };
 
     // "Wed 21 Oct · 3 people · $54"
     final details = [
       _dateLabel(b.date),
-      '${b.people} ${b.people == 1 ? 'person' : 'people'}',
+      l.peopleCount(b.people),
       if (b.price != null) _money(b.price! * b.people),
     ].join(' · ');
 
@@ -503,7 +491,7 @@ class _TripCard extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      b.placeName ?? 'Place',
+                      b.placeName ?? l.tripPlaceFallback,
                       style: GoogleFonts.workSans(
                         fontSize: 16,
                         fontWeight: FontWeight.w600,
@@ -529,7 +517,7 @@ class _TripCard extends StatelessWidget {
           if (b.status == 'declined' && (b.declineReason ?? '').isNotEmpty) ...[
             const SizedBox(height: 6),
             Text(
-              'Host: ${b.declineReason}',
+              l.tripHostSaid(b.declineReason!),
               style: GoogleFonts.workSans(fontSize: 12, color: ink),
             ),
           ],
@@ -537,7 +525,7 @@ class _TripCard extends StatelessWidget {
             const SizedBox(height: 10),
             _Steps(sentAt: b.createdAt),
             const SizedBox(height: 12),
-            _SmallButton(label: 'Cancel request', onTap: onCancel),
+            _SmallButton(label: l.tripCancelRequest, onTap: onCancel),
           ],
           if (confirmed) ...[
             const SizedBox(height: 12),
@@ -546,15 +534,15 @@ class _TripCard extends StatelessWidget {
               runSpacing: 8,
               children: [
                 _SmallButton(
-                  label: 'Directions',
+                  label: l.tripDirections,
                   filled: true,
                   onTap: onDirections,
                 ),
-                _SmallButton(label: 'Call host', onTap: onCallHost),
+                _SmallButton(label: l.tripCallHost, onTap: onCallHost),
                 // Only on the trip day (the database checks this too).
                 if (b.isToday)
                   _SmallButton(
-                    label: 'Finish trip',
+                    label: l.tripFinish,
                     icon: Icons.check,
                     onTap: onFinish,
                   ),
@@ -564,7 +552,7 @@ class _TripCard extends StatelessWidget {
           if (completed) ...[
             const SizedBox(height: 12),
             _SmallButton(
-              label: 'Write a review',
+              label: l.tripWriteReview,
               icon: Icons.star,
               filled: true,
               onTap: onReview,
@@ -583,6 +571,7 @@ class _Steps extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     final ink = Theme.of(context).textTheme.bodyMedium?.color ?? AppColors.ink;
     return Container(
       width: double.infinity,
@@ -606,15 +595,15 @@ class _Steps extends StatelessWidget {
                 height: 12,
               ),
             ),
-            title: 'Request sent',
-            subtitle: _sentLabel(sentAt),
+            title: l.tripRequestSent,
+            subtitle: _sentLabel(l, sentAt),
             ink: ink,
           ),
           const SizedBox(height: 10),
           _Step(
             circle: _numberCircle('2', AppColors.saffron400, Colors.white),
-            title: 'Host is reviewing',
-            subtitle: 'Usually replies within a day',
+            title: l.tripHostReviewing,
+            subtitle: l.tripUsuallyReplies,
             ink: ink,
           ),
           const SizedBox(height: 10),
@@ -624,9 +613,9 @@ class _Steps extends StatelessWidget {
               const Color(0x80D9840A),
               Colors.black.withValues(alpha: 0.5),
             ),
-            title: 'Confirmed',
+            title: l.tripConfirmed,
             // No push notifications in v1 — the host reaches out directly.
-            subtitle: 'The host will contact you',
+            subtitle: l.tripHostWillContact,
             ink: ink,
           ),
         ],

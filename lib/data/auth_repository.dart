@@ -24,16 +24,27 @@ class AuthRepository {
 
   /// New accounts are travelers. The name is saved into the profile by the
   /// database trigger (handle_new_user reads `full_name`).
+  /// Signing up as a host: pass [businessName] and [phone]. The trigger then
+  /// sends a host application; the account becomes host once an admin
+  /// approves it.
   static Future<void> signUp({
     required String email,
     required String password,
     String? fullName,
+    String? businessName,
+    String? phone,
   }) async {
     final name = fullName?.trim() ?? '';
+    final business = businessName?.trim() ?? '';
+    final hostPhone = phone?.trim() ?? '';
     await _auth.signUp(
       email: email.trim(),
       password: password,
-      data: name.isEmpty ? null : {'full_name': name},
+      data: {
+        if (name.isNotEmpty) 'full_name': name,
+        if (business.isNotEmpty) 'host_business_name': business,
+        if (hostPhone.isNotEmpty) 'host_phone': hostPhone,
+      },
     );
   }
 

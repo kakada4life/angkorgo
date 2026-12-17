@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../data/bookings_repository.dart';
+import '../../l10n/app_localizations.dart';
 import '../../models/booking.dart';
 import '../../theme/app_colors.dart';
 import '../../widgets/host/dash_widgets.dart';
@@ -36,17 +37,16 @@ class _HostBookingsPageState extends State<HostBookingsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         DashPageHeader(
-          title: 'Booking requests',
-          subtitle:
-              'Accept or decline. After you accept, contact the traveler by '
-              'phone — payment happens directly between you.',
+          title: l.hostBookingRequests,
+          subtitle: l.hostBookingsSubtitle,
           actions: [
             DashButton(
-              label: 'Refresh',
+              label: l.refresh,
               icon: Icons.refresh,
               outlined: true,
               onPressed: _reload,
@@ -55,10 +55,13 @@ class _HostBookingsPageState extends State<HostBookingsPage> {
         ),
         SegmentedButton<_Filter>(
           showSelectedIcon: false,
-          segments: const [
-            ButtonSegment(value: _Filter.pending, label: Text('New')),
-            ButtonSegment(value: _Filter.upcoming, label: Text('Upcoming')),
-            ButtonSegment(value: _Filter.past, label: Text('Past & closed')),
+          segments: [
+            ButtonSegment(value: _Filter.pending, label: Text(l.hostFilterNew)),
+            ButtonSegment(
+              value: _Filter.upcoming,
+              label: Text(l.hostFilterUpcoming),
+            ),
+            ButtonSegment(value: _Filter.past, label: Text(l.hostFilterPast)),
           ],
           selected: {_filter},
           onSelectionChanged: (s) => setState(() => _filter = s.first),
@@ -82,7 +85,7 @@ class _HostBookingsPageState extends State<HostBookingsPage> {
               return DashCard(
                 child: DashEmpty(
                   icon: Icons.cloud_off,
-                  title: "Couldn't load bookings",
+                  title: l.hostCouldNotLoadBookings,
                   message: '${snap.error}',
                 ),
               );
@@ -110,9 +113,9 @@ class _HostBookingsPageState extends State<HostBookingsPage> {
                 child: DashEmpty(
                   icon: Icons.inbox_outlined,
                   title: switch (_filter) {
-                    _Filter.pending => 'No new requests',
-                    _Filter.upcoming => 'No upcoming bookings',
-                    _Filter.past => 'Nothing here yet',
+                    _Filter.pending => l.hostNoNewRequests,
+                    _Filter.upcoming => l.hostNoUpcomingBookings,
+                    _Filter.past => l.hostNothingHereYet,
                   },
                 ),
               );
@@ -160,7 +163,7 @@ class _BookingRequestTileState extends State<BookingRequestTile> {
       if (!mounted) return;
       showDashMessage(
         context,
-        'Booking accepted. Please contact the traveler.',
+        AppLocalizations.of(context).hostBookingAccepted,
       );
       widget.onChanged();
     } catch (e) {
@@ -172,27 +175,28 @@ class _BookingRequestTileState extends State<BookingRequestTile> {
 
   Future<void> _decline() async {
     final reason = TextEditingController();
+    final l = AppLocalizations.of(context);
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Decline this request?'),
+        title: Text(l.hostDeclineQuestion),
         content: SizedBox(
           width: 420,
           child: DashField(
             controller: reason,
-            label: 'Reason (the traveler will see this)',
-            hint: 'e.g. Fully booked that day',
+            label: l.hostDeclineReasonLabel,
+            hint: l.hostDeclineReasonHint,
             maxLines: 3,
           ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
-            child: const Text('Back'),
+            child: Text(l.back),
           ),
           TextButton(
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Decline'),
+            child: Text(l.hostDecline),
           ),
         ],
       ),
@@ -202,7 +206,7 @@ class _BookingRequestTileState extends State<BookingRequestTile> {
     try {
       await BookingsRepository.decline(widget.booking.id, reason.text);
       if (!mounted) return;
-      showDashMessage(context, 'Request declined.');
+      showDashMessage(context, l.hostRequestDeclined);
       widget.onChanged();
     } catch (e) {
       if (mounted) showDashMessage(context, e);
@@ -214,6 +218,7 @@ class _BookingRequestTileState extends State<BookingRequestTile> {
   @override
   Widget build(BuildContext context) {
     final b = widget.booking;
+    final l = AppLocalizations.of(context);
     final ink = dashInk(context);
     final status = b.status == 'accepted' && b.isPast ? 'completed' : b.status;
     final total = b.price == null ? null : b.price! * b.people;
@@ -228,7 +233,7 @@ class _BookingRequestTileState extends State<BookingRequestTile> {
           runSpacing: 4,
           children: [
             Text(
-              b.placeName ?? 'Listing',
+              b.placeName ?? l.hostListingFallback,
               style: GoogleFonts.workSans(
                 fontSize: 15,
                 fontWeight: FontWeight.w600,
@@ -242,7 +247,7 @@ class _BookingRequestTileState extends State<BookingRequestTile> {
         Text(
           [
             dashDate(b.date),
-            '${b.people} ${b.people == 1 ? 'person' : 'people'}',
+            l.peopleCount(b.people),
             if (total != null) dashMoney(total),
           ].join('  ·  '),
           style: GoogleFonts.workSans(
@@ -269,7 +274,7 @@ class _BookingRequestTileState extends State<BookingRequestTile> {
           Padding(
             padding: const EdgeInsets.only(top: 6),
             child: Text(
-              'Your reason: ${b.declineReason}',
+              l.hostYourReason(b.declineReason!),
               style: GoogleFonts.workSans(
                 fontSize: 12,
                 color: ink.withValues(alpha: 0.6),
@@ -284,13 +289,13 @@ class _BookingRequestTileState extends State<BookingRequestTile> {
       runSpacing: 8,
       children: [
         DashButton(
-          label: 'Decline',
+          label: l.hostDecline,
           outlined: true,
           danger: true,
           onPressed: _busy ? null : _decline,
         ),
         DashButton(
-          label: 'Accept',
+          label: l.hostAccept,
           icon: Icons.check,
           busy: _busy,
           onPressed: _accept,

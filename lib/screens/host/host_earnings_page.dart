@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../data/bookings_repository.dart';
+import '../../l10n/app_localizations.dart';
 import '../../models/booking.dart';
 import '../../theme/app_colors.dart';
 import '../../widgets/host/dash_widgets.dart';
@@ -26,13 +27,11 @@ class _HostEarningsPageState extends State<HostEarningsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const DashPageHeader(
-          title: 'Earnings',
-          subtitle: 'An estimate from your finished trips.',
-        ),
+        DashPageHeader(title: l.hostEarnings, subtitle: l.hostEarningsSubtitle),
         const _InfoBanner(),
         const SizedBox(height: 16),
         FutureBuilder<List<Booking>>(
@@ -48,7 +47,7 @@ class _HostEarningsPageState extends State<HostEarningsPage> {
               return DashCard(
                 child: DashEmpty(
                   icon: Icons.cloud_off,
-                  title: "Couldn't load earnings",
+                  title: l.hostCouldNotLoadEarnings,
                   message: '${snap.error}',
                 ),
               );
@@ -61,6 +60,7 @@ class _HostEarningsPageState extends State<HostEarningsPage> {
   }
 
   Widget _body(List<Booking> accepted) {
+    final l = AppLocalizations.of(context);
     final now = DateTime.now();
     final completed = accepted.where((b) => b.isCompleted).toList();
     final upcoming = accepted.where((b) => !b.isCompleted).toList();
@@ -87,7 +87,7 @@ class _HostEarningsPageState extends State<HostEarningsPage> {
     // Per listing.
     final perPlace = <String, (num, int)>{};
     for (final b in completed) {
-      final key = b.placeName ?? 'Listing';
+      final key = b.placeName ?? l.hostListingFallback;
       final (total, count) = perPlace[key] ?? (0, 0);
       perPlace[key] = (total + _value(b), count + 1);
     }
@@ -105,27 +105,27 @@ class _HostEarningsPageState extends State<HostEarningsPage> {
         final w = (c.maxWidth - gap * (cols - 1)) / cols;
         final tiles = [
           StatTile(
-            label: 'Earned so far',
+            label: l.hostEarnedSoFar,
             value: dashMoney(sum(completed)),
-            hint: '${completed.length} finished trips',
+            hint: l.hostFinishedTrips(completed.length),
             icon: Icons.savings_outlined,
             color: AppColors.success,
           ),
           StatTile(
-            label: 'Coming up',
+            label: l.hostComingUp,
             value: dashMoney(sum(upcoming)),
-            hint: '${upcoming.length} accepted, not finished yet',
+            hint: l.hostAcceptedNotFinished(upcoming.length),
             icon: Icons.event_available_outlined,
           ),
           StatTile(
-            label: 'This month',
+            label: l.hostThisMonth,
             value: dashMoney(sum(thisMonth)),
             hint: dashMonth(now),
             icon: Icons.calendar_month_outlined,
             color: AppColors.seaside,
           ),
           StatTile(
-            label: 'Guests hosted',
+            label: l.hostGuestsHosted,
             value: '${completed.fold<int>(0, (s, b) => s + b.people)}',
             icon: Icons.groups_outlined,
             color: AppColors.cityNeon,
@@ -146,20 +146,20 @@ class _HostEarningsPageState extends State<HostEarningsPage> {
             ),
             const SizedBox(height: 24),
             DashCard(
-              title: 'Last 6 months',
+              title: l.hostLast6Months,
               child: _BarChart(
-                labels: [for (final m in months) dashMonth(m).substring(0, 3)],
+                labels: [for (final m in months) dashMonthShort(m)],
                 values: perMonth,
               ),
             ),
             const SizedBox(height: 16),
             DashCard(
-              title: 'By listing',
+              title: l.hostByListing,
               child: placeRows.isEmpty
-                  ? const DashEmpty(
+                  ? DashEmpty(
                       icon: Icons.payments_outlined,
-                      title: 'No finished trips yet',
-                      message: 'Earnings show here once a trip is finished.',
+                      title: l.hostNoFinishedTrips,
+                      message: l.hostNoFinishedTripsMessage,
                     )
                   : Column(
                       children: [
@@ -171,9 +171,7 @@ class _HostEarningsPageState extends State<HostEarningsPage> {
                               color: AppColors.saffron400,
                             ),
                             title: Text(e.key),
-                            subtitle: Text(
-                              '${e.value.$2} booking${e.value.$2 == 1 ? '' : 's'}',
-                            ),
+                            subtitle: Text(l.bookingCount(e.value.$2)),
                             trailing: Text(
                               dashMoney(e.value.$1),
                               style: GoogleFonts.workSans(
@@ -187,12 +185,12 @@ class _HostEarningsPageState extends State<HostEarningsPage> {
             ),
             const SizedBox(height: 16),
             DashCard(
-              title: 'Money per booking',
+              title: l.hostMoneyPerBooking,
               child: allTrips.isEmpty
-                  ? const DashEmpty(
+                  ? DashEmpty(
                       icon: Icons.receipt_long_outlined,
-                      title: 'No accepted bookings yet',
-                      message: 'Accept a booking request and it shows up here.',
+                      title: l.hostNoAcceptedBookings,
+                      message: l.hostNoAcceptedBookingsMessage,
                     )
                   : Column(
                       children: [for (final b in allTrips) _BookingMoneyRow(b)],
@@ -213,10 +211,11 @@ class _BookingMoneyRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     final ink = dashInk(context);
-    final people = '${b.people} ${b.people == 1 ? 'person' : 'people'}';
+    final people = l.peopleCount(b.people);
     final detail = b.price == null
-        ? '${dashDate(b.date)} · $people · no price set'
+        ? '${dashDate(b.date)} · $people · ${l.hostNoPriceSet}'
         : '${dashDate(b.date)} · $people × ${dashMoney(b.price!)}';
     return ListTile(
       contentPadding: EdgeInsets.zero,
@@ -224,7 +223,7 @@ class _BookingMoneyRow extends StatelessWidget {
         b.isCompleted ? Icons.check_circle_outline : Icons.schedule,
         color: b.isCompleted ? AppColors.success : AppColors.saffron400,
       ),
-      title: Text(b.placeName ?? 'Listing'),
+      title: Text(b.placeName ?? l.hostListingFallback),
       subtitle: Text(detail),
       trailing: Wrap(
         spacing: 10,
@@ -268,9 +267,7 @@ class _NoPriceBanner extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              '$count booking${count == 1 ? '' : 's'} count as \$0 because the '
-              'listing has no price. Open Listings → Edit and fill in '
-              '"Price per person" (the listing goes back to admin review).',
+              AppLocalizations.of(context).hostNoPriceWarning(count),
               style: GoogleFonts.workSans(fontSize: 13, color: red),
             ),
           ),
@@ -299,9 +296,7 @@ class _InfoBanner extends StatelessWidget {
           const SizedBox(width: 10),
           Expanded(
             child: Text(
-              'Travelers pay you directly — AngkorGo does not handle money '
-              'yet, so there are no payouts and we never ask for bank '
-              'details. In-app payouts are planned for version 2.',
+              AppLocalizations.of(context).hostPaymentInfo,
               style: GoogleFonts.workSans(fontSize: 13, color: AppColors.ink),
             ),
           ),

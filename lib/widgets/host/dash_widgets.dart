@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/intl.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
 
 /// Shared building blocks for the host (and later admin) web dashboard,
@@ -22,13 +24,14 @@ Color dashCard(BuildContext context) =>
 
 /// Shows the database's message (written for users) in a SnackBar.
 void showDashMessage(BuildContext context, Object errorOrText) {
+  final l = AppLocalizations.of(context);
   final text = switch (errorOrText) {
     PostgrestException e => e.message,
     AuthException e => e.message,
     StorageException e => e.message,
-    FunctionException e => 'Server error (${e.status}). Please try again.',
+    FunctionException e => l.dashServerError('${e.status}'),
     String s => s,
-    _ => 'Something went wrong: $errorOrText',
+    _ => l.somethingWentWrong('$errorOrText'),
   };
   ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
 }
@@ -236,23 +239,19 @@ class StatusChip extends StatelessWidget {
   final String status;
   const StatusChip(this.status, {super.key});
 
-  static (String, Color) _style(String s) => switch (s) {
-    'approved' => ('Live', AppColors.success),
-    'accepted' => ('Accepted', AppColors.success),
-    'pending' => ('Pending', AppColors.saffron400),
-    'rejected' => ('Rejected', const Color(0xFFC0392B)),
-    'declined' => ('Declined', const Color(0xFFC0392B)),
-    'suspended' => ('Suspended', const Color(0xFF7A1FA0)),
-    'cancelled' => ('Cancelled', const Color(0xFF757575)),
-    'completed' => ('Completed', AppColors.saffron500),
-    'earned' => ('Earned', AppColors.success),
-    'upcoming' => ('Coming up', AppColors.saffron400),
-    _ => (s, const Color(0xFF757575)),
+  static Color _color(String s) => switch (s) {
+    'approved' || 'accepted' || 'earned' => AppColors.success,
+    'pending' || 'upcoming' => AppColors.saffron400,
+    'rejected' || 'declined' => const Color(0xFFC0392B),
+    'suspended' => const Color(0xFF7A1FA0),
+    'completed' => AppColors.saffron500,
+    _ => const Color(0xFF757575),
   };
 
   @override
   Widget build(BuildContext context) {
-    final (label, color) = _style(status);
+    final label = statusLabel(AppLocalizations.of(context), status);
+    final color = _color(status);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
       decoration: BoxDecoration(
@@ -491,28 +490,86 @@ String dashMoney(num v) => v == v.roundToDouble()
     ? '\$${v.toStringAsFixed(0)}'
     : '\$${v.toStringAsFixed(2)}';
 
-const _months = [
-  'Jan',
-  'Feb',
-  'Mar',
-  'Apr',
-  'May',
-  'Jun',
-  'Jul',
-  'Aug',
-  'Sep',
-  'Oct',
-  'Nov',
-  'Dec',
-];
-const _weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+// Dates use the app's current language (main.dart sets Intl.defaultLocale).
 
-/// "Wed 21 Oct 2026"
-String dashDate(DateTime d) =>
-    '${_weekdays[d.weekday - 1]} ${d.day} ${_months[d.month - 1]} ${d.year}';
+/// "Wed, 21 Oct 2026"
+String dashDate(DateTime d) => DateFormat.yMMMEd().format(d);
 
 /// "Oct 2026"
-String dashMonth(DateTime d) => '${_months[d.month - 1]} ${d.year}';
+String dashMonth(DateTime d) => DateFormat.yMMM().format(d);
+
+/// "Oct" — short month name for chart labels.
+String dashMonthShort(DateTime d) => DateFormat.MMM().format(d);
+
+/// A database status ('approved', 'pending'…) in the user's language.
+String statusLabel(AppLocalizations l, String status) => switch (status) {
+  'approved' => l.statusLive,
+  'accepted' => l.statusAccepted,
+  'pending' => l.statusPending,
+  'rejected' => l.statusRejected,
+  'declined' => l.statusDeclined,
+  'suspended' => l.statusSuspended,
+  'cancelled' => l.statusCancelled,
+  'completed' => l.statusCompleted,
+  'earned' => l.statusEarned,
+  'upcoming' => l.statusComingUp,
+  _ => status,
+};
+
+/// A report reason key (see reportReasons) in the user's language.
+String reportReasonLabel(AppLocalizations l, String key) => switch (key) {
+  'fake' => l.reasonFake,
+  'offensive' => l.reasonOffensive,
+  'spam' => l.reasonSpam,
+  'scam' => l.reasonScam,
+  'unsafe' => l.reasonUnsafe,
+  'wrong_info' => l.reasonWrongInfo,
+  'bad_treatment' => l.reasonBadTreatment,
+  'other' => l.reasonOther,
+  _ => key,
+};
+
+/// An admin_actions.action ('approve_host', 'place_rejected'…) in the
+/// user's language.
+String adminActionLabel(AppLocalizations l, String action) => switch (action) {
+  'approve_host' => l.actionApproveHost,
+  'reject_host' => l.actionRejectHost,
+  'suspend_user' => l.actionSuspendUser,
+  'unsuspend_user' => l.actionUnsuspendUser,
+  'uphold_report' => l.actionUpholdReport,
+  'reject_report' => l.actionRejectReport,
+  'place_approved' => l.actionPlaceApproved,
+  'place_rejected' => l.actionPlaceRejected,
+  'place_suspended' => l.actionPlaceSuspended,
+  'place_pending' => l.actionPlacePending,
+  _ => action.replaceAll('_', ' '),
+};
+
+/// A target type ('review', 'place', 'user'…) in the user's language.
+String targetTypeLabel(AppLocalizations l, String type) => switch (type) {
+  'review' => l.adminTargetReview,
+  'place' => l.adminTargetPlace,
+  'host_application' => l.adminTargetHostApplication,
+  'user' => l.adminTargetUser,
+  _ => type.replaceAll('_', ' '),
+};
+
+/// A role ('traveler', 'host', 'admin') in the user's language.
+String roleLabel(AppLocalizations l, String role) => switch (role) {
+  'traveler' => l.roleTraveler,
+  'host' => l.roleHost,
+  'admin' => l.roleAdmin,
+  _ => role,
+};
+
+/// A mood key ('city', 'sea'…) in the user's language.
+String moodLabel(AppLocalizations l, String mood) => switch (mood) {
+  'city' => l.moodCity,
+  'mountain' => l.moodMountain,
+  'sea' => l.moodSea,
+  'countryside' => l.moodCountryside,
+  _ => mood,
+};
 
 /// Asks for a reason before a decision. Returns null when cancelled,
 /// otherwise the typed text (may be empty when [required] is false).
@@ -526,6 +583,7 @@ Future<String?> askDashReason(
   bool danger = false,
 }) async {
   final ctrl = TextEditingController();
+  final l = AppLocalizations.of(context);
   final result = await showDialog<String>(
     context: context,
     builder: (context) => StatefulBuilder(
@@ -543,7 +601,7 @@ Future<String?> askDashReason(
               ],
               DashField(
                 controller: ctrl,
-                label: required ? 'Reason (required)' : 'Note (optional)',
+                label: required ? l.reasonRequired : l.noteOptional,
                 hint: hint,
                 maxLines: 3,
                 onChanged: (_) => setDialog(() {}),
@@ -554,7 +612,7 @@ Future<String?> askDashReason(
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Cancel'),
+            child: Text(l.cancel),
           ),
           TextButton(
             style: danger
@@ -626,14 +684,15 @@ class DashFuture<T> extends StatelessWidget {
         }
         if (snap.hasError) {
           final e = snap.error;
+          final l = AppLocalizations.of(context);
           return DashCard(
             child: DashEmpty(
               icon: Icons.cloud_off,
-              title: "Couldn't load this page",
+              title: l.dashCouldNotLoadPage,
               message: e is PostgrestException ? e.message : '$e',
               action: onRetry == null
                   ? null
-                  : DashButton(label: 'Try again', onPressed: onRetry),
+                  : DashButton(label: l.tryAgain, onPressed: onRetry),
             ),
           );
         }

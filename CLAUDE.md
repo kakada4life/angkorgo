@@ -60,6 +60,8 @@ table (SQL + RLS) → model (lib/models, fromMap) → repository (lib/data, stat
 - Run phone app: `flutter run`
 - Run web dashboards: `flutter run -d chrome`
 - Check code: `flutter analyze`
+- Build the traveler Android app: `flutter build apk --release && cp build/app/outputs/flutter-apk/app-release.apk build/AngkorGo.apk` → install `build/AngkorGo.apk` on the phone
+- Deploy web dashboards (Firebase Hosting, project `angkorgo-dashboard`): `flutter build web --release && firebase deploy --only hosting` → https://angkorgo-dashboard.web.app
 - Database changes: write a new `update_NN_name.sql` in `angkorgo-backend/supabase/`, PM runs it in Supabase → SQL Editor.
 
 ## Team workflow

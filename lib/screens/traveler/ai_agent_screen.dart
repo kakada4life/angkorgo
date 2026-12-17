@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
 import '../../models/place.dart';
 import '../../data/places_repository.dart';
@@ -21,12 +22,14 @@ class AiAgentScreen extends StatefulWidget {
 class _AiAgentScreenState extends State<AiAgentScreen> {
   static const double _side = 20;
 
-  static const _ideas = [
-    'Somewhere quiet with a nice view',
-    'Cheap street food at night',
-    'A day trip near Phnom Penh',
-    'Beach and islands',
-    'Temples at sunrise',
+  AppLocalizations get _l => AppLocalizations.of(context);
+
+  List<String> get _ideas => [
+    _l.aiIdeaQuiet,
+    _l.aiIdeaStreetFood,
+    _l.aiIdeaDayTrip,
+    _l.aiIdeaBeach,
+    _l.aiIdeaTemples,
   ];
 
   final _controller = TextEditingController();
@@ -79,11 +82,7 @@ class _AiAgentScreenState extends State<AiAgentScreen> {
     } catch (e) {
       debugPrint('AI error: $e'); // details for developers, not users
       if (mounted) {
-        setState(
-          () => _error =
-              "Sorry, I couldn't reach the AI right now. "
-              'Check your internet and try again.',
-        );
+        setState(() => _error = _l.aiError);
       }
     } finally {
       if (mounted) setState(() => _loading = false);
@@ -146,7 +145,7 @@ class _AiAgentScreenState extends State<AiAgentScreen> {
                             Align(
                               alignment: Alignment.centerLeft,
                               child: IconButton(
-                                tooltip: 'Back',
+                                tooltip: _l.back,
                                 onPressed: () =>
                                     Navigator.of(context).maybePop(),
                                 icon: Transform.flip(
@@ -164,7 +163,7 @@ class _AiAgentScreenState extends State<AiAgentScreen> {
                               ),
                             ),
                             Text(
-                              'Ask AngkorGo',
+                              _l.aiAskAngkorGo,
                               style: GoogleFonts.fraunces(
                                 fontSize: 24,
                                 fontWeight: FontWeight.w600,
@@ -178,7 +177,7 @@ class _AiAgentScreenState extends State<AiAgentScreen> {
 
                       // ---- Prompt ----
                       Text(
-                        'Tell me what you’re in the mood for',
+                        _l.aiMoodPrompt,
                         style: GoogleFonts.fraunces(fontSize: 16, color: ink),
                       ),
                       const SizedBox(height: 10),
@@ -234,7 +233,7 @@ class _AiAgentScreenState extends State<AiAgentScreen> {
                           const SizedBox(width: 5),
                           Semantics(
                             button: true,
-                            label: 'Send',
+                            label: _l.aiSend,
                             child: Material(
                               color: hasText && !_loading
                                   ? AppColors.saffron400
@@ -305,8 +304,8 @@ class _AiAgentScreenState extends State<AiAgentScreen> {
                         _Bubble(text: _asked!, fromUser: true),
                         const SizedBox(height: 10),
                         if (_loading)
-                          const _Bubble(
-                            text: 'Looking through places for you…',
+                          _Bubble(
+                            text: _l.aiLooking,
                             fromUser: false,
                             muted: true,
                           ),
@@ -317,7 +316,7 @@ class _AiAgentScreenState extends State<AiAgentScreen> {
                         if (_reply != null && _results.isEmpty) ...[
                           const SizedBox(height: 8),
                           Text(
-                            'No exact match yet — try describing it another way.',
+                            _l.aiNoMatch,
                             style: GoogleFonts.workSans(
                               fontSize: 12,
                               color: ink.withValues(alpha: 0.7),

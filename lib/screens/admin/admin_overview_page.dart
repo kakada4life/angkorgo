@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../data/admin_repository.dart';
+import '../../l10n/app_localizations.dart';
 import '../../models/admin_models.dart';
 import '../../models/host_place.dart';
 import '../../models/profile.dart';
@@ -54,15 +55,16 @@ class _AdminOverviewPageState extends State<AdminOverviewPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         DashPageHeader(
-          title: 'Overview',
-          subtitle: 'Keep AngkorGo safe and up to date.',
+          title: l.adminOverview,
+          subtitle: l.adminOverviewSubtitle,
           actions: [
             DashButton(
-              label: 'Refresh',
+              label: l.refresh,
               icon: Icons.refresh,
               outlined: true,
               onPressed: () => setState(() {
@@ -83,7 +85,10 @@ class _AdminOverviewPageState extends State<AdminOverviewPage> {
   }
 
   Widget _body(_Data d) {
-    final names = {for (final u in d.users) u.userId: u.fullName ?? 'User'};
+    final l = AppLocalizations.of(context);
+    final names = {
+      for (final u in d.users) u.userId: u.fullName ?? l.adminDefaultUser,
+    };
     int role(String r) => d.users.where((u) => u.role == r).length;
     final suspended = d.users.where((u) => u.suspended).length;
     final todo =
@@ -96,34 +101,34 @@ class _AdminOverviewPageState extends State<AdminOverviewPage> {
         final w = (c.maxWidth - gap * (cols - 1)) / cols;
         final tiles = [
           StatTile(
-            label: 'Host applications',
+            label: l.adminHostApplications,
             value: '${d.applications.length}',
-            hint: 'waiting for a decision',
+            hint: l.adminWaitingDecision,
             icon: Icons.how_to_reg_outlined,
             onTap: () => widget.onGo(AdminPage.hosts),
           ),
           StatTile(
-            label: 'Listings to review',
+            label: l.adminListingsToReview,
             value: '${d.pendingPlaces.length}',
-            hint: 'new or edited',
+            hint: l.adminNewOrEdited,
             icon: Icons.storefront_outlined,
             color: AppColors.seaside,
             onTap: () => widget.onGo(AdminPage.listings),
           ),
           StatTile(
-            label: 'Open reports',
+            label: l.adminOpenReports,
             value: '${d.reports.length}',
-            hint: 'reviews and places',
+            hint: l.adminReviewsAndPlaces,
             icon: Icons.flag_outlined,
             color: const Color(0xFFC0392B),
             onTap: () => widget.onGo(AdminPage.reports),
           ),
           StatTile(
-            label: 'Users',
+            label: l.adminUsers,
             value: '${d.users.length}',
             hint:
-                '${role('traveler')} travelers · ${role('host')} hosts'
-                '${suspended > 0 ? ' · $suspended suspended' : ''}',
+                l.adminUserCounts(role('traveler'), role('host')) +
+                (suspended > 0 ? ' · ${l.adminSuspendedCount(suspended)}' : ''),
             icon: Icons.people_outline,
             color: AppColors.success,
             onTap: () => widget.onGo(AdminPage.users),
@@ -131,35 +136,43 @@ class _AdminOverviewPageState extends State<AdminOverviewPage> {
         ];
 
         final todoCard = DashCard(
-          title: 'To do',
+          title: l.adminToDo,
           child: todo == 0
-              ? const DashEmpty(
+              ? DashEmpty(
                   icon: Icons.task_alt,
-                  title: 'All clear!',
-                  message: 'Nothing is waiting for a decision.',
+                  title: l.adminAllClear,
+                  message: l.adminNothingWaiting,
                 )
               : Column(
                   children: [
                     for (final a in d.applications.take(3))
                       _TodoRow(
                         icon: Icons.how_to_reg_outlined,
-                        title: 'Host application: ${a.businessName}',
-                        subtitle: 'Applied ${dashDate(a.createdAt.toLocal())}',
+                        title: l.adminTodoHostApplication(a.businessName),
+                        subtitle: l.adminApplied(
+                          dashDate(a.createdAt.toLocal()),
+                        ),
                         onTap: () => widget.onGo(AdminPage.hosts),
                       ),
                     for (final p in d.pendingPlaces.take(3))
                       _TodoRow(
                         icon: Icons.storefront_outlined,
-                        title: 'Listing: ${p.name}',
-                        subtitle: 'by ${p.hostName ?? 'unknown host'}',
+                        title: l.adminTodoListing(p.name),
+                        subtitle: l.adminByHost(
+                          p.hostName ?? l.adminUnknownHost,
+                        ),
                         onTap: () => widget.onGo(AdminPage.listings),
                       ),
                     for (final r in d.reports.take(3))
                       _TodoRow(
                         icon: Icons.flag_outlined,
-                        title:
-                            'Report on a ${r.targetType}: ${r.reason.replaceAll('_', ' ')}',
-                        subtitle: 'from ${names[r.reporterId] ?? 'a user'}',
+                        title: l.adminTodoReport(
+                          targetTypeLabel(l, r.targetType),
+                          reportReasonLabel(l, r.reason),
+                        ),
+                        subtitle: l.adminFromUser(
+                          names[r.reporterId] ?? l.adminAUser,
+                        ),
                         onTap: () => widget.onGo(AdminPage.reports),
                       ),
                   ],
@@ -167,13 +180,13 @@ class _AdminOverviewPageState extends State<AdminOverviewPage> {
         );
 
         final logCard = DashCard(
-          title: 'Recent decisions',
+          title: l.adminRecentDecisions,
           trailing: TextButton(
             onPressed: () => widget.onGo(AdminPage.log),
-            child: const Text('Full log'),
+            child: Text(l.adminFullLog),
           ),
           child: d.log.isEmpty
-              ? const DashEmpty(icon: Icons.history, title: 'No decisions yet')
+              ? DashEmpty(icon: Icons.history, title: l.adminNoDecisions)
               : Column(
                   children: [
                     for (final a in d.log.take(6))
@@ -185,9 +198,9 @@ class _AdminOverviewPageState extends State<AdminOverviewPage> {
                           size: 10,
                           color: AppColors.saffron400,
                         ),
-                        title: Text(a.label),
+                        title: Text(adminActionLabel(l, a.action)),
                         subtitle: Text(
-                          '${names[a.adminId] ?? 'Admin'} · '
+                          '${names[a.adminId] ?? l.adminDefaultName} · '
                           '${dashDate(a.createdAt.toLocal())}',
                         ),
                       ),

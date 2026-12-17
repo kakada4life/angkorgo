@@ -1,13 +1,19 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../data/auth_repository.dart';
+import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
 
 /// Log in / Sign up. Kept simple: email + password (+ name on sign up).
 /// On success AuthGate notices the new session and opens the app.
 class AuthScreen extends StatefulWidget {
   const AuthScreen({super.key});
+
+  /// A message to show the next time this screen opens (set by AuthGate,
+  /// e.g. when a traveler is signed out of the web dashboard).
+  static String? notice;
 
   @override
   State<AuthScreen> createState() => _AuthScreenState();
@@ -17,16 +23,41 @@ class _AuthScreenState extends State<AuthScreen> {
   final _nameCtrl = TextEditingController();
   final _emailCtrl = TextEditingController();
   final _passwordCtrl = TextEditingController();
+  final _businessCtrl = TextEditingController();
+  final _phoneCtrl = TextEditingController();
   bool _isSignUp = false;
+  // Phone app: the person picks Traveler or Host. Website: always Host,
+  // because travelers only use the phone app.
+  bool _asHost = false;
   bool _loading = false;
   bool _hidePassword = true;
   String? _error;
+
+  bool get _hostSignUp => _isSignUp && (kIsWeb || _asHost);
+
+  /// Small text under the "Create account" button.
+  String get _signUpNote {
+    if (kIsWeb) return _l.authWebNote;
+    if (_asHost) return _l.authHostNote;
+    return _l.authTravelerNote;
+  }
+
+  AppLocalizations get _l => AppLocalizations.of(context);
+
+  @override
+  void initState() {
+    super.initState();
+    _error = AuthScreen.notice;
+    AuthScreen.notice = null;
+  }
 
   @override
   void dispose() {
     _nameCtrl.dispose();
     _emailCtrl.dispose();
     _passwordCtrl.dispose();
+    _businessCtrl.dispose();
+    _phoneCtrl.dispose();
     super.dispose();
   }
 
@@ -38,11 +69,16 @@ class _AuthScreenState extends State<AuthScreen> {
     final email = _emailCtrl.text.trim();
     final password = _passwordCtrl.text;
     if (email.isEmpty || password.isEmpty) {
-      setState(() => _error = 'Please enter your email and password.');
+      setState(() => _error = _l.authEnterEmailPassword);
       return;
     }
     if (_isSignUp && password.length < 6) {
-      setState(() => _error = 'Password needs at least 6 characters.');
+      setState(() => _error = _l.passwordTooShort);
+      return;
+    }
+    if (_hostSignUp &&
+        (_businessCtrl.text.trim().isEmpty || _phoneCtrl.text.trim().isEmpty)) {
+      setState(() => _error = _l.authEnterBusiness);
       return;
     }
     setState(() {
@@ -55,11 +91,16 @@ class _AuthScreenState extends State<AuthScreen> {
           email: email,
           password: password,
           fullName: _nameCtrl.text,
+          businessName: _hostSignUp ? _businessCtrl.text : null,
+          phone: _hostSignUp ? _phoneCtrl.text : null,
         );
+        if (!mounted) return;
         // If email confirmation is on in Supabase, there is no session yet.
-        if (mounted && !AuthRepository.hasSession) {
-          _showMessage('Check your email to confirm your account.');
+        if (!AuthRepository.hasSession) {
+          _showMessage(_hostSignUp ? _l.authCheckEmailHost : _l.authCheckEmail);
           setState(() => _isSignUp = false);
+        } else if (_hostSignUp) {
+          _showMessage(_l.authHostApplicationSent);
         }
       } else {
         await AuthRepository.signIn(email: email, password: password);
@@ -67,7 +108,7 @@ class _AuthScreenState extends State<AuthScreen> {
     } on AuthException catch (e) {
       if (mounted) setState(() => _error = e.message);
     } catch (e) {
-      if (mounted) setState(() => _error = 'Something went wrong. Try again.');
+      if (mounted) setState(() => _error = _l.authSomethingWrong);
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -76,9 +117,7 @@ class _AuthScreenState extends State<AuthScreen> {
   Future<void> _forgotPassword() async {
     final email = _emailCtrl.text.trim();
     if (email.isEmpty) {
-      setState(
-        () => _error = 'Type your email first, then tap "Forgot password?"',
-      );
+      setState(() => _error = _l.authTypeEmailFirst);
       return;
     }
     setState(() {
@@ -87,7 +126,7 @@ class _AuthScreenState extends State<AuthScreen> {
     });
     try {
       await AuthRepository.resetPassword(email);
-      if (mounted) _showMessage('Password reset email sent to $email');
+      if (mounted) _showMessage(_l.authResetSent(email));
     } on AuthException catch (e) {
       if (mounted) setState(() => _error = e.message);
     } finally {
@@ -152,7 +191,7 @@ class _AuthScreenState extends State<AuthScreen> {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Discover Cambodia your way',
+                      _l.authTagline,
                       textAlign: TextAlign.center,
                       style: GoogleFonts.workSans(
                         fontSize: 14,
@@ -171,7 +210,7 @@ class _AuthScreenState extends State<AuthScreen> {
                       child: Row(
                         children: [
                           _ModeTab(
-                            label: 'Log in',
+                            label: _l.authLogIn,
                             active: !_isSignUp,
                             onTap: () => setState(() {
                               _isSignUp = false;
@@ -179,7 +218,7 @@ class _AuthScreenState extends State<AuthScreen> {
                             }),
                           ),
                           _ModeTab(
-                            label: 'Sign up',
+                            label: _l.authSignUp,
                             active: _isSignUp,
                             onTap: () => setState(() {
                               _isSignUp = true;
@@ -191,20 +230,79 @@ class _AuthScreenState extends State<AuthScreen> {
                     ),
                     const SizedBox(height: 20),
 
+                    // ---- Traveler or Host? (phone app only) ----
+                    if (_isSignUp && !kIsWeb) ...[
+                      Text(
+                        _l.authSignUpAs,
+                        style: GoogleFonts.workSans(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.ink,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Container(
+                        padding: const EdgeInsets.all(4),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(24),
+                        ),
+                        child: Row(
+                          children: [
+                            _ModeTab(
+                              label: _l.roleTraveler,
+                              active: !_asHost,
+                              onTap: () => setState(() {
+                                _asHost = false;
+                                _error = null;
+                              }),
+                            ),
+                            _ModeTab(
+                              label: _l.roleHost,
+                              active: _asHost,
+                              onTap: () => setState(() {
+                                _asHost = true;
+                                _error = null;
+                              }),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                    ],
+
                     // ---- Fields ----
                     if (_isSignUp) ...[
                       _Field(
                         controller: _nameCtrl,
-                        hint: 'Your name',
+                        hint: _l.authYourName,
                         icon: Icons.person_outline,
                         autofill: AutofillHints.name,
                         capitalization: TextCapitalization.words,
                       ),
                       const SizedBox(height: 12),
                     ],
+                    if (_hostSignUp) ...[
+                      _Field(
+                        controller: _businessCtrl,
+                        hint: _l.businessName,
+                        icon: Icons.storefront_outlined,
+                        autofill: AutofillHints.organizationName,
+                        capitalization: TextCapitalization.words,
+                      ),
+                      const SizedBox(height: 12),
+                      _Field(
+                        controller: _phoneCtrl,
+                        hint: _l.phone,
+                        icon: Icons.phone_outlined,
+                        keyboard: TextInputType.phone,
+                        autofill: AutofillHints.telephoneNumber,
+                      ),
+                      const SizedBox(height: 12),
+                    ],
                     _Field(
                       controller: _emailCtrl,
-                      hint: 'Email',
+                      hint: _l.authEmail,
                       icon: Icons.mail_outline,
                       keyboard: TextInputType.emailAddress,
                       autofill: AutofillHints.email,
@@ -212,7 +310,7 @@ class _AuthScreenState extends State<AuthScreen> {
                     const SizedBox(height: 12),
                     _Field(
                       controller: _passwordCtrl,
-                      hint: 'Password',
+                      hint: _l.authPassword,
                       icon: Icons.lock_outline,
                       obscure: _hidePassword,
                       autofill: _isSignUp
@@ -221,8 +319,8 @@ class _AuthScreenState extends State<AuthScreen> {
                       onSubmitted: (_) => _submit(),
                       suffix: IconButton(
                         tooltip: _hidePassword
-                            ? 'Show password'
-                            : 'Hide password',
+                            ? _l.authShowPassword
+                            : _l.authHidePassword,
                         onPressed: () =>
                             setState(() => _hidePassword = !_hidePassword),
                         icon: Icon(
@@ -243,7 +341,7 @@ class _AuthScreenState extends State<AuthScreen> {
                             foregroundColor: AppColors.saffron500,
                           ),
                           child: Text(
-                            'Forgot password?',
+                            _l.authForgotPassword,
                             style: GoogleFonts.workSans(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
@@ -295,7 +393,11 @@ class _AuthScreenState extends State<AuthScreen> {
                                 ),
                               )
                             : Text(
-                                _isSignUp ? 'Create account' : 'Log in',
+                                !_isSignUp
+                                    ? _l.authLogIn
+                                    : _hostSignUp
+                                    ? _l.authCreateHostAccount
+                                    : _l.authCreateAccount,
                                 style: GoogleFonts.workSans(
                                   fontSize: 15,
                                   fontWeight: FontWeight.w600,
@@ -306,8 +408,7 @@ class _AuthScreenState extends State<AuthScreen> {
                     if (_isSignUp) ...[
                       const SizedBox(height: 14),
                       Text(
-                        'Want to list your place? Sign up first, then apply '
-                        'as a host in Settings.',
+                        _signUpNote,
                         textAlign: TextAlign.center,
                         style: GoogleFonts.workSans(
                           fontSize: 12,
@@ -427,6 +528,7 @@ class _BrandPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     Widget point(IconData icon, String text) => Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: Row(
@@ -457,7 +559,7 @@ class _BrandPanel extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Share Cambodia\nwith travelers.',
+            l.authBrandTitle,
             style: GoogleFonts.fraunces(
               fontSize: 44,
               height: 1.1,
@@ -467,19 +569,16 @@ class _BrandPanel extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           Text(
-            'One account for exploring, hosting and managing AngkorGo.',
+            l.authBrandSubtitle,
             style: GoogleFonts.workSans(
               fontSize: 16,
               color: AppColors.saffron100,
             ),
           ),
           const SizedBox(height: 36),
-          point(
-            Icons.storefront_outlined,
-            'List your tours, food spots and activities',
-          ),
-          point(Icons.inbox_outlined, 'Accept booking requests in one place'),
-          point(Icons.star_outline, 'Reply to reviews and grow your rating'),
+          point(Icons.storefront_outlined, l.authBrandPoint1),
+          point(Icons.inbox_outlined, l.authBrandPoint2),
+          point(Icons.star_outline, l.authBrandPoint3),
         ],
       ),
     );

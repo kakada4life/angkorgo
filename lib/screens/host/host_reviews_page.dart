@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../data/reports_repository.dart';
 import '../../data/reviews_repository.dart';
+import '../../l10n/app_localizations.dart';
 import '../../models/review.dart';
 import '../../theme/app_colors.dart';
 import '../../widgets/host/dash_widgets.dart';
@@ -32,14 +33,11 @@ class _HostReviewsPageState extends State<HostReviewsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const DashPageHeader(
-          title: 'Reviews',
-          subtitle:
-              'Thank travelers and answer questions — replies are public.',
-        ),
+        DashPageHeader(title: l.hostReviews, subtitle: l.hostReviewsSubtitle),
         FutureBuilder<List<Review>>(
           future: _future,
           builder: (context, snap) {
@@ -53,19 +51,18 @@ class _HostReviewsPageState extends State<HostReviewsPage> {
               return DashCard(
                 child: DashEmpty(
                   icon: Icons.cloud_off,
-                  title: "Couldn't load reviews",
+                  title: l.hostCouldNotLoadReviews,
                   message: '${snap.error}',
                 ),
               );
             }
             final all = snap.data!;
             if (all.isEmpty) {
-              return const DashCard(
+              return DashCard(
                 child: DashEmpty(
                   icon: Icons.rate_review_outlined,
-                  title: 'No reviews yet',
-                  message:
-                      'When travelers review your listings, they show here.',
+                  title: l.hostNoReviewsYet,
+                  message: l.hostNoReviewsYetMessage,
                 ),
               );
             }
@@ -84,7 +81,9 @@ class _HostReviewsPageState extends State<HostReviewsPage> {
                   children: [
                     FilterChip(
                       label: Text(
-                        'Needs a reply (${all.where((r) => r.hostReply == null).length})',
+                        l.hostNeedsReply(
+                          all.where((r) => r.hostReply == null).length,
+                        ),
                       ),
                       selected: _onlyUnanswered,
                       selectedColor: AppColors.saffron100,
@@ -102,10 +101,10 @@ class _HostReviewsPageState extends State<HostReviewsPage> {
                 ),
                 const SizedBox(height: 16),
                 if (list.isEmpty)
-                  const DashCard(
+                  DashCard(
                     child: DashEmpty(
                       icon: Icons.filter_alt_off,
-                      title: 'No reviews match these filters',
+                      title: l.hostNoReviewsMatch,
                     ),
                   )
                 else
@@ -148,6 +147,7 @@ class _Summary extends StatelessWidget {
       (i) => reviews.where((r) => r.rating == 5 - i).length,
     );
     final verified = reviews.where((r) => r.verified).length;
+    final l = AppLocalizations.of(context);
 
     final score = Column(
       children: [
@@ -162,7 +162,7 @@ class _Summary extends StatelessWidget {
         _Stars(rating: avg.round(), size: 16),
         const SizedBox(height: 4),
         Text(
-          '${reviews.length} reviews · $verified verified',
+          '${l.reviewCount(reviews.length)} · ${l.hostVerifiedCount(verified)}',
           style: GoogleFonts.workSans(
             fontSize: 12,
             color: ink.withValues(alpha: 0.7),
@@ -274,7 +274,8 @@ class _ReviewTileState extends State<ReviewTile> {
         remove ? null : _replyCtrl.text,
       );
       if (!mounted) return;
-      showDashMessage(context, remove ? 'Reply removed.' : 'Reply posted.');
+      final l = AppLocalizations.of(context);
+      showDashMessage(context, remove ? l.hostReplyRemoved : l.hostReplyPosted);
       setState(() => _replying = false);
       widget.onChanged();
     } catch (e) {
@@ -287,36 +288,37 @@ class _ReviewTileState extends State<ReviewTile> {
   Future<void> _report() async {
     var reason = reportReasons.keys.first;
     final details = TextEditingController();
+    final l = AppLocalizations.of(context);
     final ok = await showDialog<bool>(
       context: context,
       builder: (context) => StatefulBuilder(
         builder: (context, setDialog) => AlertDialog(
-          title: const Text('Report this review'),
+          title: Text(l.hostReportReview),
           content: SizedBox(
             width: 440,
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'An admin will check it. If the report is upheld, the '
-                  'review is removed. Hosts can have 3 open reports at a time.',
-                ),
+                Text(l.hostReportReviewInfo),
                 const SizedBox(height: 16),
                 DropdownButtonFormField<String>(
                   initialValue: reason,
-                  decoration: const InputDecoration(labelText: 'Reason'),
+                  decoration: InputDecoration(labelText: l.reason),
                   items: [
-                    for (final e in reportReasons.entries)
-                      DropdownMenuItem(value: e.key, child: Text(e.value)),
+                    for (final key in reportReasons.keys)
+                      DropdownMenuItem(
+                        value: key,
+                        child: Text(reportReasonLabel(l, key)),
+                      ),
                   ],
                   onChanged: (v) => setDialog(() => reason = v ?? reason),
                 ),
                 const SizedBox(height: 12),
                 DashField(
                   controller: details,
-                  label: 'Explain what is wrong',
-                  helper: 'At least 20 characters.',
+                  label: l.hostExplainWrong,
+                  helper: l.hostAtLeast20,
                   maxLines: 4,
                   onChanged: (_) => setDialog(() {}),
                 ),
@@ -326,14 +328,14 @@ class _ReviewTileState extends State<ReviewTile> {
           actions: [
             TextButton(
               onPressed: () => Navigator.pop(context, false),
-              child: const Text('Cancel'),
+              child: Text(l.cancel),
             ),
             TextButton(
               // Friendly hint only — the database checks the 20 characters.
               onPressed: details.text.trim().length < 20
                   ? null
                   : () => Navigator.pop(context, true),
-              child: const Text('Send report'),
+              child: Text(l.hostSendReport),
             ),
           ],
         ),
@@ -346,7 +348,7 @@ class _ReviewTileState extends State<ReviewTile> {
         reason,
         details.text,
       );
-      if (mounted) showDashMessage(context, 'Report sent to the admin.');
+      if (mounted) showDashMessage(context, l.hostReportSent);
     } catch (e) {
       if (mounted) showDashMessage(context, e);
     }
@@ -355,6 +357,7 @@ class _ReviewTileState extends State<ReviewTile> {
   @override
   Widget build(BuildContext context) {
     final r = widget.review;
+    final l = AppLocalizations.of(context);
     final ink = dashInk(context);
     final muted = ink.withValues(alpha: 0.65);
 
@@ -403,7 +406,7 @@ class _ReviewTileState extends State<ReviewTile> {
                               borderRadius: BorderRadius.circular(10),
                             ),
                             child: Text(
-                              '✓ Verified visit',
+                              l.hostVerifiedVisit,
                               style: GoogleFonts.workSans(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w600,
@@ -414,7 +417,7 @@ class _ReviewTileState extends State<ReviewTile> {
                       ],
                     ),
                     Text(
-                      '${r.placeName ?? 'Listing'} · ${dashDate(r.createdAt.toLocal())}',
+                      '${r.placeName ?? l.hostListingFallback} · ${dashDate(r.createdAt.toLocal())}',
                       style: GoogleFonts.workSans(fontSize: 12, color: muted),
                     ),
                   ],
@@ -451,7 +454,7 @@ class _ReviewTileState extends State<ReviewTile> {
                 TextSpan(
                   children: [
                     TextSpan(
-                      text: 'Your reply  ',
+                      text: '${l.hostYourReply}  ',
                       style: GoogleFonts.workSans(
                         fontWeight: FontWeight.w600,
                         color: AppColors.saffron500,
@@ -471,8 +474,8 @@ class _ReviewTileState extends State<ReviewTile> {
             const SizedBox(height: 10),
             DashField(
               controller: _replyCtrl,
-              label: 'Your public reply',
-              hint: 'Thank you for visiting…',
+              label: l.hostYourPublicReply,
+              hint: l.hostReplyHint,
               maxLines: 4,
             ),
             const SizedBox(height: 10),
@@ -481,19 +484,19 @@ class _ReviewTileState extends State<ReviewTile> {
               runSpacing: 8,
               children: [
                 DashButton(
-                  label: 'Post reply',
+                  label: l.hostPostReply,
                   busy: _busy,
                   onPressed: () => _saveReply(),
                 ),
                 DashButton(
-                  label: 'Cancel',
+                  label: l.cancel,
                   outlined: true,
                   onPressed: () => setState(() => _replying = false),
                 ),
                 if (r.hostReply != null)
                   TextButton(
                     onPressed: _busy ? null : () => _saveReply(remove: true),
-                    child: const Text('Remove reply'),
+                    child: Text(l.hostRemoveReply),
                   ),
               ],
             ),
@@ -510,13 +513,15 @@ class _ReviewTileState extends State<ReviewTile> {
                       r.hostReply == null ? Icons.reply : Icons.edit_outlined,
                       size: 18,
                     ),
-                    label: Text(r.hostReply == null ? 'Reply' : 'Edit reply'),
+                    label: Text(
+                      r.hostReply == null ? l.hostReply : l.hostEditReply,
+                    ),
                   ),
                   TextButton.icon(
                     onPressed: _report,
                     style: TextButton.styleFrom(foregroundColor: muted),
                     icon: const Icon(Icons.flag_outlined, size: 18),
-                    label: const Text('Report'),
+                    label: Text(l.hostReport),
                   ),
                 ],
               ),

@@ -6,6 +6,7 @@ import '../../data/reviews_repository.dart';
 import '../../models/booking.dart';
 import '../../models/host_place.dart';
 import '../../models/review.dart';
+import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
 import '../../widgets/host/dash_widgets.dart';
 import 'host_bookings_page.dart';
@@ -57,22 +58,23 @@ class _HostHomePageState extends State<HostHomePage> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     final hour = DateTime.now().hour;
     final greeting = hour < 12
-        ? 'Good morning'
+        ? l.hostGoodMorning
         : hour < 18
-        ? 'Good afternoon'
-        : 'Good evening';
+        ? l.hostGoodAfternoon
+        : l.hostGoodEvening;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         DashPageHeader(
           title: greeting,
-          subtitle: "Here's what's happening with your listings today.",
+          subtitle: l.hostHomeSubtitle,
           actions: [
             DashButton(
-              label: 'New listing',
+              label: l.hostNewListing,
               icon: Icons.add,
               onPressed: () => widget.onGo(HostPage.newListing),
             ),
@@ -91,9 +93,9 @@ class _HostHomePageState extends State<HostHomePage> {
               return DashCard(
                 child: DashEmpty(
                   icon: Icons.cloud_off,
-                  title: "Couldn't load your dashboard",
+                  title: l.hostCouldNotLoadDashboard,
                   message: '${snap.error}',
-                  action: DashButton(label: 'Try again', onPressed: _reload),
+                  action: DashButton(label: l.tryAgain, onPressed: _reload),
                 ),
               );
             }
@@ -105,6 +107,7 @@ class _HostHomePageState extends State<HostHomePage> {
   }
 
   Widget _body(_Data d) {
+    final l = AppLocalizations.of(context);
     final live = d.places.where((p) => p.isLive).length;
     final waiting = d.places.where((p) => p.status == 'pending').length;
     final needFix = d.places.where((p) => p.status == 'rejected').toList();
@@ -131,31 +134,31 @@ class _HostHomePageState extends State<HostHomePage> {
 
         final stats = [
           StatTile(
-            label: 'Live listings',
+            label: l.hostLiveListings,
             value: '$live',
-            hint: waiting > 0 ? '$waiting waiting for approval' : null,
+            hint: waiting > 0 ? l.hostWaitingApproval(waiting) : null,
             icon: Icons.storefront_outlined,
             color: AppColors.success,
             onTap: () => widget.onGo(HostPage.listings),
           ),
           StatTile(
-            label: 'New booking requests',
+            label: l.hostNewBookingRequests,
             value: '${pending.length}',
             icon: Icons.inbox_outlined,
             onTap: () => widget.onGo(HostPage.bookings),
           ),
           StatTile(
-            label: 'Average rating',
+            label: l.hostAverageRating,
             value: avg == null ? '–' : avg.toStringAsFixed(1),
-            hint: '${d.reviews.length} reviews',
+            hint: l.reviewCount(d.reviews.length),
             icon: Icons.star_outline,
             color: AppColors.star,
             onTap: () => widget.onGo(HostPage.reviews),
           ),
           StatTile(
-            label: 'Estimated earnings',
+            label: l.hostEstimatedEarnings,
             value: dashMoney(earnings),
-            hint: 'From finished trips',
+            hint: l.hostFromFinishedTrips,
             icon: Icons.payments_outlined,
             color: AppColors.seaside,
             onTap: () => widget.onGo(HostPage.earnings),
@@ -163,16 +166,16 @@ class _HostHomePageState extends State<HostHomePage> {
         ];
 
         final requestsCard = DashCard(
-          title: 'New booking requests',
+          title: l.hostNewBookingRequests,
           trailing: TextButton(
             onPressed: () => widget.onGo(HostPage.bookings),
-            child: const Text('See all'),
+            child: Text(l.seeAll),
           ),
           child: pending.isEmpty
-              ? const DashEmpty(
+              ? DashEmpty(
                   icon: Icons.inbox_outlined,
-                  title: 'No new requests',
-                  message: "You're all caught up.",
+                  title: l.hostNoNewRequests,
+                  message: l.hostAllCaughtUp,
                 )
               : Column(
                   children: [
@@ -183,16 +186,16 @@ class _HostHomePageState extends State<HostHomePage> {
         );
 
         final reviewsCard = DashCard(
-          title: 'Latest reviews',
+          title: l.hostLatestReviews,
           trailing: TextButton(
             onPressed: () => widget.onGo(HostPage.reviews),
-            child: const Text('See all'),
+            child: Text(l.seeAll),
           ),
           child: d.reviews.isEmpty
-              ? const DashEmpty(
+              ? DashEmpty(
                   icon: Icons.rate_review_outlined,
-                  title: 'No reviews yet',
-                  message: 'Reviews from travelers will show here.',
+                  title: l.hostNoReviewsYet,
+                  message: l.hostReviewsWillShow,
                 )
               : Column(
                   children: [
@@ -249,6 +252,7 @@ class _AttentionBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -264,7 +268,7 @@ class _AttentionBanner extends StatelessWidget {
               const Icon(Icons.error_outline, color: Color(0xFFC0392B)),
               const SizedBox(width: 8),
               Text(
-                'Needs your attention',
+                l.hostNeedsAttention,
                 style: GoogleFonts.workSans(
                   fontWeight: FontWeight.w600,
                   color: const Color(0xFF9B2C20),
@@ -281,13 +285,17 @@ class _AttentionBanner extends StatelessWidget {
                 spacing: 8,
                 children: [
                   Text(
-                    '“${p.name}” was not approved'
-                    '${p.rejectReason == null ? '' : ': ${p.rejectReason}'}',
+                    p.rejectReason == null
+                        ? l.hostListingNotApproved(p.name)
+                        : l.hostListingNotApprovedReason(
+                            p.name,
+                            p.rejectReason!,
+                          ),
                     style: GoogleFonts.workSans(fontSize: 13),
                   ),
                   TextButton(
                     onPressed: () => onFix(p),
-                    child: const Text('Fix and resend'),
+                    child: Text(l.hostFixAndResend),
                   ),
                 ],
               ),
