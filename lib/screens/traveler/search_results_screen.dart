@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../l10n/app_localizations.dart';
 import '../../models/place.dart';
 import '../../data/places_repository.dart';
 import '../../widgets/traveler/place_card.dart';
@@ -23,8 +24,9 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: Text('Results for "${widget.query}"')),
+      appBar: AppBar(title: Text(l.searchResultsFor(widget.query))),
       body: FutureBuilder<List<Place>>(
         future: _future,
         builder: (context, snapshot) {
@@ -32,11 +34,11 @@ class _SearchResultsScreenState extends State<SearchResultsScreen> {
             return const Center(child: CircularProgressIndicator());
           }
           if (snapshot.hasError) {
-            return Center(child: Text('Error: ${snapshot.error}'));
+            return Center(child: Text(l.errorWith('${snapshot.error}')));
           }
           final places = snapshot.data ?? [];
           if (places.isEmpty) {
-            return Center(child: Text('No places match "${widget.query}".'));
+            return Center(child: Text(l.searchNoPlaces(widget.query)));
           }
           return ListView.separated(
             padding: const EdgeInsets.all(20),

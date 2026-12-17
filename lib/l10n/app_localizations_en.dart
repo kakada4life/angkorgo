@@ -1454,4 +1454,512 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get adminNoActions => 'No actions yet';
+
+  @override
+  String get thisPlace => 'This place';
+
+  @override
+  String get perPerson => '/ person';
+
+  @override
+  String get askTheHost => 'Ask the host';
+
+  @override
+  String errorWith(Object error) {
+    return 'Error: $error';
+  }
+
+  @override
+  String get noLocationYet => 'No location set for this place yet.';
+
+  @override
+  String get couldNotOpenMaps => 'Could not open Google Maps.';
+
+  @override
+  String get requestToBook => 'Request to book';
+
+  @override
+  String get bookmark => 'Bookmark';
+
+  @override
+  String get removeBookmark => 'Remove bookmark';
+
+  @override
+  String get bookedThroughAngkorGo => 'Booked through AngkorGo';
+
+  @override
+  String get tripCancelQuestion => 'Cancel this request?';
+
+  @override
+  String get tripCancelRequest => 'Cancel request';
+
+  @override
+  String get tripRequestCancelled => 'Request cancelled.';
+
+  @override
+  String get tripNoHostPhone => 'The host hasn\'t added a phone number yet.';
+
+  @override
+  String get tripCouldNotOpenPhone => 'Could not open the phone app.';
+
+  @override
+  String get tripFinishQuestion => 'Finish this trip?';
+
+  @override
+  String get tripFinishThenReview => 'You can then write a review.';
+
+  @override
+  String get tripNotYet => 'Not yet';
+
+  @override
+  String get tripFinish => 'Finish trip';
+
+  @override
+  String get tripMyTrips => 'My trips';
+
+  @override
+  String get tripUpcoming => 'Upcoming';
+
+  @override
+  String get tripPast => 'Past';
+
+  @override
+  String get tripNoPast => 'No past trips yet.';
+
+  @override
+  String get tripNoUpcoming =>
+      'No upcoming trips.\nOpen a place and tap \"Request to book\".';
+
+  @override
+  String tripToday(Object time) {
+    return 'Today, $time';
+  }
+
+  @override
+  String get tripWaitingHost => 'Waiting for host';
+
+  @override
+  String get tripConfirmed => 'Confirmed';
+
+  @override
+  String get tripPlaceFallback => 'Place';
+
+  @override
+  String tripHostSaid(Object reason) {
+    return 'Host: $reason';
+  }
+
+  @override
+  String get tripDirections => 'Directions';
+
+  @override
+  String get tripCallHost => 'Call host';
+
+  @override
+  String get tripWriteReview => 'Write a review';
+
+  @override
+  String get tripRequestSent => 'Request sent';
+
+  @override
+  String get tripHostReviewing => 'Host is reviewing';
+
+  @override
+  String get tripUsuallyReplies => 'Usually replies within a day';
+
+  @override
+  String get tripHostWillContact => 'The host will contact you';
+
+  @override
+  String placeCouldNotUpdate(Object error) {
+    return 'Could not update: $error';
+  }
+
+  @override
+  String get placeNoDescription => 'No description added yet.';
+
+  @override
+  String get placePrice => 'Price';
+
+  @override
+  String get placeToday => 'Today';
+
+  @override
+  String get placeDuration => 'Duration';
+
+  @override
+  String get placeAbout => 'About';
+
+  @override
+  String get placeHostedBy => 'Hosted by';
+
+  @override
+  String get placeReviews => 'Reviews';
+
+  @override
+  String get placeLocation => 'Location';
+
+  @override
+  String get placeReviewsSoon => 'All reviews are coming soon.';
+
+  @override
+  String placeSeeAllReviews(int count) {
+    return 'See all $count reviews';
+  }
+
+  @override
+  String placeReviewCountParen(int count) {
+    return '($count reviews)';
+  }
+
+  @override
+  String get placeReadReviews => 'Read reviews';
+
+  @override
+  String get placeShowLess => ' Show less';
+
+  @override
+  String get placeReadMore => 'Read more';
+
+  @override
+  String get placeVerified => 'Verified';
+
+  @override
+  String placeReplyFrom(Object name) {
+    return 'Reply from $name';
+  }
+
+  @override
+  String get placeFrom => 'From';
+
+  @override
+  String get placeNotBookable => 'Not bookable yet';
+
+  @override
+  String get bookNeedContact =>
+      'Please add your name and phone so the host can reach you.';
+
+  @override
+  String get bookRequestSent =>
+      'Request sent! The host will reply, usually within a day.';
+
+  @override
+  String bookCouldNotSend(Object error) {
+    return 'Could not send request: $error';
+  }
+
+  @override
+  String get bookSendRequest => 'Send request';
+
+  @override
+  String get bookPriceAskHost => 'Price: ask the host';
+
+  @override
+  String get bookPickDate => 'Pick a date';
+
+  @override
+  String get bookGuests => 'Guests';
+
+  @override
+  String get bookPeople => 'People';
+
+  @override
+  String get bookFewer => 'Fewer people';
+
+  @override
+  String get bookMore => 'More people';
+
+  @override
+  String get bookYourContact => 'Your contact';
+
+  @override
+  String get bookYourName => 'Your name';
+
+  @override
+  String get bookNoteForHost => 'Note for the host';
+
+  @override
+  String get bookNoPriceNote =>
+      'This listing has no price yet. Agree on the price with the host by phone or email.';
+
+  @override
+  String bookPriceTimesPeople(Object price, Object people) {
+    return '$price x $people';
+  }
+
+  @override
+  String get bookServiceFee => 'Service fee';
+
+  @override
+  String get bookTotal => 'Total';
+
+  @override
+  String get bookNothingCharged =>
+      'Nothing is charged now. The host has to accept first, usually within a day. You pay the host directly.';
+
+  @override
+  String get reviewTagFriendlyHost => 'Friendly host';
+
+  @override
+  String get reviewTagGoodValue => 'Good value';
+
+  @override
+  String get reviewTagViews => 'Beautiful views';
+
+  @override
+  String get reviewTagEasyToFind => 'Easy to find';
+
+  @override
+  String get reviewTagFood => 'Great food';
+
+  @override
+  String get reviewTagFamily => 'Family friendly';
+
+  @override
+  String get reviewRatingPoor => 'Poor';
+
+  @override
+  String get reviewRatingOkay => 'Okay';
+
+  @override
+  String get reviewRatingGood => 'Good';
+
+  @override
+  String get reviewRatingGreat => 'Great';
+
+  @override
+  String get reviewRatingAmazing => 'Amazing';
+
+  @override
+  String get reviewTapStars => 'Tap the stars to give a rating first.';
+
+  @override
+  String get reviewPosted => 'Thanks! Your review is posted.';
+
+  @override
+  String get reviewUpdated => 'Review updated.';
+
+  @override
+  String reviewCouldNotPost(Object error) {
+    return 'Could not post review: $error';
+  }
+
+  @override
+  String get reviewPost => 'Post review';
+
+  @override
+  String get reviewUpdate => 'Update review';
+
+  @override
+  String get reviewHowWasIt => 'How was it?';
+
+  @override
+  String get reviewWhatStoodOut => 'What stood out?';
+
+  @override
+  String get reviewTellOthers => 'Tell others about it';
+
+  @override
+  String get reviewHint => 'What should other travelers know?';
+
+  @override
+  String get reviewWrite => 'Write a review';
+
+  @override
+  String get reviewEdit => 'Edit your review';
+
+  @override
+  String reviewStars(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count stars',
+      one: '1 star',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get reviewBadgeBefore => '✓ Your review will show a “';
+
+  @override
+  String get reviewBadgeAfter => '” badge. The host can reply publicly.';
+
+  @override
+  String get aiIdeaQuiet => 'Somewhere quiet with a nice view';
+
+  @override
+  String get aiIdeaStreetFood => 'Cheap street food at night';
+
+  @override
+  String get aiIdeaDayTrip => 'A day trip near Phnom Penh';
+
+  @override
+  String get aiIdeaBeach => 'Beach and islands';
+
+  @override
+  String get aiIdeaTemples => 'Temples at sunrise';
+
+  @override
+  String get aiError =>
+      'Sorry, I couldn\'t reach the AI right now. Check your internet and try again.';
+
+  @override
+  String get aiAskAngkorGo => 'Ask AngkorGo';
+
+  @override
+  String get aiMoodPrompt => 'Tell me what you’re in the mood for';
+
+  @override
+  String get aiSend => 'Send';
+
+  @override
+  String get aiLooking => 'Looking through places for you…';
+
+  @override
+  String get aiNoMatch => 'No exact match yet — try describing it another way.';
+
+  @override
+  String get catHeadingSee => 'Top sights to see';
+
+  @override
+  String get catHeadingEat => 'Cambodia food scene';
+
+  @override
+  String get catHeadingDo => 'Must-do activities';
+
+  @override
+  String get catNoPlaces => 'No places here yet.';
+
+  @override
+  String catNoMatch(Object query) {
+    return 'No match for \"$query\".';
+  }
+
+  @override
+  String get catSearchHint => 'search...';
+
+  @override
+  String get catAll => 'All';
+
+  @override
+  String searchResultsFor(Object query) {
+    return 'Results for \"$query\"';
+  }
+
+  @override
+  String searchNoPlaces(Object query) {
+    return 'No places match \"$query\".';
+  }
+
+  @override
+  String get explore => 'Explore';
+
+  @override
+  String get authWebNote =>
+      'An admin checks every host application, usually within a few days. You can log in here once it is approved. Travelers: please use the AngkorGo mobile app.';
+
+  @override
+  String get authHostNote =>
+      'An admin checks every host application, usually within a few days. Until then you can use AngkorGo as a traveler.';
+
+  @override
+  String get authTravelerNote => 'Want to list your place? Choose Host above.';
+
+  @override
+  String get authEnterEmailPassword => 'Please enter your email and password.';
+
+  @override
+  String get authEnterBusiness => 'Please enter your business name and phone.';
+
+  @override
+  String get authCheckEmailHost =>
+      'Check your email to confirm your account. Your host application was sent to the admin.';
+
+  @override
+  String get authCheckEmail => 'Check your email to confirm your account.';
+
+  @override
+  String get authHostApplicationSent =>
+      'Host application sent. An admin will review it soon.';
+
+  @override
+  String get authSomethingWrong => 'Something went wrong. Try again.';
+
+  @override
+  String get authTypeEmailFirst =>
+      'Type your email first, then tap \"Forgot password?\"';
+
+  @override
+  String authResetSent(Object email) {
+    return 'Password reset email sent to $email';
+  }
+
+  @override
+  String get authTagline => 'Discover Cambodia your way';
+
+  @override
+  String get authLogIn => 'Log in';
+
+  @override
+  String get authSignUp => 'Sign up';
+
+  @override
+  String get authSignUpAs => 'I want to sign up as';
+
+  @override
+  String get authYourName => 'Your name';
+
+  @override
+  String get authEmail => 'Email';
+
+  @override
+  String get authPassword => 'Password';
+
+  @override
+  String get authShowPassword => 'Show password';
+
+  @override
+  String get authHidePassword => 'Hide password';
+
+  @override
+  String get authForgotPassword => 'Forgot password?';
+
+  @override
+  String get authCreateHostAccount => 'Create host account';
+
+  @override
+  String get authCreateAccount => 'Create account';
+
+  @override
+  String get authBrandTitle => 'Share Cambodia\nwith travelers.';
+
+  @override
+  String get authBrandSubtitle =>
+      'One account for exploring, hosting and managing AngkorGo.';
+
+  @override
+  String get authBrandPoint1 => 'List your tours, food spots and activities';
+
+  @override
+  String get authBrandPoint2 => 'Accept booking requests in one place';
+
+  @override
+  String get authBrandPoint3 => 'Reply to reviews and grow your rating';
+
+  @override
+  String get authTravelerWebOnly =>
+      'Traveler accounts can only sign in through the mobile app.';
+
+  @override
+  String get authHostPending =>
+      'Your host application is waiting for admin approval. You can log in here once it is approved.';
+
+  @override
+  String get authHostRejected => 'Your host application was not approved.';
+
+  @override
+  String authHostRejectedReason(Object reason) {
+    return 'Your host application was not approved: $reason';
+  }
 }

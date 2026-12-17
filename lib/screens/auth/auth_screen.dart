@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../data/auth_repository.dart';
+import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
 
 /// Log in / Sign up. Kept simple: email + password (+ name on sign up).
@@ -36,17 +37,12 @@ class _AuthScreenState extends State<AuthScreen> {
 
   /// Small text under the "Create account" button.
   String get _signUpNote {
-    if (kIsWeb) {
-      return 'An admin checks every host application, usually within a few '
-          'days. You can log in here once it is approved. '
-          'Travelers: please use the AngkorGo mobile app.';
-    }
-    if (_asHost) {
-      return 'An admin checks every host application, usually within a few '
-          'days. Until then you can use AngkorGo as a traveler.';
-    }
-    return 'Want to list your place? Choose Host above.';
+    if (kIsWeb) return _l.authWebNote;
+    if (_asHost) return _l.authHostNote;
+    return _l.authTravelerNote;
   }
+
+  AppLocalizations get _l => AppLocalizations.of(context);
 
   @override
   void initState() {
@@ -73,16 +69,16 @@ class _AuthScreenState extends State<AuthScreen> {
     final email = _emailCtrl.text.trim();
     final password = _passwordCtrl.text;
     if (email.isEmpty || password.isEmpty) {
-      setState(() => _error = 'Please enter your email and password.');
+      setState(() => _error = _l.authEnterEmailPassword);
       return;
     }
     if (_isSignUp && password.length < 6) {
-      setState(() => _error = 'Password needs at least 6 characters.');
+      setState(() => _error = _l.passwordTooShort);
       return;
     }
     if (_hostSignUp &&
         (_businessCtrl.text.trim().isEmpty || _phoneCtrl.text.trim().isEmpty)) {
-      setState(() => _error = 'Please enter your business name and phone.');
+      setState(() => _error = _l.authEnterBusiness);
       return;
     }
     setState(() {
@@ -101,15 +97,10 @@ class _AuthScreenState extends State<AuthScreen> {
         if (!mounted) return;
         // If email confirmation is on in Supabase, there is no session yet.
         if (!AuthRepository.hasSession) {
-          _showMessage(
-            _hostSignUp
-                ? 'Check your email to confirm your account. '
-                      'Your host application was sent to the admin.'
-                : 'Check your email to confirm your account.',
-          );
+          _showMessage(_hostSignUp ? _l.authCheckEmailHost : _l.authCheckEmail);
           setState(() => _isSignUp = false);
         } else if (_hostSignUp) {
-          _showMessage('Host application sent. An admin will review it soon.');
+          _showMessage(_l.authHostApplicationSent);
         }
       } else {
         await AuthRepository.signIn(email: email, password: password);
@@ -117,7 +108,7 @@ class _AuthScreenState extends State<AuthScreen> {
     } on AuthException catch (e) {
       if (mounted) setState(() => _error = e.message);
     } catch (e) {
-      if (mounted) setState(() => _error = 'Something went wrong. Try again.');
+      if (mounted) setState(() => _error = _l.authSomethingWrong);
     } finally {
       if (mounted) setState(() => _loading = false);
     }
@@ -126,9 +117,7 @@ class _AuthScreenState extends State<AuthScreen> {
   Future<void> _forgotPassword() async {
     final email = _emailCtrl.text.trim();
     if (email.isEmpty) {
-      setState(
-        () => _error = 'Type your email first, then tap "Forgot password?"',
-      );
+      setState(() => _error = _l.authTypeEmailFirst);
       return;
     }
     setState(() {
@@ -137,7 +126,7 @@ class _AuthScreenState extends State<AuthScreen> {
     });
     try {
       await AuthRepository.resetPassword(email);
-      if (mounted) _showMessage('Password reset email sent to $email');
+      if (mounted) _showMessage(_l.authResetSent(email));
     } on AuthException catch (e) {
       if (mounted) setState(() => _error = e.message);
     } finally {
@@ -202,7 +191,7 @@ class _AuthScreenState extends State<AuthScreen> {
                     ),
                     const SizedBox(height: 4),
                     Text(
-                      'Discover Cambodia your way',
+                      _l.authTagline,
                       textAlign: TextAlign.center,
                       style: GoogleFonts.workSans(
                         fontSize: 14,
@@ -221,7 +210,7 @@ class _AuthScreenState extends State<AuthScreen> {
                       child: Row(
                         children: [
                           _ModeTab(
-                            label: 'Log in',
+                            label: _l.authLogIn,
                             active: !_isSignUp,
                             onTap: () => setState(() {
                               _isSignUp = false;
@@ -229,7 +218,7 @@ class _AuthScreenState extends State<AuthScreen> {
                             }),
                           ),
                           _ModeTab(
-                            label: 'Sign up',
+                            label: _l.authSignUp,
                             active: _isSignUp,
                             onTap: () => setState(() {
                               _isSignUp = true;
@@ -244,7 +233,7 @@ class _AuthScreenState extends State<AuthScreen> {
                     // ---- Traveler or Host? (phone app only) ----
                     if (_isSignUp && !kIsWeb) ...[
                       Text(
-                        'I want to sign up as',
+                        _l.authSignUpAs,
                         style: GoogleFonts.workSans(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
@@ -261,7 +250,7 @@ class _AuthScreenState extends State<AuthScreen> {
                         child: Row(
                           children: [
                             _ModeTab(
-                              label: 'Traveler',
+                              label: _l.roleTraveler,
                               active: !_asHost,
                               onTap: () => setState(() {
                                 _asHost = false;
@@ -269,7 +258,7 @@ class _AuthScreenState extends State<AuthScreen> {
                               }),
                             ),
                             _ModeTab(
-                              label: 'Host',
+                              label: _l.roleHost,
                               active: _asHost,
                               onTap: () => setState(() {
                                 _asHost = true;
@@ -286,7 +275,7 @@ class _AuthScreenState extends State<AuthScreen> {
                     if (_isSignUp) ...[
                       _Field(
                         controller: _nameCtrl,
-                        hint: 'Your name',
+                        hint: _l.authYourName,
                         icon: Icons.person_outline,
                         autofill: AutofillHints.name,
                         capitalization: TextCapitalization.words,
@@ -296,7 +285,7 @@ class _AuthScreenState extends State<AuthScreen> {
                     if (_hostSignUp) ...[
                       _Field(
                         controller: _businessCtrl,
-                        hint: 'Business name',
+                        hint: _l.businessName,
                         icon: Icons.storefront_outlined,
                         autofill: AutofillHints.organizationName,
                         capitalization: TextCapitalization.words,
@@ -304,7 +293,7 @@ class _AuthScreenState extends State<AuthScreen> {
                       const SizedBox(height: 12),
                       _Field(
                         controller: _phoneCtrl,
-                        hint: 'Phone',
+                        hint: _l.phone,
                         icon: Icons.phone_outlined,
                         keyboard: TextInputType.phone,
                         autofill: AutofillHints.telephoneNumber,
@@ -313,7 +302,7 @@ class _AuthScreenState extends State<AuthScreen> {
                     ],
                     _Field(
                       controller: _emailCtrl,
-                      hint: 'Email',
+                      hint: _l.authEmail,
                       icon: Icons.mail_outline,
                       keyboard: TextInputType.emailAddress,
                       autofill: AutofillHints.email,
@@ -321,7 +310,7 @@ class _AuthScreenState extends State<AuthScreen> {
                     const SizedBox(height: 12),
                     _Field(
                       controller: _passwordCtrl,
-                      hint: 'Password',
+                      hint: _l.authPassword,
                       icon: Icons.lock_outline,
                       obscure: _hidePassword,
                       autofill: _isSignUp
@@ -330,8 +319,8 @@ class _AuthScreenState extends State<AuthScreen> {
                       onSubmitted: (_) => _submit(),
                       suffix: IconButton(
                         tooltip: _hidePassword
-                            ? 'Show password'
-                            : 'Hide password',
+                            ? _l.authShowPassword
+                            : _l.authHidePassword,
                         onPressed: () =>
                             setState(() => _hidePassword = !_hidePassword),
                         icon: Icon(
@@ -352,7 +341,7 @@ class _AuthScreenState extends State<AuthScreen> {
                             foregroundColor: AppColors.saffron500,
                           ),
                           child: Text(
-                            'Forgot password?',
+                            _l.authForgotPassword,
                             style: GoogleFonts.workSans(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
@@ -405,10 +394,10 @@ class _AuthScreenState extends State<AuthScreen> {
                               )
                             : Text(
                                 !_isSignUp
-                                    ? 'Log in'
+                                    ? _l.authLogIn
                                     : _hostSignUp
-                                    ? 'Create host account'
-                                    : 'Create account',
+                                    ? _l.authCreateHostAccount
+                                    : _l.authCreateAccount,
                                 style: GoogleFonts.workSans(
                                   fontSize: 15,
                                   fontWeight: FontWeight.w600,
@@ -539,6 +528,7 @@ class _BrandPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     Widget point(IconData icon, String text) => Padding(
       padding: const EdgeInsets.only(bottom: 14),
       child: Row(
@@ -569,7 +559,7 @@ class _BrandPanel extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            'Share Cambodia\nwith travelers.',
+            l.authBrandTitle,
             style: GoogleFonts.fraunces(
               fontSize: 44,
               height: 1.1,
@@ -579,19 +569,16 @@ class _BrandPanel extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           Text(
-            'One account for exploring, hosting and managing AngkorGo.',
+            l.authBrandSubtitle,
             style: GoogleFonts.workSans(
               fontSize: 16,
               color: AppColors.saffron100,
             ),
           ),
           const SizedBox(height: 36),
-          point(
-            Icons.storefront_outlined,
-            'List your tours, food spots and activities',
-          ),
-          point(Icons.inbox_outlined, 'Accept booking requests in one place'),
-          point(Icons.star_outline, 'Reply to reviews and grow your rating'),
+          point(Icons.storefront_outlined, l.authBrandPoint1),
+          point(Icons.inbox_outlined, l.authBrandPoint2),
+          point(Icons.star_outline, l.authBrandPoint3),
         ],
       ),
     );

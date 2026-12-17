@@ -1378,4 +1378,493 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get adminNoActions => '暂无操作';
+
+  @override
+  String get thisPlace => '此地点';
+
+  @override
+  String get perPerson => '/ 人';
+
+  @override
+  String get askTheHost => '询问房东';
+
+  @override
+  String errorWith(Object error) {
+    return '错误：$error';
+  }
+
+  @override
+  String get noLocationYet => '此地点尚未设置位置。';
+
+  @override
+  String get couldNotOpenMaps => '无法打开 Google 地图。';
+
+  @override
+  String get requestToBook => '申请预订';
+
+  @override
+  String get bookmark => '收藏';
+
+  @override
+  String get removeBookmark => '取消收藏';
+
+  @override
+  String get bookedThroughAngkorGo => '通过 AngkorGo 预订';
+
+  @override
+  String get tripCancelQuestion => '取消此请求？';
+
+  @override
+  String get tripCancelRequest => '取消请求';
+
+  @override
+  String get tripRequestCancelled => '请求已取消。';
+
+  @override
+  String get tripNoHostPhone => '房东尚未添加电话号码。';
+
+  @override
+  String get tripCouldNotOpenPhone => '无法打开电话应用。';
+
+  @override
+  String get tripFinishQuestion => '结束此行程？';
+
+  @override
+  String get tripFinishThenReview => '之后您可以写评价。';
+
+  @override
+  String get tripNotYet => '还没有';
+
+  @override
+  String get tripFinish => '结束行程';
+
+  @override
+  String get tripMyTrips => '我的行程';
+
+  @override
+  String get tripUpcoming => '即将到来';
+
+  @override
+  String get tripPast => '过去';
+
+  @override
+  String get tripNoPast => '暂无过去的行程。';
+
+  @override
+  String get tripNoUpcoming => '暂无即将到来的行程。\n打开一个地点并点击“申请预订”。';
+
+  @override
+  String tripToday(Object time) {
+    return '今天 $time';
+  }
+
+  @override
+  String get tripWaitingHost => '等待房东';
+
+  @override
+  String get tripConfirmed => '已确认';
+
+  @override
+  String get tripPlaceFallback => '地点';
+
+  @override
+  String tripHostSaid(Object reason) {
+    return '房东：$reason';
+  }
+
+  @override
+  String get tripDirections => '路线';
+
+  @override
+  String get tripCallHost => '致电房东';
+
+  @override
+  String get tripWriteReview => '写评价';
+
+  @override
+  String get tripRequestSent => '请求已发送';
+
+  @override
+  String get tripHostReviewing => '房东正在查看';
+
+  @override
+  String get tripUsuallyReplies => '通常一天内回复';
+
+  @override
+  String get tripHostWillContact => '房东会联系您';
+
+  @override
+  String placeCouldNotUpdate(Object error) {
+    return '无法更新：$error';
+  }
+
+  @override
+  String get placeNoDescription => '暂无描述。';
+
+  @override
+  String get placePrice => '价格';
+
+  @override
+  String get placeToday => '今天';
+
+  @override
+  String get placeDuration => '时长';
+
+  @override
+  String get placeAbout => '简介';
+
+  @override
+  String get placeHostedBy => '房东';
+
+  @override
+  String get placeReviews => '评价';
+
+  @override
+  String get placeLocation => '位置';
+
+  @override
+  String get placeReviewsSoon => '全部评价即将推出。';
+
+  @override
+  String placeSeeAllReviews(int count) {
+    return '查看全部 $count 条评价';
+  }
+
+  @override
+  String placeReviewCountParen(int count) {
+    return '（$count 条评价）';
+  }
+
+  @override
+  String get placeReadReviews => '阅读评价';
+
+  @override
+  String get placeShowLess => ' 收起';
+
+  @override
+  String get placeReadMore => '展开';
+
+  @override
+  String get placeVerified => '已验证';
+
+  @override
+  String placeReplyFrom(Object name) {
+    return '$name 的回复';
+  }
+
+  @override
+  String get placeFrom => '起价';
+
+  @override
+  String get placeNotBookable => '暂不可预订';
+
+  @override
+  String get bookNeedContact => '请填写姓名和电话，方便房东联系您。';
+
+  @override
+  String get bookRequestSent => '请求已发送！房东通常会在一天内回复。';
+
+  @override
+  String bookCouldNotSend(Object error) {
+    return '无法发送请求：$error';
+  }
+
+  @override
+  String get bookSendRequest => '发送请求';
+
+  @override
+  String get bookPriceAskHost => '价格：询问房东';
+
+  @override
+  String get bookPickDate => '选择日期';
+
+  @override
+  String get bookGuests => '客人';
+
+  @override
+  String get bookPeople => '人数';
+
+  @override
+  String get bookFewer => '减少人数';
+
+  @override
+  String get bookMore => '增加人数';
+
+  @override
+  String get bookYourContact => '您的联系方式';
+
+  @override
+  String get bookYourName => '您的姓名';
+
+  @override
+  String get bookNoteForHost => '给房东的留言';
+
+  @override
+  String get bookNoPriceNote => '此房源暂无价格。请通过电话或邮件与房东商定价格。';
+
+  @override
+  String bookPriceTimesPeople(Object price, Object people) {
+    return '$price x $people';
+  }
+
+  @override
+  String get bookServiceFee => '服务费';
+
+  @override
+  String get bookTotal => '合计';
+
+  @override
+  String get bookNothingCharged => '现在不收取任何费用。房东需先接受，通常在一天内。您直接向房东付款。';
+
+  @override
+  String get reviewTagFriendlyHost => '房东友好';
+
+  @override
+  String get reviewTagGoodValue => '物有所值';
+
+  @override
+  String get reviewTagViews => '风景优美';
+
+  @override
+  String get reviewTagEasyToFind => '容易找到';
+
+  @override
+  String get reviewTagFood => '美食很棒';
+
+  @override
+  String get reviewTagFamily => '适合家庭';
+
+  @override
+  String get reviewRatingPoor => '差';
+
+  @override
+  String get reviewRatingOkay => '一般';
+
+  @override
+  String get reviewRatingGood => '好';
+
+  @override
+  String get reviewRatingGreat => '很好';
+
+  @override
+  String get reviewRatingAmazing => '非常棒';
+
+  @override
+  String get reviewTapStars => '请先点击星星评分。';
+
+  @override
+  String get reviewPosted => '谢谢！您的评价已发布。';
+
+  @override
+  String get reviewUpdated => '评价已更新。';
+
+  @override
+  String reviewCouldNotPost(Object error) {
+    return '无法发布评价：$error';
+  }
+
+  @override
+  String get reviewPost => '发布评价';
+
+  @override
+  String get reviewUpdate => '更新评价';
+
+  @override
+  String get reviewHowWasIt => '体验如何？';
+
+  @override
+  String get reviewWhatStoodOut => '有什么亮点？';
+
+  @override
+  String get reviewTellOthers => '分享给其他人';
+
+  @override
+  String get reviewHint => '其他旅行者应该了解什么？';
+
+  @override
+  String get reviewWrite => '写评价';
+
+  @override
+  String get reviewEdit => '编辑您的评价';
+
+  @override
+  String reviewStars(int count) {
+    return '$count 星';
+  }
+
+  @override
+  String get reviewBadgeBefore => '✓ 您的评价将显示“';
+
+  @override
+  String get reviewBadgeAfter => '”标签。房东可以公开回复。';
+
+  @override
+  String get aiIdeaQuiet => '安静且风景好的地方';
+
+  @override
+  String get aiIdeaStreetFood => '晚上便宜的街头小吃';
+
+  @override
+  String get aiIdeaDayTrip => '金边附近的一日游';
+
+  @override
+  String get aiIdeaBeach => '海滩和岛屿';
+
+  @override
+  String get aiIdeaTemples => '日出时的寺庙';
+
+  @override
+  String get aiError => '抱歉，目前无法连接 AI。请检查网络后重试。';
+
+  @override
+  String get aiAskAngkorGo => '问问 AngkorGo';
+
+  @override
+  String get aiMoodPrompt => '告诉我您想要什么';
+
+  @override
+  String get aiSend => '发送';
+
+  @override
+  String get aiLooking => '正在为您查找地点……';
+
+  @override
+  String get aiNoMatch => '暂无完全匹配——请换种方式描述。';
+
+  @override
+  String get catHeadingSee => '必看景点';
+
+  @override
+  String get catHeadingEat => '柬埔寨美食';
+
+  @override
+  String get catHeadingDo => '必玩活动';
+
+  @override
+  String get catNoPlaces => '这里还没有地点。';
+
+  @override
+  String catNoMatch(Object query) {
+    return '没有找到“$query”。';
+  }
+
+  @override
+  String get catSearchHint => '搜索……';
+
+  @override
+  String get catAll => '全部';
+
+  @override
+  String searchResultsFor(Object query) {
+    return '“$query”的搜索结果';
+  }
+
+  @override
+  String searchNoPlaces(Object query) {
+    return '没有与“$query”匹配的地点。';
+  }
+
+  @override
+  String get explore => '探索';
+
+  @override
+  String get authWebNote =>
+      '管理员会审核每份房东申请，通常需要几天。批准后即可在此登录。旅行者：请使用 AngkorGo 手机应用。';
+
+  @override
+  String get authHostNote => '管理员会审核每份房东申请，通常需要几天。在此之前，您可以以旅行者身份使用 AngkorGo。';
+
+  @override
+  String get authTravelerNote => '想发布您的地点？请在上方选择“房东”。';
+
+  @override
+  String get authEnterEmailPassword => '请输入邮箱和密码。';
+
+  @override
+  String get authEnterBusiness => '请输入商家名称和电话。';
+
+  @override
+  String get authCheckEmailHost => '请查收邮件以确认账户。您的房东申请已发送给管理员。';
+
+  @override
+  String get authCheckEmail => '请查收邮件以确认账户。';
+
+  @override
+  String get authHostApplicationSent => '房东申请已发送。管理员会尽快审核。';
+
+  @override
+  String get authSomethingWrong => '出了点问题，请重试。';
+
+  @override
+  String get authTypeEmailFirst => '请先输入邮箱，再点击“忘记密码？”';
+
+  @override
+  String authResetSent(Object email) {
+    return '重置密码邮件已发送至 $email';
+  }
+
+  @override
+  String get authTagline => '用您的方式探索柬埔寨';
+
+  @override
+  String get authLogIn => '登录';
+
+  @override
+  String get authSignUp => '注册';
+
+  @override
+  String get authSignUpAs => '我要注册为';
+
+  @override
+  String get authYourName => '您的姓名';
+
+  @override
+  String get authEmail => '邮箱';
+
+  @override
+  String get authPassword => '密码';
+
+  @override
+  String get authShowPassword => '显示密码';
+
+  @override
+  String get authHidePassword => '隐藏密码';
+
+  @override
+  String get authForgotPassword => '忘记密码？';
+
+  @override
+  String get authCreateHostAccount => '创建房东账户';
+
+  @override
+  String get authCreateAccount => '创建账户';
+
+  @override
+  String get authBrandTitle => '与旅行者\n分享柬埔寨。';
+
+  @override
+  String get authBrandSubtitle => '一个账户即可探索、接待和管理 AngkorGo。';
+
+  @override
+  String get authBrandPoint1 => '发布您的旅游、美食和活动';
+
+  @override
+  String get authBrandPoint2 => '在一个地方处理预订请求';
+
+  @override
+  String get authBrandPoint3 => '回复评价，提升评分';
+
+  @override
+  String get authTravelerWebOnly => '旅行者账户只能通过手机应用登录。';
+
+  @override
+  String get authHostPending => '您的房东申请正在等待管理员批准。批准后即可在此登录。';
+
+  @override
+  String get authHostRejected => '您的房东申请未获批准。';
+
+  @override
+  String authHostRejectedReason(Object reason) {
+    return '您的房东申请未获批准：$reason';
+  }
 }

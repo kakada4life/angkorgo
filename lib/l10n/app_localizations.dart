@@ -2607,6 +2607,918 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No actions yet'**
   String get adminNoActions;
+
+  /// No description provided for @thisPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'This place'**
+  String get thisPlace;
+
+  /// No description provided for @perPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'/ person'**
+  String get perPerson;
+
+  /// No description provided for @askTheHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the host'**
+  String get askTheHost;
+
+  /// No description provided for @errorWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Error: {error}'**
+  String errorWith(Object error);
+
+  /// No description provided for @noLocationYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No location set for this place yet.'**
+  String get noLocationYet;
+
+  /// No description provided for @couldNotOpenMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open Google Maps.'**
+  String get couldNotOpenMaps;
+
+  /// No description provided for @requestToBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Request to book'**
+  String get requestToBook;
+
+  /// No description provided for @bookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Bookmark'**
+  String get bookmark;
+
+  /// No description provided for @removeBookmark.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove bookmark'**
+  String get removeBookmark;
+
+  /// No description provided for @bookedThroughAngkorGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Booked through AngkorGo'**
+  String get bookedThroughAngkorGo;
+
+  /// No description provided for @tripCancelQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this request?'**
+  String get tripCancelQuestion;
+
+  /// No description provided for @tripCancelRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel request'**
+  String get tripCancelRequest;
+
+  /// No description provided for @tripRequestCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Request cancelled.'**
+  String get tripRequestCancelled;
+
+  /// No description provided for @tripNoHostPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'The host hasn\'t added a phone number yet.'**
+  String get tripNoHostPhone;
+
+  /// No description provided for @tripCouldNotOpenPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the phone app.'**
+  String get tripCouldNotOpenPhone;
+
+  /// No description provided for @tripFinishQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish this trip?'**
+  String get tripFinishQuestion;
+
+  /// No description provided for @tripFinishThenReview.
+  ///
+  /// In en, this message translates to:
+  /// **'You can then write a review.'**
+  String get tripFinishThenReview;
+
+  /// No description provided for @tripNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not yet'**
+  String get tripNotYet;
+
+  /// No description provided for @tripFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish trip'**
+  String get tripFinish;
+
+  /// No description provided for @tripMyTrips.
+  ///
+  /// In en, this message translates to:
+  /// **'My trips'**
+  String get tripMyTrips;
+
+  /// No description provided for @tripUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming'**
+  String get tripUpcoming;
+
+  /// No description provided for @tripPast.
+  ///
+  /// In en, this message translates to:
+  /// **'Past'**
+  String get tripPast;
+
+  /// No description provided for @tripNoPast.
+  ///
+  /// In en, this message translates to:
+  /// **'No past trips yet.'**
+  String get tripNoPast;
+
+  /// No description provided for @tripNoUpcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'No upcoming trips.\nOpen a place and tap \"Request to book\".'**
+  String get tripNoUpcoming;
+
+  /// No description provided for @tripToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today, {time}'**
+  String tripToday(Object time);
+
+  /// No description provided for @tripWaitingHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for host'**
+  String get tripWaitingHost;
+
+  /// No description provided for @tripConfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get tripConfirmed;
+
+  /// No description provided for @tripPlaceFallback.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get tripPlaceFallback;
+
+  /// No description provided for @tripHostSaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Host: {reason}'**
+  String tripHostSaid(Object reason);
+
+  /// No description provided for @tripDirections.
+  ///
+  /// In en, this message translates to:
+  /// **'Directions'**
+  String get tripDirections;
+
+  /// No description provided for @tripCallHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Call host'**
+  String get tripCallHost;
+
+  /// No description provided for @tripWriteReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a review'**
+  String get tripWriteReview;
+
+  /// No description provided for @tripRequestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent'**
+  String get tripRequestSent;
+
+  /// No description provided for @tripHostReviewing.
+  ///
+  /// In en, this message translates to:
+  /// **'Host is reviewing'**
+  String get tripHostReviewing;
+
+  /// No description provided for @tripUsuallyReplies.
+  ///
+  /// In en, this message translates to:
+  /// **'Usually replies within a day'**
+  String get tripUsuallyReplies;
+
+  /// No description provided for @tripHostWillContact.
+  ///
+  /// In en, this message translates to:
+  /// **'The host will contact you'**
+  String get tripHostWillContact;
+
+  /// No description provided for @placeCouldNotUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not update: {error}'**
+  String placeCouldNotUpdate(Object error);
+
+  /// No description provided for @placeNoDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'No description added yet.'**
+  String get placeNoDescription;
+
+  /// No description provided for @placePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get placePrice;
+
+  /// No description provided for @placeToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get placeToday;
+
+  /// No description provided for @placeDuration.
+  ///
+  /// In en, this message translates to:
+  /// **'Duration'**
+  String get placeDuration;
+
+  /// No description provided for @placeAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get placeAbout;
+
+  /// No description provided for @placeHostedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Hosted by'**
+  String get placeHostedBy;
+
+  /// No description provided for @placeReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get placeReviews;
+
+  /// No description provided for @placeLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get placeLocation;
+
+  /// No description provided for @placeReviewsSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'All reviews are coming soon.'**
+  String get placeReviewsSoon;
+
+  /// No description provided for @placeSeeAllReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'See all {count} reviews'**
+  String placeSeeAllReviews(int count);
+
+  /// No description provided for @placeReviewCountParen.
+  ///
+  /// In en, this message translates to:
+  /// **'({count} reviews)'**
+  String placeReviewCountParen(int count);
+
+  /// No description provided for @placeReadReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Read reviews'**
+  String get placeReadReviews;
+
+  /// No description provided for @placeShowLess.
+  ///
+  /// In en, this message translates to:
+  /// **' Show less'**
+  String get placeShowLess;
+
+  /// No description provided for @placeReadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Read more'**
+  String get placeReadMore;
+
+  /// No description provided for @placeVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get placeVerified;
+
+  /// No description provided for @placeReplyFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply from {name}'**
+  String placeReplyFrom(Object name);
+
+  /// No description provided for @placeFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From'**
+  String get placeFrom;
+
+  /// No description provided for @placeNotBookable.
+  ///
+  /// In en, this message translates to:
+  /// **'Not bookable yet'**
+  String get placeNotBookable;
+
+  /// No description provided for @bookNeedContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add your name and phone so the host can reach you.'**
+  String get bookNeedContact;
+
+  /// No description provided for @bookRequestSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent! The host will reply, usually within a day.'**
+  String get bookRequestSent;
+
+  /// No description provided for @bookCouldNotSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not send request: {error}'**
+  String bookCouldNotSend(Object error);
+
+  /// No description provided for @bookSendRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get bookSendRequest;
+
+  /// No description provided for @bookPriceAskHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Price: ask the host'**
+  String get bookPriceAskHost;
+
+  /// No description provided for @bookPickDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a date'**
+  String get bookPickDate;
+
+  /// No description provided for @bookGuests.
+  ///
+  /// In en, this message translates to:
+  /// **'Guests'**
+  String get bookGuests;
+
+  /// No description provided for @bookPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'People'**
+  String get bookPeople;
+
+  /// No description provided for @bookFewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer people'**
+  String get bookFewer;
+
+  /// No description provided for @bookMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More people'**
+  String get bookMore;
+
+  /// No description provided for @bookYourContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Your contact'**
+  String get bookYourContact;
+
+  /// No description provided for @bookYourName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get bookYourName;
+
+  /// No description provided for @bookNoteForHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Note for the host'**
+  String get bookNoteForHost;
+
+  /// No description provided for @bookNoPriceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'This listing has no price yet. Agree on the price with the host by phone or email.'**
+  String get bookNoPriceNote;
+
+  /// No description provided for @bookPriceTimesPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} x {people}'**
+  String bookPriceTimesPeople(Object price, Object people);
+
+  /// No description provided for @bookServiceFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Service fee'**
+  String get bookServiceFee;
+
+  /// No description provided for @bookTotal.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get bookTotal;
+
+  /// No description provided for @bookNothingCharged.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is charged now. The host has to accept first, usually within a day. You pay the host directly.'**
+  String get bookNothingCharged;
+
+  /// No description provided for @reviewTagFriendlyHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Friendly host'**
+  String get reviewTagFriendlyHost;
+
+  /// No description provided for @reviewTagGoodValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Good value'**
+  String get reviewTagGoodValue;
+
+  /// No description provided for @reviewTagViews.
+  ///
+  /// In en, this message translates to:
+  /// **'Beautiful views'**
+  String get reviewTagViews;
+
+  /// No description provided for @reviewTagEasyToFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy to find'**
+  String get reviewTagEasyToFind;
+
+  /// No description provided for @reviewTagFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Great food'**
+  String get reviewTagFood;
+
+  /// No description provided for @reviewTagFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family friendly'**
+  String get reviewTagFamily;
+
+  /// No description provided for @reviewRatingPoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor'**
+  String get reviewRatingPoor;
+
+  /// No description provided for @reviewRatingOkay.
+  ///
+  /// In en, this message translates to:
+  /// **'Okay'**
+  String get reviewRatingOkay;
+
+  /// No description provided for @reviewRatingGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get reviewRatingGood;
+
+  /// No description provided for @reviewRatingGreat.
+  ///
+  /// In en, this message translates to:
+  /// **'Great'**
+  String get reviewRatingGreat;
+
+  /// No description provided for @reviewRatingAmazing.
+  ///
+  /// In en, this message translates to:
+  /// **'Amazing'**
+  String get reviewRatingAmazing;
+
+  /// No description provided for @reviewTapStars.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the stars to give a rating first.'**
+  String get reviewTapStars;
+
+  /// No description provided for @reviewPosted.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks! Your review is posted.'**
+  String get reviewPosted;
+
+  /// No description provided for @reviewUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Review updated.'**
+  String get reviewUpdated;
+
+  /// No description provided for @reviewCouldNotPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not post review: {error}'**
+  String reviewCouldNotPost(Object error);
+
+  /// No description provided for @reviewPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Post review'**
+  String get reviewPost;
+
+  /// No description provided for @reviewUpdate.
+  ///
+  /// In en, this message translates to:
+  /// **'Update review'**
+  String get reviewUpdate;
+
+  /// No description provided for @reviewHowWasIt.
+  ///
+  /// In en, this message translates to:
+  /// **'How was it?'**
+  String get reviewHowWasIt;
+
+  /// No description provided for @reviewWhatStoodOut.
+  ///
+  /// In en, this message translates to:
+  /// **'What stood out?'**
+  String get reviewWhatStoodOut;
+
+  /// No description provided for @reviewTellOthers.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell others about it'**
+  String get reviewTellOthers;
+
+  /// No description provided for @reviewHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What should other travelers know?'**
+  String get reviewHint;
+
+  /// No description provided for @reviewWrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a review'**
+  String get reviewWrite;
+
+  /// No description provided for @reviewEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit your review'**
+  String get reviewEdit;
+
+  /// No description provided for @reviewStars.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 star} other{{count} stars}}'**
+  String reviewStars(int count);
+
+  /// No description provided for @reviewBadgeBefore.
+  ///
+  /// In en, this message translates to:
+  /// **'✓ Your review will show a “'**
+  String get reviewBadgeBefore;
+
+  /// No description provided for @reviewBadgeAfter.
+  ///
+  /// In en, this message translates to:
+  /// **'” badge. The host can reply publicly.'**
+  String get reviewBadgeAfter;
+
+  /// No description provided for @aiIdeaQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'Somewhere quiet with a nice view'**
+  String get aiIdeaQuiet;
+
+  /// No description provided for @aiIdeaStreetFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Cheap street food at night'**
+  String get aiIdeaStreetFood;
+
+  /// No description provided for @aiIdeaDayTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'A day trip near Phnom Penh'**
+  String get aiIdeaDayTrip;
+
+  /// No description provided for @aiIdeaBeach.
+  ///
+  /// In en, this message translates to:
+  /// **'Beach and islands'**
+  String get aiIdeaBeach;
+
+  /// No description provided for @aiIdeaTemples.
+  ///
+  /// In en, this message translates to:
+  /// **'Temples at sunrise'**
+  String get aiIdeaTemples;
+
+  /// No description provided for @aiError.
+  ///
+  /// In en, this message translates to:
+  /// **'Sorry, I couldn\'t reach the AI right now. Check your internet and try again.'**
+  String get aiError;
+
+  /// No description provided for @aiAskAngkorGo.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask AngkorGo'**
+  String get aiAskAngkorGo;
+
+  /// No description provided for @aiMoodPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell me what you’re in the mood for'**
+  String get aiMoodPrompt;
+
+  /// No description provided for @aiSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get aiSend;
+
+  /// No description provided for @aiLooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking through places for you…'**
+  String get aiLooking;
+
+  /// No description provided for @aiNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No exact match yet — try describing it another way.'**
+  String get aiNoMatch;
+
+  /// No description provided for @catHeadingSee.
+  ///
+  /// In en, this message translates to:
+  /// **'Top sights to see'**
+  String get catHeadingSee;
+
+  /// No description provided for @catHeadingEat.
+  ///
+  /// In en, this message translates to:
+  /// **'Cambodia food scene'**
+  String get catHeadingEat;
+
+  /// No description provided for @catHeadingDo.
+  ///
+  /// In en, this message translates to:
+  /// **'Must-do activities'**
+  String get catHeadingDo;
+
+  /// No description provided for @catNoPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'No places here yet.'**
+  String get catNoPlaces;
+
+  /// No description provided for @catNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No match for \"{query}\".'**
+  String catNoMatch(Object query);
+
+  /// No description provided for @catSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'search...'**
+  String get catSearchHint;
+
+  /// No description provided for @catAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get catAll;
+
+  /// No description provided for @searchResultsFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Results for \"{query}\"'**
+  String searchResultsFor(Object query);
+
+  /// No description provided for @searchNoPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'No places match \"{query}\".'**
+  String searchNoPlaces(Object query);
+
+  /// No description provided for @explore.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore'**
+  String get explore;
+
+  /// No description provided for @authWebNote.
+  ///
+  /// In en, this message translates to:
+  /// **'An admin checks every host application, usually within a few days. You can log in here once it is approved. Travelers: please use the AngkorGo mobile app.'**
+  String get authWebNote;
+
+  /// No description provided for @authHostNote.
+  ///
+  /// In en, this message translates to:
+  /// **'An admin checks every host application, usually within a few days. Until then you can use AngkorGo as a traveler.'**
+  String get authHostNote;
+
+  /// No description provided for @authTravelerNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Want to list your place? Choose Host above.'**
+  String get authTravelerNote;
+
+  /// No description provided for @authEnterEmailPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your email and password.'**
+  String get authEnterEmailPassword;
+
+  /// No description provided for @authEnterBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your business name and phone.'**
+  String get authEnterBusiness;
+
+  /// No description provided for @authCheckEmailHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email to confirm your account. Your host application was sent to the admin.'**
+  String get authCheckEmailHost;
+
+  /// No description provided for @authCheckEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email to confirm your account.'**
+  String get authCheckEmail;
+
+  /// No description provided for @authHostApplicationSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Host application sent. An admin will review it soon.'**
+  String get authHostApplicationSent;
+
+  /// No description provided for @authSomethingWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Try again.'**
+  String get authSomethingWrong;
+
+  /// No description provided for @authTypeEmailFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Type your email first, then tap \"Forgot password?\"'**
+  String get authTypeEmailFirst;
+
+  /// No description provided for @authResetSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Password reset email sent to {email}'**
+  String authResetSent(Object email);
+
+  /// No description provided for @authTagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover Cambodia your way'**
+  String get authTagline;
+
+  /// No description provided for @authLogIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Log in'**
+  String get authLogIn;
+
+  /// No description provided for @authSignUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign up'**
+  String get authSignUp;
+
+  /// No description provided for @authSignUpAs.
+  ///
+  /// In en, this message translates to:
+  /// **'I want to sign up as'**
+  String get authSignUpAs;
+
+  /// No description provided for @authYourName.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name'**
+  String get authYourName;
+
+  /// No description provided for @authEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get authEmail;
+
+  /// No description provided for @authPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get authPassword;
+
+  /// No description provided for @authShowPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get authShowPassword;
+
+  /// No description provided for @authHidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get authHidePassword;
+
+  /// No description provided for @authForgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get authForgotPassword;
+
+  /// No description provided for @authCreateHostAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create host account'**
+  String get authCreateHostAccount;
+
+  /// No description provided for @authCreateAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get authCreateAccount;
+
+  /// No description provided for @authBrandTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Cambodia\nwith travelers.'**
+  String get authBrandTitle;
+
+  /// No description provided for @authBrandSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'One account for exploring, hosting and managing AngkorGo.'**
+  String get authBrandSubtitle;
+
+  /// No description provided for @authBrandPoint1.
+  ///
+  /// In en, this message translates to:
+  /// **'List your tours, food spots and activities'**
+  String get authBrandPoint1;
+
+  /// No description provided for @authBrandPoint2.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept booking requests in one place'**
+  String get authBrandPoint2;
+
+  /// No description provided for @authBrandPoint3.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply to reviews and grow your rating'**
+  String get authBrandPoint3;
+
+  /// No description provided for @authTravelerWebOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Traveler accounts can only sign in through the mobile app.'**
+  String get authTravelerWebOnly;
+
+  /// No description provided for @authHostPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Your host application is waiting for admin approval. You can log in here once it is approved.'**
+  String get authHostPending;
+
+  /// No description provided for @authHostRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Your host application was not approved.'**
+  String get authHostRejected;
+
+  /// No description provided for @authHostRejectedReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Your host application was not approved: {reason}'**
+  String authHostRejectedReason(Object reason);
 }
 
 class _AppLocalizationsDelegate

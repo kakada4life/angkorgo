@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import '../../l10n/app_localizations.dart';
 import '../../models/place.dart';
 import '../../data/places_repository.dart';
 import '../../data/saved_places_repository.dart';
@@ -38,11 +39,13 @@ class _CategoryScreenState extends State<CategoryScreen> {
   String _query = '';
 
   String get _heading => switch (widget.category) {
-    'see' => 'Top sights to see',
-    'eat' => 'Cambodia food scene',
-    'do' => 'Must-do activities',
+    'see' => _l.catHeadingSee,
+    'eat' => _l.catHeadingEat,
+    'do' => _l.catHeadingDo,
     _ => widget.title,
   };
+
+  AppLocalizations get _l => AppLocalizations.of(context);
 
   @override
   void initState() {
@@ -195,15 +198,13 @@ class _CategoryScreenState extends State<CategoryScreen> {
           return const Center(child: CircularProgressIndicator());
         }
         if (snapshot.hasError) {
-          return Center(child: Text('Error: ${snapshot.error}'));
+          return Center(child: Text(_l.errorWith('${snapshot.error}')));
         }
         final places = _visible(snapshot.data ?? []);
         if (places.isEmpty) {
           return Center(
             child: Text(
-              _query.isEmpty
-                  ? 'No places here yet.'
-                  : 'No match for "$_query".',
+              _query.isEmpty ? _l.catNoPlaces : _l.catNoMatch(_query),
             ),
           );
         }
@@ -252,6 +253,7 @@ class _SearchBox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const grey = Color(0xFF757575);
+    final l = AppLocalizations.of(context);
     return SizedBox(
       height: 46,
       child: TextField(
@@ -259,7 +261,7 @@ class _SearchBox extends StatelessWidget {
         textInputAction: TextInputAction.search,
         style: GoogleFonts.workSans(fontSize: 16, color: AppColors.ink),
         decoration: InputDecoration(
-          hintText: 'search...',
+          hintText: l.catSearchHint,
           hintStyle: GoogleFonts.fraunces(
             fontSize: 20,
             fontWeight: FontWeight.w300,
@@ -308,26 +310,27 @@ class _MoodChips extends StatelessWidget {
   });
 
   // Order from Figma (short chip labels, not moodData labels).
-  static const _order = <(TripMood?, String)>[
-    (null, 'All'),
-    (TripMood.mountain, 'Mountain'),
-    (TripMood.sea, 'Seaside'),
-    (TripMood.city, 'City'),
-    (TripMood.countryside, 'Countryside'),
+  static List<(TripMood?, String)> _order(AppLocalizations l) => [
+    (null, l.catAll),
+    (TripMood.mountain, l.moodMountain),
+    (TripMood.sea, l.moodSea),
+    (TripMood.city, l.moodCity),
+    (TripMood.countryside, l.moodCountryside),
   ];
 
   @override
   Widget build(BuildContext context) {
     final ink = Theme.of(context).textTheme.bodyMedium?.color ?? AppColors.ink;
+    final order = _order(AppLocalizations.of(context));
     return SizedBox(
       height: 36,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 20),
-        itemCount: _order.length,
+        itemCount: order.length,
         separatorBuilder: (_, _) => const SizedBox(width: 6),
         itemBuilder: (context, i) {
-          final (mood, label) = _order[i];
+          final (mood, label) = order[i];
           final active = mood == selected;
           final textColor = active || onBackground ? Colors.white : ink;
           return Semantics(

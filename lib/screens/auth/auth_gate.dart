@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import '../../data/auth_repository.dart';
 import '../../data/profile_repository.dart';
+import '../../l10n/app_localizations.dart';
 import '../../models/profile.dart';
 import '../../theme/app_colors.dart';
 import '../traveler/app_shell.dart';
@@ -88,23 +89,24 @@ class _WebTravelerSignOutState extends State<_WebTravelerSignOut> {
 
   /// Picks the message for the login screen, then signs out.
   Future<void> _signOut() async {
-    var message = 'Traveler accounts can only sign in through the mobile app.';
+    HostApplication? application;
     try {
-      final application = await ProfileRepository.myApplication();
-      if (application?.status == 'pending') {
-        message =
-            'Your host application is waiting for admin approval. '
-            'You can log in here once it is approved.';
-      } else if (application?.status == 'rejected') {
-        final reason = application!.rejectReason;
-        message =
-            'Your host application was not approved'
-            '${reason == null || reason.isEmpty ? '.' : ': $reason'}';
-      }
+      application = await ProfileRepository.myApplication();
     } catch (_) {
       // Could not check the application: show the traveler message.
     }
-    AuthScreen.notice = message;
+    if (mounted) {
+      final l = AppLocalizations.of(context);
+      final reason = application?.rejectReason ?? '';
+      AuthScreen.notice = switch (application?.status) {
+        'pending' => l.authHostPending,
+        'rejected' =>
+          reason.isEmpty
+              ? l.authHostRejected
+              : l.authHostRejectedReason(reason),
+        _ => l.authTravelerWebOnly,
+      };
+    }
     await ProfileRepository.signOut();
   }
 

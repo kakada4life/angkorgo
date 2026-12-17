@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
 import '../../data/places_repository.dart';
 import '../../data/saved_places_repository.dart';
@@ -87,6 +88,8 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
     }, onError: (_) {});
   }
 
+  AppLocalizations get _l => AppLocalizations.of(context);
+
   void _showMessage(String text) {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
   }
@@ -104,7 +107,7 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
     } on PostgrestException catch (e) {
       if (mounted) _showMessage(e.message);
     } catch (e) {
-      if (mounted) _showMessage('Could not update: $e');
+      if (mounted) _showMessage(_l.placeCouldNotUpdate('$e'));
     } finally {
       if (mounted) setState(() => _toggling = false);
     }
@@ -112,14 +115,14 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
 
   Future<void> _openDirections() async {
     if (widget.latitude == null || widget.longitude == null) {
-      _showMessage('No location set for this place yet.');
+      _showMessage(_l.noLocationYet);
       return;
     }
     final uri = Uri.parse(
       'https://www.google.com/maps/dir/?api=1&destination=${widget.latitude},${widget.longitude}',
     );
     final launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
-    if (!launched && mounted) _showMessage('Could not open Google Maps.');
+    if (!launched && mounted) _showMessage(_l.couldNotOpenMaps);
   }
 
   void _requestToBook() {
@@ -201,7 +204,7 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
                       child: Row(
                         children: [
                           IconButton(
-                            tooltip: 'Back',
+                            tooltip: _l.back,
                             onPressed: () => Navigator.of(context).maybePop(),
                             icon: Transform.flip(
                               flipX: true,
@@ -233,9 +236,10 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
 
   Widget _content(bool isDark) {
     final ink = Theme.of(context).textTheme.bodyMedium?.color ?? AppColors.ink;
+    final l = _l;
     final about = widget.subtitle.isNotEmpty
         ? widget.subtitle
-        : 'No description added yet.';
+        : l.placeNoDescription;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(_side, 14, _side, _gap),
@@ -266,17 +270,17 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
               children: [
                 Expanded(
                   child: _InfoCard(
-                    label: 'Price',
+                    label: l.placePrice,
                     value: _price == null
-                        ? 'Ask the host'
-                        : '${_money(_price!)} / person',
+                        ? l.askTheHost
+                        : '${_money(_price!)} ${l.perPerson}',
                     isDark: isDark,
                   ),
                 ),
                 const SizedBox(width: _gap),
                 Expanded(
                   child: _InfoCard(
-                    label: 'Today',
+                    label: l.placeToday,
                     value: _Demo.todayHours,
                     valueColor: AppColors.success,
                     isDark: isDark,
@@ -285,7 +289,7 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
                 const SizedBox(width: _gap),
                 Expanded(
                   child: _InfoCard(
-                    label: 'Duration',
+                    label: l.placeDuration,
                     value: _Demo.duration,
                     isDark: isDark,
                   ),
@@ -296,7 +300,7 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
           const SizedBox(height: _gap),
 
           // ---- About ----
-          _SectionTitle('About', ink: ink),
+          _SectionTitle(l.placeAbout, ink: ink),
           const SizedBox(height: 8),
           GestureDetector(
             onTap: () => setState(() => _aboutExpanded = !_aboutExpanded),
@@ -305,20 +309,20 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
           const SizedBox(height: _gap),
 
           // ---- Hosted by ----
-          _SectionTitle('Hosted by', ink: ink),
+          _SectionTitle(l.placeHostedBy, ink: ink),
           const SizedBox(height: 8),
           _HostCard(isDark: isDark, ink: ink),
           const SizedBox(height: _gap),
 
           // ---- Reviews ----
-          _SectionTitle('Reviews', ink: ink),
+          _SectionTitle(l.placeReviews, ink: ink),
           const SizedBox(height: 8),
           _RatingSummary(isDark: isDark, ink: ink),
           const SizedBox(height: 12),
           _ReviewCard(isDark: isDark, ink: ink),
           const SizedBox(height: 4),
           TextButton(
-            onPressed: () => _showMessage('All reviews are coming soon.'),
+            onPressed: () => _showMessage(l.placeReviewsSoon),
             style: TextButton.styleFrom(
               padding: const EdgeInsets.symmetric(horizontal: 4),
               foregroundColor: AppColors.saffron400,
@@ -327,7 +331,7 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  'See all ${_Demo.reviewCount} reviews',
+                  l.placeSeeAllReviews(_Demo.reviewCount),
                   style: GoogleFonts.workSans(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
@@ -344,7 +348,7 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
           const SizedBox(height: 8),
 
           // ---- Location ----
-          _SectionTitle('Location', ink: ink),
+          _SectionTitle(l.placeLocation, ink: ink),
           const SizedBox(height: 8),
           _LocationBox(onTap: _openDirections),
           const SizedBox(height: 8),
@@ -427,9 +431,10 @@ class _BookmarkButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return Semantics(
       button: true,
-      label: saved ? 'Remove bookmark' : 'Bookmark',
+      label: saved ? l.removeBookmark : l.bookmark,
       child: InkResponse(
         onTap: onTap,
         radius: 24,
@@ -493,6 +498,7 @@ class _RatingLine extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     final base = GoogleFonts.workSans(
       fontSize: 12,
       color: ink.withValues(alpha: 0.7),
@@ -511,13 +517,13 @@ class _RatingLine extends StatelessWidget {
                   style: const TextStyle(fontWeight: FontWeight.w600),
                 ),
                 TextSpan(
-                  text: '(${_Demo.reviewCount} reviews)',
+                  text: l.placeReviewCountParen(_Demo.reviewCount),
                   style: const TextStyle(fontWeight: FontWeight.w300),
                 ),
                 const TextSpan(text: ' : '),
-                const TextSpan(
-                  text: 'Read reviews',
-                  style: TextStyle(
+                TextSpan(
+                  text: l.placeReadReviews,
+                  style: const TextStyle(
                     color: AppColors.saffron400,
                     fontWeight: FontWeight.w600,
                     decoration: TextDecoration.underline,
@@ -585,6 +591,7 @@ class _AboutText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     final style = GoogleFonts.workSans(fontSize: 12, color: ink, height: 1.4);
     // Short descriptions don't need "Read more".
     final needsToggle = text.length > 140;
@@ -598,7 +605,7 @@ class _AboutText extends StatelessWidget {
           TextSpan(text: shown),
           if (needsToggle)
             TextSpan(
-              text: expanded ? ' Show less' : 'Read more',
+              text: expanded ? l.placeShowLess : l.placeReadMore,
               style: const TextStyle(
                 color: AppColors.saffron400,
                 fontWeight: FontWeight.w600,
@@ -670,6 +677,7 @@ class _HostCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -697,7 +705,7 @@ class _HostCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          const _GreenPill('Verified'),
+          _GreenPill(l.placeVerified),
         ],
       ),
     );
@@ -810,6 +818,7 @@ class _ReviewCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return Container(
       padding: const EdgeInsets.all(12),
       decoration: BoxDecoration(
@@ -862,7 +871,7 @@ class _ReviewCard extends StatelessWidget {
             style: GoogleFonts.workSans(fontSize: 12, color: ink),
           ),
           const SizedBox(height: 8),
-          const _GreenPill('Booked through AngkorGo'),
+          _GreenPill(l.bookedThroughAngkorGo),
           const SizedBox(height: 6),
           // Host reply: soft saffron bubble with a darker left edge.
           Container(
@@ -879,7 +888,7 @@ class _ReviewCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Reply from ${_Demo.hostName}',
+                  l.placeReplyFrom(_Demo.hostName),
                   style: GoogleFonts.workSans(
                     fontSize: 12,
                     fontWeight: FontWeight.w600,
@@ -949,6 +958,7 @@ class _BookingFooter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     final ink = Theme.of(context).textTheme.bodyMedium?.color ?? AppColors.ink;
     return Material(
       color: _cardColor(isDark),
@@ -965,12 +975,12 @@ class _BookingFooter extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      price == null ? 'Price' : 'From',
+                      price == null ? l.placePrice : l.placeFrom,
                       style: GoogleFonts.workSans(fontSize: 12, color: ink),
                     ),
                     if (price == null)
                       Text(
-                        'Ask the host',
+                        l.askTheHost,
                         style: GoogleFonts.fraunces(fontSize: 20, color: ink),
                       )
                     else
@@ -985,7 +995,7 @@ class _BookingFooter extends StatelessWidget {
                               ),
                             ),
                             TextSpan(
-                              text: '/ person',
+                              text: l.perPerson,
                               style: GoogleFonts.workSans(
                                 fontSize: 12,
                                 color: ink,
@@ -1016,9 +1026,7 @@ class _BookingFooter extends StatelessWidget {
                       ),
                       child: FittedBox(
                         child: Text(
-                          onBook == null
-                              ? 'Not bookable yet'
-                              : 'Request to book',
+                          onBook == null ? l.placeNotBookable : l.requestToBook,
                           style: GoogleFonts.workSans(
                             fontSize: 15,
                             fontWeight: FontWeight.w600,

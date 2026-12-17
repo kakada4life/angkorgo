@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:intl/intl.dart';
 import '../../data/bookings_repository.dart';
+import '../../l10n/app_localizations.dart';
 import '../../theme/app_colors.dart';
 
 /// "Request to book" — matches the "request book" frame in Figma.
@@ -68,6 +70,8 @@ class _RequestBookingScreenState extends State<RequestBookingScreen> {
     super.dispose();
   }
 
+  AppLocalizations get _l => AppLocalizations.of(context);
+
   void _showMessage(String text) {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
   }
@@ -87,7 +91,7 @@ class _RequestBookingScreenState extends State<RequestBookingScreen> {
   Future<void> _send() async {
     // Friendly hints only — the database still checks the real rules.
     if (_nameCtrl.text.trim().isEmpty || _phoneCtrl.text.trim().isEmpty) {
-      _showMessage('Please add your name and phone so the host can reach you.');
+      _showMessage(_l.bookNeedContact);
       return;
     }
     setState(() => _sending = true);
@@ -99,12 +103,12 @@ class _RequestBookingScreenState extends State<RequestBookingScreen> {
         message: _buildMessage(),
       );
       if (!mounted) return;
-      _showMessage('Request sent! The host will reply, usually within a day.');
+      _showMessage(_l.bookRequestSent);
       Navigator.of(context).pop(true);
     } on PostgrestException catch (e) {
       if (mounted) _showMessage(e.message);
     } catch (e) {
-      if (mounted) _showMessage('Could not send request: $e');
+      if (mounted) _showMessage(_l.bookCouldNotSend('$e'));
     } finally {
       if (mounted) setState(() => _sending = false);
     }
@@ -117,6 +121,7 @@ class _RequestBookingScreenState extends State<RequestBookingScreen> {
     final card = isDark ? AppColors.darkSurface : Colors.white;
     final price = widget.price;
     final total = (price ?? 0) * _people;
+    final l = _l;
 
     return Scaffold(
       // Fixed footer, like the place screen.
@@ -148,7 +153,7 @@ class _RequestBookingScreenState extends State<RequestBookingScreen> {
                         ),
                       )
                     : Text(
-                        'Send request',
+                        l.bookSendRequest,
                         style: GoogleFonts.workSans(
                           fontSize: 15,
                           fontWeight: FontWeight.w600,
@@ -172,7 +177,7 @@ class _RequestBookingScreenState extends State<RequestBookingScreen> {
                   children: [
                     Semantics(
                       button: true,
-                      label: 'Back',
+                      label: l.back,
                       child: InkResponse(
                         onTap: () => Navigator.of(context).maybePop(),
                         child: Container(
@@ -201,7 +206,7 @@ class _RequestBookingScreenState extends State<RequestBookingScreen> {
                     const SizedBox(width: _gap),
                     Expanded(
                       child: Text(
-                        'Request to book',
+                        l.requestToBook,
                         style: GoogleFonts.fraunces(
                           fontSize: 24,
                           fontWeight: FontWeight.w600,
@@ -219,14 +224,14 @@ class _RequestBookingScreenState extends State<RequestBookingScreen> {
                   photoUrl: widget.photoUrl,
                   line:
                       '${widget.subtitle != null ? '${widget.subtitle} · ' : ''}'
-                      '${price == null ? 'Price: ask the host' : '${_money(price)} / person'}',
+                      '${price == null ? l.bookPriceAskHost : '${_money(price)} ${l.perPerson}'}',
                   card: card,
                   ink: ink,
                 ),
                 const SizedBox(height: 20),
 
                 // ---- Date ----
-                _Label('Pick a date', ink: ink),
+                _Label(l.bookPickDate, ink: ink),
                 const SizedBox(height: 12),
                 _DateStrip(
                   firstDay: _today,
@@ -239,7 +244,7 @@ class _RequestBookingScreenState extends State<RequestBookingScreen> {
                 const SizedBox(height: 20),
 
                 // ---- Guests ----
-                _Label('Guests', ink: ink),
+                _Label(l.bookGuests, ink: ink),
                 const SizedBox(height: 8),
                 Container(
                   padding: const EdgeInsets.symmetric(
@@ -254,7 +259,7 @@ class _RequestBookingScreenState extends State<RequestBookingScreen> {
                     children: [
                       Expanded(
                         child: Text(
-                          'People',
+                          l.bookPeople,
                           style: GoogleFonts.workSans(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
@@ -264,7 +269,7 @@ class _RequestBookingScreenState extends State<RequestBookingScreen> {
                       ),
                       _StepButton(
                         icon: Icons.remove,
-                        label: 'Fewer people',
+                        label: l.bookFewer,
                         onTap: _people > 1
                             ? () => setState(() => _people--)
                             : null,
@@ -283,7 +288,7 @@ class _RequestBookingScreenState extends State<RequestBookingScreen> {
                       ),
                       _StepButton(
                         icon: Icons.add,
-                        label: 'More people',
+                        label: l.bookMore,
                         onTap: _people < widget.maxPeople
                             ? () => setState(() => _people++)
                             : null,
@@ -294,11 +299,11 @@ class _RequestBookingScreenState extends State<RequestBookingScreen> {
                 const SizedBox(height: 20),
 
                 // ---- Contact ----
-                _Label('Your contact', ink: ink),
+                _Label(l.bookYourContact, ink: ink),
                 const SizedBox(height: 8),
                 _Field(
                   controller: _nameCtrl,
-                  hint: 'Your name',
+                  hint: l.bookYourName,
                   card: card,
                   ink: ink,
                   textCapitalization: TextCapitalization.words,
@@ -306,7 +311,7 @@ class _RequestBookingScreenState extends State<RequestBookingScreen> {
                 const SizedBox(height: 8),
                 _Field(
                   controller: _phoneCtrl,
-                  hint: 'Phone, e.g. +855 12 000 000',
+                  hint: l.phoneHint,
                   card: card,
                   ink: ink,
                   keyboardType: TextInputType.phone,
@@ -314,7 +319,7 @@ class _RequestBookingScreenState extends State<RequestBookingScreen> {
                 const SizedBox(height: 8),
                 _Field(
                   controller: _noteCtrl,
-                  hint: 'Note for the host',
+                  hint: l.bookNoteForHost,
                   card: card,
                   ink: ink,
                   maxLines: 3,
@@ -325,8 +330,7 @@ class _RequestBookingScreenState extends State<RequestBookingScreen> {
                 // ---- Price breakdown (only when the host set a price) ----
                 if (price == null)
                   Text(
-                    'This listing has no price yet. Agree on the price with '
-                    'the host by phone or email.',
+                    l.bookNoPriceNote,
                     style: TextStyle(color: ink.withValues(alpha: 0.7)),
                   )
                 else
@@ -339,15 +343,14 @@ class _RequestBookingScreenState extends State<RequestBookingScreen> {
                     child: Column(
                       children: [
                         _PriceRow(
-                          '${_money(price)} x $_people '
-                          '${_people == 1 ? 'person' : 'people'}',
+                          '${_money(price)} x ${l.peopleCount(_people)}',
                           _money(total, cents: true),
                           ink: ink,
                         ),
-                        _PriceRow('Service fee', '\$0.00', ink: ink),
+                        _PriceRow(l.bookServiceFee, '\$0.00', ink: ink),
                         const SizedBox(height: 6),
                         _PriceRow(
-                          'Total',
+                          l.bookTotal,
                           _money(total, cents: true),
                           ink: ink,
                           big: true,
@@ -369,8 +372,7 @@ class _RequestBookingScreenState extends State<RequestBookingScreen> {
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Text(
-                    'Nothing is charged now. The host has to accept first, '
-                    'usually within a day. You pay the host directly.',
+                    l.bookNothingCharged,
                     style: GoogleFonts.workSans(
                       fontSize: 12,
                       color: AppColors.ink.withValues(alpha: 0.6),
@@ -502,7 +504,6 @@ class _DateStrip extends StatelessWidget {
     required this.onPick,
   });
 
-  static const _weekdays = ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'];
   static const _gap = 10.0;
 
   @override
@@ -540,7 +541,8 @@ class _DateStrip extends StatelessWidget {
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
-                            _weekdays[day.weekday - 1],
+                            // Short weekday in the app's language.
+                            DateFormat.E().format(day).toUpperCase(),
                             style: GoogleFonts.workSans(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,

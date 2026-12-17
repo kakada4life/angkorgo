@@ -1419,4 +1419,512 @@ class AppLocalizationsKm extends AppLocalizations {
 
   @override
   String get adminNoActions => 'មិនទាន់មានសកម្មភាព';
+
+  @override
+  String get thisPlace => 'កន្លែងនេះ';
+
+  @override
+  String get perPerson => '/ នាក់';
+
+  @override
+  String get askTheHost => 'សួរម្ចាស់ផ្ទះ';
+
+  @override
+  String errorWith(Object error) {
+    return 'កំហុស៖ $error';
+  }
+
+  @override
+  String get noLocationYet => 'កន្លែងនេះមិនទាន់មានទីតាំងនៅឡើយទេ។';
+
+  @override
+  String get couldNotOpenMaps => 'មិនអាចបើក Google Maps បានទេ។';
+
+  @override
+  String get requestToBook => 'ស្នើសុំកក់';
+
+  @override
+  String get bookmark => 'រក្សាទុក';
+
+  @override
+  String get removeBookmark => 'ដករក្សាទុកចេញ';
+
+  @override
+  String get bookedThroughAngkorGo => 'បានកក់តាម AngkorGo';
+
+  @override
+  String get tripCancelQuestion => 'បោះបង់សំណើនេះ?';
+
+  @override
+  String get tripCancelRequest => 'បោះបង់សំណើ';
+
+  @override
+  String get tripRequestCancelled => 'បានបោះបង់សំណើ។';
+
+  @override
+  String get tripNoHostPhone => 'ម្ចាស់ផ្ទះមិនទាន់បានបន្ថែមលេខទូរស័ព្ទនៅឡើយទេ។';
+
+  @override
+  String get tripCouldNotOpenPhone => 'មិនអាចបើកកម្មវិធីទូរស័ព្ទបានទេ។';
+
+  @override
+  String get tripFinishQuestion => 'បញ្ចប់ដំណើរនេះ?';
+
+  @override
+  String get tripFinishThenReview => 'បន្ទាប់មកអ្នកអាចសរសេរការវាយតម្លៃបាន។';
+
+  @override
+  String get tripNotYet => 'មិនទាន់';
+
+  @override
+  String get tripFinish => 'បញ្ចប់ដំណើរ';
+
+  @override
+  String get tripMyTrips => 'ដំណើររបស់ខ្ញុំ';
+
+  @override
+  String get tripUpcoming => 'ខាងមុខ';
+
+  @override
+  String get tripPast => 'កន្លងហើយ';
+
+  @override
+  String get tripNoPast => 'មិនទាន់មានដំណើរកន្លងមក។';
+
+  @override
+  String get tripNoUpcoming =>
+      'គ្មានដំណើរខាងមុខ។\nបើកកន្លែងមួយ ហើយចុច \"ស្នើសុំកក់\"។';
+
+  @override
+  String tripToday(Object time) {
+    return 'ថ្ងៃនេះ $time';
+  }
+
+  @override
+  String get tripWaitingHost => 'កំពុងរង់ចាំម្ចាស់ផ្ទះ';
+
+  @override
+  String get tripConfirmed => 'បានបញ្ជាក់';
+
+  @override
+  String get tripPlaceFallback => 'កន្លែង';
+
+  @override
+  String tripHostSaid(Object reason) {
+    return 'ម្ចាស់ផ្ទះ៖ $reason';
+  }
+
+  @override
+  String get tripDirections => 'ផ្លូវទៅ';
+
+  @override
+  String get tripCallHost => 'ហៅម្ចាស់ផ្ទះ';
+
+  @override
+  String get tripWriteReview => 'សរសេរការវាយតម្លៃ';
+
+  @override
+  String get tripRequestSent => 'បានផ្ញើសំណើ';
+
+  @override
+  String get tripHostReviewing => 'ម្ចាស់ផ្ទះកំពុងពិនិត្យ';
+
+  @override
+  String get tripUsuallyReplies => 'ជាធម្មតាឆ្លើយតបក្នុងរយៈពេលមួយថ្ងៃ';
+
+  @override
+  String get tripHostWillContact => 'ម្ចាស់ផ្ទះនឹងទាក់ទងអ្នក';
+
+  @override
+  String placeCouldNotUpdate(Object error) {
+    return 'មិនអាចធ្វើបច្ចុប្បន្នភាពបានទេ៖ $error';
+  }
+
+  @override
+  String get placeNoDescription => 'មិនទាន់មានការពិពណ៌នានៅឡើយទេ។';
+
+  @override
+  String get placePrice => 'តម្លៃ';
+
+  @override
+  String get placeToday => 'ថ្ងៃនេះ';
+
+  @override
+  String get placeDuration => 'រយៈពេល';
+
+  @override
+  String get placeAbout => 'អំពី';
+
+  @override
+  String get placeHostedBy => 'ម្ចាស់ផ្ទះ';
+
+  @override
+  String get placeReviews => 'ការវាយតម្លៃ';
+
+  @override
+  String get placeLocation => 'ទីតាំង';
+
+  @override
+  String get placeReviewsSoon => 'ការវាយតម្លៃទាំងអស់នឹងមកដល់ឆាប់ៗ។';
+
+  @override
+  String placeSeeAllReviews(int count) {
+    return 'មើលការវាយតម្លៃទាំង $count';
+  }
+
+  @override
+  String placeReviewCountParen(int count) {
+    return '(ការវាយតម្លៃ $count)';
+  }
+
+  @override
+  String get placeReadReviews => 'អានការវាយតម្លៃ';
+
+  @override
+  String get placeShowLess => ' បង្ហាញតិច';
+
+  @override
+  String get placeReadMore => 'អានបន្ថែម';
+
+  @override
+  String get placeVerified => 'បានផ្ទៀងផ្ទាត់';
+
+  @override
+  String placeReplyFrom(Object name) {
+    return 'ការឆ្លើយតបពី $name';
+  }
+
+  @override
+  String get placeFrom => 'ចាប់ពី';
+
+  @override
+  String get placeNotBookable => 'មិនទាន់អាចកក់បាន';
+
+  @override
+  String get bookNeedContact =>
+      'សូមបញ្ចូលឈ្មោះ និងលេខទូរស័ព្ទ ដើម្បីឱ្យម្ចាស់ផ្ទះអាចទាក់ទងអ្នកបាន។';
+
+  @override
+  String get bookRequestSent =>
+      'បានផ្ញើសំណើ! ម្ចាស់ផ្ទះនឹងឆ្លើយតប ជាធម្មតាក្នុងរយៈពេលមួយថ្ងៃ។';
+
+  @override
+  String bookCouldNotSend(Object error) {
+    return 'មិនអាចផ្ញើសំណើបានទេ៖ $error';
+  }
+
+  @override
+  String get bookSendRequest => 'ផ្ញើសំណើ';
+
+  @override
+  String get bookPriceAskHost => 'តម្លៃ៖ សួរម្ចាស់ផ្ទះ';
+
+  @override
+  String get bookPickDate => 'ជ្រើសរើសកាលបរិច្ឆេទ';
+
+  @override
+  String get bookGuests => 'ភ្ញៀវ';
+
+  @override
+  String get bookPeople => 'ចំនួនមនុស្ស';
+
+  @override
+  String get bookFewer => 'តិចជាងនេះ';
+
+  @override
+  String get bookMore => 'ច្រើនជាងនេះ';
+
+  @override
+  String get bookYourContact => 'ព័ត៌មានទំនាក់ទំនងរបស់អ្នក';
+
+  @override
+  String get bookYourName => 'ឈ្មោះរបស់អ្នក';
+
+  @override
+  String get bookNoteForHost => 'កំណត់ចំណាំសម្រាប់ម្ចាស់ផ្ទះ';
+
+  @override
+  String get bookNoPriceNote =>
+      'បញ្ជីនេះមិនទាន់មានតម្លៃនៅឡើយទេ។ សូមព្រមព្រៀងតម្លៃជាមួយម្ចាស់ផ្ទះតាមទូរស័ព្ទ ឬអ៊ីមែល។';
+
+  @override
+  String bookPriceTimesPeople(Object price, Object people) {
+    return '$price x $people';
+  }
+
+  @override
+  String get bookServiceFee => 'ថ្លៃសេវា';
+
+  @override
+  String get bookTotal => 'សរុប';
+
+  @override
+  String get bookNothingCharged =>
+      'មិនទាន់គិតប្រាក់ទេឥឡូវនេះ។ ម្ចាស់ផ្ទះត្រូវទទួលជាមុនសិន ជាធម្មតាក្នុងរយៈពេលមួយថ្ងៃ។ អ្នកបង់ប្រាក់ឱ្យម្ចាស់ផ្ទះដោយផ្ទាល់។';
+
+  @override
+  String get reviewTagFriendlyHost => 'ម្ចាស់ផ្ទះរួសរាយ';
+
+  @override
+  String get reviewTagGoodValue => 'តម្លៃសមរម្យ';
+
+  @override
+  String get reviewTagViews => 'ទេសភាពស្អាត';
+
+  @override
+  String get reviewTagEasyToFind => 'ងាយស្រួលរក';
+
+  @override
+  String get reviewTagFood => 'អាហារឆ្ងាញ់';
+
+  @override
+  String get reviewTagFamily => 'សមរម្យសម្រាប់គ្រួសារ';
+
+  @override
+  String get reviewRatingPoor => 'ខ្សោយ';
+
+  @override
+  String get reviewRatingOkay => 'មធ្យម';
+
+  @override
+  String get reviewRatingGood => 'ល្អ';
+
+  @override
+  String get reviewRatingGreat => 'ល្អណាស់';
+
+  @override
+  String get reviewRatingAmazing => 'អស្ចារ្យ';
+
+  @override
+  String get reviewTapStars => 'សូមចុចលើផ្កាយដើម្បីដាក់ពិន្ទុជាមុនសិន។';
+
+  @override
+  String get reviewPosted => 'អរគុណ! ការវាយតម្លៃរបស់អ្នកត្រូវបានបង្ហោះ។';
+
+  @override
+  String get reviewUpdated => 'បានធ្វើបច្ចុប្បន្នភាពការវាយតម្លៃ។';
+
+  @override
+  String reviewCouldNotPost(Object error) {
+    return 'មិនអាចបង្ហោះការវាយតម្លៃបានទេ៖ $error';
+  }
+
+  @override
+  String get reviewPost => 'បង្ហោះការវាយតម្លៃ';
+
+  @override
+  String get reviewUpdate => 'ធ្វើបច្ចុប្បន្នភាពការវាយតម្លៃ';
+
+  @override
+  String get reviewHowWasIt => 'តើវាយ៉ាងម៉េចដែរ?';
+
+  @override
+  String get reviewWhatStoodOut => 'តើអ្វីដែលលេចធ្លោ?';
+
+  @override
+  String get reviewTellOthers => 'ប្រាប់អ្នកផ្សេងអំពីវា';
+
+  @override
+  String get reviewHint => 'តើអ្នកដំណើរផ្សេងទៀតគួរដឹងអ្វីខ្លះ?';
+
+  @override
+  String get reviewWrite => 'សរសេរការវាយតម្លៃ';
+
+  @override
+  String get reviewEdit => 'កែការវាយតម្លៃរបស់អ្នក';
+
+  @override
+  String reviewStars(int count) {
+    return '$count ផ្កាយ';
+  }
+
+  @override
+  String get reviewBadgeBefore => '✓ ការវាយតម្លៃរបស់អ្នកនឹងបង្ហាញស្លាក “';
+
+  @override
+  String get reviewBadgeAfter => '”។ ម្ចាស់ផ្ទះអាចឆ្លើយតបជាសាធារណៈ។';
+
+  @override
+  String get aiIdeaQuiet => 'កន្លែងស្ងប់ស្ងាត់ មានទេសភាពស្អាត';
+
+  @override
+  String get aiIdeaStreetFood => 'អាហារតាមផ្លូវថោកៗពេលយប់';
+
+  @override
+  String get aiIdeaDayTrip => 'ដំណើរមួយថ្ងៃជិតភ្នំពេញ';
+
+  @override
+  String get aiIdeaBeach => 'ឆ្នេរ និងកោះ';
+
+  @override
+  String get aiIdeaTemples => 'ប្រាសាទពេលថ្ងៃរះ';
+
+  @override
+  String get aiError =>
+      'សូមទោស ខ្ញុំមិនអាចភ្ជាប់ទៅ AI បានទេឥឡូវនេះ។ សូមពិនិត្យអ៊ីនធឺណិត ហើយព្យាយាមម្ដងទៀត។';
+
+  @override
+  String get aiAskAngkorGo => 'សួរ AngkorGo';
+
+  @override
+  String get aiMoodPrompt => 'ប្រាប់ខ្ញុំថាអ្នកចង់បានអ្វី';
+
+  @override
+  String get aiSend => 'ផ្ញើ';
+
+  @override
+  String get aiLooking => 'កំពុងស្វែងរកកន្លែងសម្រាប់អ្នក…';
+
+  @override
+  String get aiNoMatch =>
+      'មិនទាន់មានកន្លែងត្រូវគ្នាទេ — សូមព្យាយាមពិពណ៌នាតាមរបៀបផ្សេង។';
+
+  @override
+  String get catHeadingSee => 'កន្លែងទេសចរណ៍ល្បីៗ';
+
+  @override
+  String get catHeadingEat => 'ម្ហូបអាហារកម្ពុជា';
+
+  @override
+  String get catHeadingDo => 'សកម្មភាពមិនគួររំលង';
+
+  @override
+  String get catNoPlaces => 'មិនទាន់មានកន្លែងនៅទីនេះទេ។';
+
+  @override
+  String catNoMatch(Object query) {
+    return 'រកមិនឃើញ \"$query\"។';
+  }
+
+  @override
+  String get catSearchHint => 'ស្វែងរក...';
+
+  @override
+  String get catAll => 'ទាំងអស់';
+
+  @override
+  String searchResultsFor(Object query) {
+    return 'លទ្ធផលសម្រាប់ \"$query\"';
+  }
+
+  @override
+  String searchNoPlaces(Object query) {
+    return 'គ្មានកន្លែងត្រូវនឹង \"$query\"។';
+  }
+
+  @override
+  String get explore => 'ស្វែងយល់';
+
+  @override
+  String get authWebNote =>
+      'អ្នកគ្រប់គ្រងពិនិត្យពាក្យស្នើសុំធ្វើម្ចាស់ផ្ទះនីមួយៗ ជាធម្មតាក្នុងរយៈពេលពីរបីថ្ងៃ។ អ្នកអាចចូលនៅទីនេះបាន នៅពេលត្រូវបានអនុម័ត។ អ្នកដំណើរ៖ សូមប្រើកម្មវិធីទូរស័ព្ទ AngkorGo។';
+
+  @override
+  String get authHostNote =>
+      'អ្នកគ្រប់គ្រងពិនិត្យពាក្យស្នើសុំធ្វើម្ចាស់ផ្ទះនីមួយៗ ជាធម្មតាក្នុងរយៈពេលពីរបីថ្ងៃ។ រហូតដល់ពេលនោះ អ្នកអាចប្រើ AngkorGo ជាអ្នកដំណើរ។';
+
+  @override
+  String get authTravelerNote =>
+      'ចង់ដាក់កន្លែងរបស់អ្នក? សូមជ្រើស ម្ចាស់ផ្ទះ ខាងលើ។';
+
+  @override
+  String get authEnterEmailPassword =>
+      'សូមបញ្ចូលអ៊ីមែល និងពាក្យសម្ងាត់របស់អ្នក។';
+
+  @override
+  String get authEnterBusiness =>
+      'សូមបញ្ចូលឈ្មោះអាជីវកម្ម និងលេខទូរស័ព្ទរបស់អ្នក។';
+
+  @override
+  String get authCheckEmailHost =>
+      'សូមពិនិត្យអ៊ីមែលរបស់អ្នក ដើម្បីបញ្ជាក់គណនី។ ពាក្យស្នើសុំធ្វើម្ចាស់ផ្ទះរបស់អ្នកត្រូវបានផ្ញើទៅអ្នកគ្រប់គ្រង។';
+
+  @override
+  String get authCheckEmail => 'សូមពិនិត្យអ៊ីមែលរបស់អ្នក ដើម្បីបញ្ជាក់គណនី។';
+
+  @override
+  String get authHostApplicationSent =>
+      'បានផ្ញើពាក្យស្នើសុំធ្វើម្ចាស់ផ្ទះ។ អ្នកគ្រប់គ្រងនឹងពិនិត្យវាឆាប់ៗ។';
+
+  @override
+  String get authSomethingWrong => 'មានបញ្ហាអ្វីមួយ។ សូមព្យាយាមម្ដងទៀត។';
+
+  @override
+  String get authTypeEmailFirst =>
+      'សូមវាយអ៊ីមែលរបស់អ្នកជាមុនសិន រួចចុច \"ភ្លេចពាក្យសម្ងាត់?\"';
+
+  @override
+  String authResetSent(Object email) {
+    return 'បានផ្ញើអ៊ីមែលកំណត់ពាក្យសម្ងាត់ឡើងវិញទៅ $email';
+  }
+
+  @override
+  String get authTagline => 'ស្វែងយល់កម្ពុជាតាមរបៀបរបស់អ្នក';
+
+  @override
+  String get authLogIn => 'ចូល';
+
+  @override
+  String get authSignUp => 'ចុះឈ្មោះ';
+
+  @override
+  String get authSignUpAs => 'ខ្ញុំចង់ចុះឈ្មោះជា';
+
+  @override
+  String get authYourName => 'ឈ្មោះរបស់អ្នក';
+
+  @override
+  String get authEmail => 'អ៊ីមែល';
+
+  @override
+  String get authPassword => 'ពាក្យសម្ងាត់';
+
+  @override
+  String get authShowPassword => 'បង្ហាញពាក្យសម្ងាត់';
+
+  @override
+  String get authHidePassword => 'លាក់ពាក្យសម្ងាត់';
+
+  @override
+  String get authForgotPassword => 'ភ្លេចពាក្យសម្ងាត់?';
+
+  @override
+  String get authCreateHostAccount => 'បង្កើតគណនីម្ចាស់ផ្ទះ';
+
+  @override
+  String get authCreateAccount => 'បង្កើតគណនី';
+
+  @override
+  String get authBrandTitle => 'ចែករំលែកកម្ពុជា\nជាមួយអ្នកដំណើរ។';
+
+  @override
+  String get authBrandSubtitle =>
+      'គណនីតែមួយសម្រាប់ស្វែងយល់ ធ្វើជាម្ចាស់ផ្ទះ និងគ្រប់គ្រង AngkorGo។';
+
+  @override
+  String get authBrandPoint1 =>
+      'ដាក់ដំណើរកម្សាន្ត កន្លែងអាហារ និងសកម្មភាពរបស់អ្នក';
+
+  @override
+  String get authBrandPoint2 => 'ទទួលសំណើកក់នៅកន្លែងតែមួយ';
+
+  @override
+  String get authBrandPoint3 => 'ឆ្លើយតបការវាយតម្លៃ និងបង្កើនពិន្ទុរបស់អ្នក';
+
+  @override
+  String get authTravelerWebOnly =>
+      'គណនីអ្នកដំណើរអាចចូលបានតែតាមរយៈកម្មវិធីទូរស័ព្ទប៉ុណ្ណោះ។';
+
+  @override
+  String get authHostPending =>
+      'ពាក្យស្នើសុំធ្វើម្ចាស់ផ្ទះរបស់អ្នកកំពុងរង់ចាំការអនុម័ត។ អ្នកអាចចូលនៅទីនេះបាន នៅពេលត្រូវបានអនុម័ត។';
+
+  @override
+  String get authHostRejected =>
+      'ពាក្យស្នើសុំធ្វើម្ចាស់ផ្ទះរបស់អ្នកមិនត្រូវបានអនុម័តទេ។';
+
+  @override
+  String authHostRejectedReason(Object reason) {
+    return 'ពាក្យស្នើសុំធ្វើម្ចាស់ផ្ទះរបស់អ្នកមិនត្រូវបានអនុម័តទេ៖ $reason';
+  }
 }
