@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../data/admin_repository.dart';
+import '../../l10n/app_localizations.dart';
 import '../../models/admin_models.dart';
 import '../../models/profile.dart';
 import '../../theme/app_colors.dart';
@@ -37,15 +38,16 @@ class _AdminLogPageState extends State<AdminLogPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         DashPageHeader(
-          title: 'Action log',
-          subtitle: 'The last 200 admin decisions. Nothing here can be edited.',
+          title: l.adminActionLog,
+          subtitle: l.adminLogSubtitle,
           actions: [
             DashButton(
-              label: 'Refresh',
+              label: l.refresh,
               icon: Icons.refresh,
               outlined: true,
               onPressed: () => setState(() {
@@ -58,12 +60,12 @@ class _AdminLogPageState extends State<AdminLogPage> {
           spacing: 8,
           runSpacing: 8,
           children: [
-            for (final (value, label) in const [
-              (null, 'All'),
-              ('host_application', 'Hosts'),
-              ('place', 'Listings'),
-              ('review', 'Review reports'),
-              ('user', 'Users'),
+            for (final (value, label) in [
+              (null, l.adminFilterAll),
+              ('host_application', l.adminHosts),
+              ('place', l.adminLogFilterListings),
+              ('review', l.adminLogFilterReviewReports),
+              ('user', l.adminUsers),
             ])
               ChoiceChip(
                 label: Text(label),
@@ -85,8 +87,8 @@ class _AdminLogPageState extends State<AdminLogPage> {
                 .where((a) => _type == null || a.targetType == _type)
                 .toList();
             if (list.isEmpty) {
-              return const DashCard(
-                child: DashEmpty(icon: Icons.history, title: 'No actions yet'),
+              return DashCard(
+                child: DashEmpty(icon: Icons.history, title: l.adminNoActions),
               );
             }
             final ink = dashInk(context);
@@ -107,7 +109,9 @@ class _AdminLogPageState extends State<AdminLogPage> {
                         ),
                       ),
                       title: Text(
-                        '${list[i].label} · ${list[i].targetType.replaceAll('_', ' ')} #${_short(list[i].targetId)}',
+                        '${adminActionLabel(l, list[i].action)} · '
+                        '${targetTypeLabel(l, list[i].targetType)} '
+                        '#${_short(list[i].targetId)}',
                         style: GoogleFonts.workSans(
                           fontWeight: FontWeight.w600,
                           color: ink,
@@ -115,7 +119,10 @@ class _AdminLogPageState extends State<AdminLogPage> {
                       ),
                       subtitle: Text(
                         [
-                          'by ${users[list[i].adminId]?.fullName ?? 'admin'}',
+                          l.adminByHost(
+                            users[list[i].adminId]?.fullName ??
+                                l.adminDefaultName,
+                          ),
                           dashDate(list[i].createdAt.toLocal()),
                           if ((list[i].reason ?? '').isNotEmpty)
                             '“${list[i].reason}”',

@@ -1755,6 +1755,858 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From {price} / person'**
   String hostFromPrice(Object price);
+
+  /// No description provided for @adminConsole.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin console'**
+  String get adminConsole;
+
+  /// No description provided for @adminOverview.
+  ///
+  /// In en, this message translates to:
+  /// **'Overview'**
+  String get adminOverview;
+
+  /// No description provided for @adminHosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Hosts'**
+  String get adminHosts;
+
+  /// No description provided for @adminAllListings.
+  ///
+  /// In en, this message translates to:
+  /// **'All listings'**
+  String get adminAllListings;
+
+  /// No description provided for @adminReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get adminReports;
+
+  /// No description provided for @adminUsers.
+  ///
+  /// In en, this message translates to:
+  /// **'Users'**
+  String get adminUsers;
+
+  /// No description provided for @adminActionLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Action log'**
+  String get adminActionLog;
+
+  /// No description provided for @adminOverviewSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep AngkorGo safe and up to date.'**
+  String get adminOverviewSubtitle;
+
+  /// No description provided for @adminHostApplications.
+  ///
+  /// In en, this message translates to:
+  /// **'Host applications'**
+  String get adminHostApplications;
+
+  /// No description provided for @adminWaitingDecision.
+  ///
+  /// In en, this message translates to:
+  /// **'waiting for a decision'**
+  String get adminWaitingDecision;
+
+  /// No description provided for @adminListingsToReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Listings to review'**
+  String get adminListingsToReview;
+
+  /// No description provided for @adminNewOrEdited.
+  ///
+  /// In en, this message translates to:
+  /// **'new or edited'**
+  String get adminNewOrEdited;
+
+  /// No description provided for @adminOpenReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Open reports'**
+  String get adminOpenReports;
+
+  /// No description provided for @adminReviewsAndPlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'reviews and places'**
+  String get adminReviewsAndPlaces;
+
+  /// No description provided for @adminUserCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'{travelers} travelers · {hosts} hosts'**
+  String adminUserCounts(int travelers, int hosts);
+
+  /// No description provided for @adminSuspendedCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} suspended'**
+  String adminSuspendedCount(int count);
+
+  /// No description provided for @adminToDo.
+  ///
+  /// In en, this message translates to:
+  /// **'To do'**
+  String get adminToDo;
+
+  /// No description provided for @adminAllClear.
+  ///
+  /// In en, this message translates to:
+  /// **'All clear!'**
+  String get adminAllClear;
+
+  /// No description provided for @adminNothingWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is waiting for a decision.'**
+  String get adminNothingWaiting;
+
+  /// No description provided for @adminTodoHostApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'Host application: {name}'**
+  String adminTodoHostApplication(Object name);
+
+  /// No description provided for @adminApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'Applied {date}'**
+  String adminApplied(Object date);
+
+  /// No description provided for @adminTodoListing.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing: {name}'**
+  String adminTodoListing(Object name);
+
+  /// No description provided for @adminByHost.
+  ///
+  /// In en, this message translates to:
+  /// **'by {name}'**
+  String adminByHost(Object name);
+
+  /// No description provided for @adminUnknownHost.
+  ///
+  /// In en, this message translates to:
+  /// **'unknown host'**
+  String get adminUnknownHost;
+
+  /// No description provided for @adminTodoReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report on a {type}: {reason}'**
+  String adminTodoReport(Object type, Object reason);
+
+  /// No description provided for @adminFromUser.
+  ///
+  /// In en, this message translates to:
+  /// **'from {name}'**
+  String adminFromUser(Object name);
+
+  /// No description provided for @adminAUser.
+  ///
+  /// In en, this message translates to:
+  /// **'a user'**
+  String get adminAUser;
+
+  /// No description provided for @adminTargetReview.
+  ///
+  /// In en, this message translates to:
+  /// **'review'**
+  String get adminTargetReview;
+
+  /// No description provided for @adminTargetPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'listing'**
+  String get adminTargetPlace;
+
+  /// No description provided for @adminTargetHostApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'host application'**
+  String get adminTargetHostApplication;
+
+  /// No description provided for @adminTargetUser.
+  ///
+  /// In en, this message translates to:
+  /// **'user'**
+  String get adminTargetUser;
+
+  /// No description provided for @adminRecentDecisions.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent decisions'**
+  String get adminRecentDecisions;
+
+  /// No description provided for @adminFullLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Full log'**
+  String get adminFullLog;
+
+  /// No description provided for @adminNoDecisions.
+  ///
+  /// In en, this message translates to:
+  /// **'No decisions yet'**
+  String get adminNoDecisions;
+
+  /// No description provided for @adminDefaultName.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin'**
+  String get adminDefaultName;
+
+  /// No description provided for @adminDefaultUser.
+  ///
+  /// In en, this message translates to:
+  /// **'User'**
+  String get adminDefaultUser;
+
+  /// No description provided for @actionApproveHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved host'**
+  String get actionApproveHost;
+
+  /// No description provided for @actionRejectHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected host'**
+  String get actionRejectHost;
+
+  /// No description provided for @actionSuspendUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspended user'**
+  String get actionSuspendUser;
+
+  /// No description provided for @actionUnsuspendUser.
+  ///
+  /// In en, this message translates to:
+  /// **'Restored user'**
+  String get actionUnsuspendUser;
+
+  /// No description provided for @actionUpholdReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Upheld report'**
+  String get actionUpholdReport;
+
+  /// No description provided for @actionRejectReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected report'**
+  String get actionRejectReport;
+
+  /// No description provided for @actionPlaceApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved listing'**
+  String get actionPlaceApproved;
+
+  /// No description provided for @actionPlaceRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected listing'**
+  String get actionPlaceRejected;
+
+  /// No description provided for @actionPlaceSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspended listing'**
+  String get actionPlaceSuspended;
+
+  /// No description provided for @actionPlacePending.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing back to review'**
+  String get actionPlacePending;
+
+  /// No description provided for @adminHostsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Travelers apply to become hosts. Approving one lets them create listings.'**
+  String get adminHostsSubtitle;
+
+  /// No description provided for @adminTabWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get adminTabWaiting;
+
+  /// No description provided for @adminTabApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'Approved'**
+  String get adminTabApproved;
+
+  /// No description provided for @adminTabRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejected'**
+  String get adminTabRejected;
+
+  /// No description provided for @adminTabAllHosts.
+  ///
+  /// In en, this message translates to:
+  /// **'All hosts'**
+  String get adminTabAllHosts;
+
+  /// No description provided for @adminNoApplications.
+  ///
+  /// In en, this message translates to:
+  /// **'No applications waiting'**
+  String get adminNoApplications;
+
+  /// No description provided for @adminNoHosts.
+  ///
+  /// In en, this message translates to:
+  /// **'No hosts yet'**
+  String get adminNoHosts;
+
+  /// No description provided for @adminRejectQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject {name}?'**
+  String adminRejectQuestion(Object name);
+
+  /// No description provided for @adminRejectApplicationMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The applicant will see this reason and can apply again.'**
+  String get adminRejectApplicationMessage;
+
+  /// No description provided for @adminRejectApplicationHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Please add a real phone number'**
+  String get adminRejectApplicationHint;
+
+  /// No description provided for @adminReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject'**
+  String get adminReject;
+
+  /// No description provided for @adminApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get adminApprove;
+
+  /// No description provided for @adminApproveNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve now'**
+  String get adminApproveNow;
+
+  /// No description provided for @adminSuspend.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspend'**
+  String get adminSuspend;
+
+  /// No description provided for @adminRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore'**
+  String get adminRestore;
+
+  /// No description provided for @adminNowHost.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is now a host.'**
+  String adminNowHost(Object name);
+
+  /// No description provided for @adminApplicationRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Application rejected.'**
+  String get adminApplicationRejected;
+
+  /// No description provided for @adminSuspendQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspend {name}?'**
+  String adminSuspendQuestion(Object name);
+
+  /// No description provided for @adminThisHost.
+  ///
+  /// In en, this message translates to:
+  /// **'this host'**
+  String get adminThisHost;
+
+  /// No description provided for @adminThisUser.
+  ///
+  /// In en, this message translates to:
+  /// **'this user'**
+  String get adminThisUser;
+
+  /// No description provided for @adminSuspendHostMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Their listings are hidden from travelers and they can no longer book, review or report.'**
+  String get adminSuspendHostMessage;
+
+  /// No description provided for @adminHostRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Host restored.'**
+  String get adminHostRestored;
+
+  /// No description provided for @adminHostSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Host suspended.'**
+  String get adminHostSuspended;
+
+  /// No description provided for @adminJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined {date}'**
+  String adminJoined(Object date);
+
+  /// No description provided for @adminApplicant.
+  ///
+  /// In en, this message translates to:
+  /// **'Applicant: {name}'**
+  String adminApplicant(Object name);
+
+  /// No description provided for @adminUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'unknown'**
+  String get adminUnknown;
+
+  /// No description provided for @adminSuspendedTag.
+  ///
+  /// In en, this message translates to:
+  /// **'(suspended)'**
+  String get adminSuspendedTag;
+
+  /// No description provided for @adminReasonLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason: {reason}'**
+  String adminReasonLine(Object reason);
+
+  /// No description provided for @adminListingsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check new and edited listings before travelers see them.'**
+  String get adminListingsSubtitle;
+
+  /// No description provided for @adminTabToReview.
+  ///
+  /// In en, this message translates to:
+  /// **'To review'**
+  String get adminTabToReview;
+
+  /// No description provided for @adminSearchNameOrHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Search name or host'**
+  String get adminSearchNameOrHost;
+
+  /// No description provided for @adminNothingToReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to review'**
+  String get adminNothingToReview;
+
+  /// No description provided for @adminNiceWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Nice work!'**
+  String get adminNiceWork;
+
+  /// No description provided for @adminNoListingsHere.
+  ///
+  /// In en, this message translates to:
+  /// **'No listings here'**
+  String get adminNoListingsHere;
+
+  /// No description provided for @adminRejectListingMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The host sees this reason and can fix the listing.'**
+  String get adminRejectListingMessage;
+
+  /// No description provided for @adminSuspendListingMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The listing is hidden from travelers right away.'**
+  String get adminSuspendListingMessage;
+
+  /// No description provided for @adminRejectListingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Photos are blurry, please add clearer ones'**
+  String get adminRejectListingHint;
+
+  /// No description provided for @adminSuspendListingHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. Several reports of unsafe boats'**
+  String get adminSuspendListingHint;
+
+  /// No description provided for @adminListingLive.
+  ///
+  /// In en, this message translates to:
+  /// **'“{name}” is live.'**
+  String adminListingLive(Object name);
+
+  /// No description provided for @adminListingRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing rejected.'**
+  String get adminListingRejected;
+
+  /// No description provided for @adminListingSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Listing suspended.'**
+  String get adminListingSuspended;
+
+  /// No description provided for @adminHostLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Host: {name}'**
+  String adminHostLine(Object name);
+
+  /// No description provided for @adminNone.
+  ///
+  /// In en, this message translates to:
+  /// **'none'**
+  String get adminNone;
+
+  /// No description provided for @adminBookableMax.
+  ///
+  /// In en, this message translates to:
+  /// **'bookable (max {count})'**
+  String adminBookableMax(int count);
+
+  /// No description provided for @adminCheckMaps.
+  ///
+  /// In en, this message translates to:
+  /// **'Check on Google Maps'**
+  String get adminCheckMaps;
+
+  /// No description provided for @adminLastReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Last reason: {reason}'**
+  String adminLastReason(Object reason);
+
+  /// No description provided for @adminNoPhotos.
+  ///
+  /// In en, this message translates to:
+  /// **'No photos'**
+  String get adminNoPhotos;
+
+  /// No description provided for @adminReportsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Check what travelers and hosts flagged. Look at the reporter\'s track record before deciding.'**
+  String get adminReportsSubtitle;
+
+  /// No description provided for @adminTabOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get adminTabOpen;
+
+  /// No description provided for @adminTabUpheld.
+  ///
+  /// In en, this message translates to:
+  /// **'Upheld'**
+  String get adminTabUpheld;
+
+  /// No description provided for @adminNoOpenReports.
+  ///
+  /// In en, this message translates to:
+  /// **'No open reports'**
+  String get adminNoOpenReports;
+
+  /// No description provided for @adminCommunityGood.
+  ///
+  /// In en, this message translates to:
+  /// **'The community is behaving!'**
+  String get adminCommunityGood;
+
+  /// No description provided for @adminNothingHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing here'**
+  String get adminNothingHere;
+
+  /// No description provided for @adminUpholdDeleteQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Uphold and delete the review?'**
+  String get adminUpholdDeleteQuestion;
+
+  /// No description provided for @adminUpholdQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Uphold this report?'**
+  String get adminUpholdQuestion;
+
+  /// No description provided for @adminRejectReportQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject this report?'**
+  String get adminRejectReportQuestion;
+
+  /// No description provided for @adminUpholdReviewMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The review is deleted and every other open report on it is closed.'**
+  String get adminUpholdReviewMessage;
+
+  /// No description provided for @adminUpholdPlaceMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'After this, suspend the listing or its host if needed.'**
+  String get adminUpholdPlaceMessage;
+
+  /// No description provided for @adminRejectReportMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing changes for the reported content.'**
+  String get adminRejectReportMessage;
+
+  /// No description provided for @adminUphold.
+  ///
+  /// In en, this message translates to:
+  /// **'Uphold'**
+  String get adminUphold;
+
+  /// No description provided for @adminUpholdDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Uphold & delete review'**
+  String get adminUpholdDelete;
+
+  /// No description provided for @adminRejectReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject report'**
+  String get adminRejectReport;
+
+  /// No description provided for @adminReportUpheld.
+  ///
+  /// In en, this message translates to:
+  /// **'Report upheld.'**
+  String get adminReportUpheld;
+
+  /// No description provided for @adminReportRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Report rejected.'**
+  String get adminReportRejected;
+
+  /// No description provided for @adminSuspendListingQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspend this listing?'**
+  String get adminSuspendListingQuestion;
+
+  /// No description provided for @adminHiddenRightAway.
+  ///
+  /// In en, this message translates to:
+  /// **'It is hidden from travelers right away.'**
+  String get adminHiddenRightAway;
+
+  /// No description provided for @adminOnTarget.
+  ///
+  /// In en, this message translates to:
+  /// **'on a {type} · {date}'**
+  String adminOnTarget(Object type, Object date);
+
+  /// No description provided for @adminReportedBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Reported by {name} ({role})'**
+  String adminReportedBy(Object name, Object role);
+
+  /// No description provided for @adminLoadingTrackRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading track record…'**
+  String get adminLoadingTrackRecord;
+
+  /// No description provided for @adminTrackRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'{sent} reports sent · {upheld} upheld · {rejected} rejected'**
+  String adminTrackRecord(int sent, int upheld, int rejected);
+
+  /// No description provided for @adminRightRate.
+  ///
+  /// In en, this message translates to:
+  /// **'{rate}% were right'**
+  String adminRightRate(int rate);
+
+  /// No description provided for @adminNoteLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin note: {note}'**
+  String adminNoteLine(Object note);
+
+  /// No description provided for @adminReviewGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This review no longer exists (deleted).'**
+  String get adminReviewGone;
+
+  /// No description provided for @adminListingGone.
+  ///
+  /// In en, this message translates to:
+  /// **'This listing no longer exists.'**
+  String get adminListingGone;
+
+  /// No description provided for @adminOnPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'on {name}'**
+  String adminOnPlace(Object name);
+
+  /// No description provided for @adminAListing.
+  ///
+  /// In en, this message translates to:
+  /// **'a listing'**
+  String get adminAListing;
+
+  /// No description provided for @adminVerifiedVisitTag.
+  ///
+  /// In en, this message translates to:
+  /// **'verified visit'**
+  String get adminVerifiedVisitTag;
+
+  /// No description provided for @adminNoText.
+  ///
+  /// In en, this message translates to:
+  /// **'(no text)'**
+  String get adminNoText;
+
+  /// No description provided for @adminSuspendListing.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspend listing'**
+  String get adminSuspendListing;
+
+  /// No description provided for @adminUsersSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Everyone with an AngkorGo account.'**
+  String get adminUsersSubtitle;
+
+  /// No description provided for @adminSearchNameOrPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Search name or phone'**
+  String get adminSearchNameOrPhone;
+
+  /// No description provided for @adminFilterAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get adminFilterAll;
+
+  /// No description provided for @adminFilterTravelers.
+  ///
+  /// In en, this message translates to:
+  /// **'Travelers'**
+  String get adminFilterTravelers;
+
+  /// No description provided for @adminFilterHosts.
+  ///
+  /// In en, this message translates to:
+  /// **'Hosts'**
+  String get adminFilterHosts;
+
+  /// No description provided for @adminFilterAdmins.
+  ///
+  /// In en, this message translates to:
+  /// **'Admins'**
+  String get adminFilterAdmins;
+
+  /// No description provided for @adminSuspendedOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Suspended only'**
+  String get adminSuspendedOnly;
+
+  /// No description provided for @adminNoUsersMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No users match'**
+  String get adminNoUsersMatch;
+
+  /// No description provided for @adminSuspendUserMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'They can no longer book, review or report. If they are a host, their listings are hidden.'**
+  String get adminSuspendUserMessage;
+
+  /// No description provided for @adminUserRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'User restored.'**
+  String get adminUserRestored;
+
+  /// No description provided for @adminUserSuspended.
+  ///
+  /// In en, this message translates to:
+  /// **'User suspended.'**
+  String get adminUserSuspended;
+
+  /// No description provided for @adminNoName.
+  ///
+  /// In en, this message translates to:
+  /// **'No name'**
+  String get adminNoName;
+
+  /// No description provided for @adminYou.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} (you)'**
+  String adminYou(Object name);
+
+  /// No description provided for @adminLogSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The last 200 admin decisions. Nothing here can be edited.'**
+  String get adminLogSubtitle;
+
+  /// No description provided for @adminLogFilterReviewReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Review reports'**
+  String get adminLogFilterReviewReports;
+
+  /// No description provided for @adminLogFilterListings.
+  ///
+  /// In en, this message translates to:
+  /// **'Listings'**
+  String get adminLogFilterListings;
+
+  /// No description provided for @adminNoActions.
+  ///
+  /// In en, this message translates to:
+  /// **'No actions yet'**
+  String get adminNoActions;
 }
 
 class _AppLocalizationsDelegate

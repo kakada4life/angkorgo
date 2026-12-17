@@ -902,4 +902,480 @@ class AppLocalizationsZh extends AppLocalizations {
   String hostFromPrice(Object price) {
     return '$price 起 / 人';
   }
+
+  @override
+  String get adminConsole => '管理后台';
+
+  @override
+  String get adminOverview => '概览';
+
+  @override
+  String get adminHosts => '房东';
+
+  @override
+  String get adminAllListings => '所有房源';
+
+  @override
+  String get adminReports => '举报';
+
+  @override
+  String get adminUsers => '用户';
+
+  @override
+  String get adminActionLog => '操作日志';
+
+  @override
+  String get adminOverviewSubtitle => '让 AngkorGo 保持安全和最新。';
+
+  @override
+  String get adminHostApplications => '房东申请';
+
+  @override
+  String get adminWaitingDecision => '等待决定';
+
+  @override
+  String get adminListingsToReview => '待审核房源';
+
+  @override
+  String get adminNewOrEdited => '新建或已编辑';
+
+  @override
+  String get adminOpenReports => '未处理举报';
+
+  @override
+  String get adminReviewsAndPlaces => '评价和地点';
+
+  @override
+  String adminUserCounts(int travelers, int hosts) {
+    return '$travelers 位旅行者 · $hosts 位房东';
+  }
+
+  @override
+  String adminSuspendedCount(int count) {
+    return '$count 个已暂停';
+  }
+
+  @override
+  String get adminToDo => '待办';
+
+  @override
+  String get adminAllClear => '全部完成！';
+
+  @override
+  String get adminNothingWaiting => '没有等待决定的事项。';
+
+  @override
+  String adminTodoHostApplication(Object name) {
+    return '房东申请：$name';
+  }
+
+  @override
+  String adminApplied(Object date) {
+    return '申请于 $date';
+  }
+
+  @override
+  String adminTodoListing(Object name) {
+    return '房源：$name';
+  }
+
+  @override
+  String adminByHost(Object name) {
+    return '来自 $name';
+  }
+
+  @override
+  String get adminUnknownHost => '未知房东';
+
+  @override
+  String adminTodoReport(Object type, Object reason) {
+    return '对$type的举报：$reason';
+  }
+
+  @override
+  String adminFromUser(Object name) {
+    return '来自 $name';
+  }
+
+  @override
+  String get adminAUser => '某用户';
+
+  @override
+  String get adminTargetReview => '评价';
+
+  @override
+  String get adminTargetPlace => '房源';
+
+  @override
+  String get adminTargetHostApplication => '房东申请';
+
+  @override
+  String get adminTargetUser => '用户';
+
+  @override
+  String get adminRecentDecisions => '最近的决定';
+
+  @override
+  String get adminFullLog => '完整日志';
+
+  @override
+  String get adminNoDecisions => '暂无决定';
+
+  @override
+  String get adminDefaultName => '管理员';
+
+  @override
+  String get adminDefaultUser => '用户';
+
+  @override
+  String get actionApproveHost => '批准房东';
+
+  @override
+  String get actionRejectHost => '拒绝房东';
+
+  @override
+  String get actionSuspendUser => '暂停用户';
+
+  @override
+  String get actionUnsuspendUser => '恢复用户';
+
+  @override
+  String get actionUpholdReport => '举报成立';
+
+  @override
+  String get actionRejectReport => '驳回举报';
+
+  @override
+  String get actionPlaceApproved => '批准房源';
+
+  @override
+  String get actionPlaceRejected => '拒绝房源';
+
+  @override
+  String get actionPlaceSuspended => '暂停房源';
+
+  @override
+  String get actionPlacePending => '房源重新审核';
+
+  @override
+  String get adminHostsSubtitle => '旅行者申请成为房东。批准后即可创建房源。';
+
+  @override
+  String get adminTabWaiting => '等待中';
+
+  @override
+  String get adminTabApproved => '已批准';
+
+  @override
+  String get adminTabRejected => '已拒绝';
+
+  @override
+  String get adminTabAllHosts => '所有房东';
+
+  @override
+  String get adminNoApplications => '没有待处理的申请';
+
+  @override
+  String get adminNoHosts => '暂无房东';
+
+  @override
+  String adminRejectQuestion(Object name) {
+    return '拒绝 $name？';
+  }
+
+  @override
+  String get adminRejectApplicationMessage => '申请人会看到此原因，并可再次申请。';
+
+  @override
+  String get adminRejectApplicationHint => '例如：请填写真实的电话号码';
+
+  @override
+  String get adminReject => '拒绝';
+
+  @override
+  String get adminApprove => '批准';
+
+  @override
+  String get adminApproveNow => '立即批准';
+
+  @override
+  String get adminSuspend => '暂停';
+
+  @override
+  String get adminRestore => '恢复';
+
+  @override
+  String adminNowHost(Object name) {
+    return '$name 现在是房东了。';
+  }
+
+  @override
+  String get adminApplicationRejected => '申请已拒绝。';
+
+  @override
+  String adminSuspendQuestion(Object name) {
+    return '暂停 $name？';
+  }
+
+  @override
+  String get adminThisHost => '此房东';
+
+  @override
+  String get adminThisUser => '此用户';
+
+  @override
+  String get adminSuspendHostMessage => '其房源将对旅行者隐藏，且无法再预订、评价或举报。';
+
+  @override
+  String get adminHostRestored => '房东已恢复。';
+
+  @override
+  String get adminHostSuspended => '房东已暂停。';
+
+  @override
+  String adminJoined(Object date) {
+    return '加入于 $date';
+  }
+
+  @override
+  String adminApplicant(Object name) {
+    return '申请人：$name';
+  }
+
+  @override
+  String get adminUnknown => '未知';
+
+  @override
+  String get adminSuspendedTag => '（已暂停）';
+
+  @override
+  String adminReasonLine(Object reason) {
+    return '原因：$reason';
+  }
+
+  @override
+  String get adminListingsSubtitle => '在旅行者看到之前审核新建和编辑过的房源。';
+
+  @override
+  String get adminTabToReview => '待审核';
+
+  @override
+  String get adminSearchNameOrHost => '搜索名称或房东';
+
+  @override
+  String get adminNothingToReview => '没有待审核内容';
+
+  @override
+  String get adminNiceWork => '干得好！';
+
+  @override
+  String get adminNoListingsHere => '这里没有房源';
+
+  @override
+  String get adminRejectListingMessage => '房东会看到此原因并可以修改房源。';
+
+  @override
+  String get adminSuspendListingMessage => '该房源会立即对旅行者隐藏。';
+
+  @override
+  String get adminRejectListingHint => '例如：照片模糊，请上传更清晰的照片';
+
+  @override
+  String get adminSuspendListingHint => '例如：多次举报船只不安全';
+
+  @override
+  String adminListingLive(Object name) {
+    return '“$name”已上线。';
+  }
+
+  @override
+  String get adminListingRejected => '房源已拒绝。';
+
+  @override
+  String get adminListingSuspended => '房源已暂停。';
+
+  @override
+  String adminHostLine(Object name) {
+    return '房东：$name';
+  }
+
+  @override
+  String get adminNone => '无';
+
+  @override
+  String adminBookableMax(int count) {
+    return '可预订（最多 $count 人）';
+  }
+
+  @override
+  String get adminCheckMaps => '在 Google 地图上查看';
+
+  @override
+  String adminLastReason(Object reason) {
+    return '上次原因：$reason';
+  }
+
+  @override
+  String get adminNoPhotos => '没有照片';
+
+  @override
+  String get adminReportsSubtitle => '查看旅行者和房东举报的内容。做决定前请先查看举报人的记录。';
+
+  @override
+  String get adminTabOpen => '未处理';
+
+  @override
+  String get adminTabUpheld => '成立';
+
+  @override
+  String get adminNoOpenReports => '没有未处理的举报';
+
+  @override
+  String get adminCommunityGood => '社区秩序良好！';
+
+  @override
+  String get adminNothingHere => '这里没有内容';
+
+  @override
+  String get adminUpholdDeleteQuestion => '判定成立并删除该评价？';
+
+  @override
+  String get adminUpholdQuestion => '判定此举报成立？';
+
+  @override
+  String get adminRejectReportQuestion => '驳回此举报？';
+
+  @override
+  String get adminUpholdReviewMessage => '该评价将被删除，其他相关的未处理举报也会关闭。';
+
+  @override
+  String get adminUpholdPlaceMessage => '之后如有需要，请暂停该房源或其房东。';
+
+  @override
+  String get adminRejectReportMessage => '被举报的内容不会有任何变化。';
+
+  @override
+  String get adminUphold => '判定成立';
+
+  @override
+  String get adminUpholdDelete => '判定成立并删除评价';
+
+  @override
+  String get adminRejectReport => '驳回举报';
+
+  @override
+  String get adminReportUpheld => '举报已判定成立。';
+
+  @override
+  String get adminReportRejected => '举报已驳回。';
+
+  @override
+  String get adminSuspendListingQuestion => '暂停此房源？';
+
+  @override
+  String get adminHiddenRightAway => '会立即对旅行者隐藏。';
+
+  @override
+  String adminOnTarget(Object type, Object date) {
+    return '针对$type · $date';
+  }
+
+  @override
+  String adminReportedBy(Object name, Object role) {
+    return '举报人：$name（$role）';
+  }
+
+  @override
+  String get adminLoadingTrackRecord => '正在加载记录……';
+
+  @override
+  String adminTrackRecord(int sent, int upheld, int rejected) {
+    return '已发送 $sent 个举报 · $upheld 个成立 · $rejected 个驳回';
+  }
+
+  @override
+  String adminRightRate(int rate) {
+    return '$rate% 准确';
+  }
+
+  @override
+  String adminNoteLine(Object note) {
+    return '管理员备注：$note';
+  }
+
+  @override
+  String get adminReviewGone => '此评价已不存在（已删除）。';
+
+  @override
+  String get adminListingGone => '此房源已不存在。';
+
+  @override
+  String adminOnPlace(Object name) {
+    return '针对 $name';
+  }
+
+  @override
+  String get adminAListing => '某房源';
+
+  @override
+  String get adminVerifiedVisitTag => '已验证到访';
+
+  @override
+  String get adminNoText => '（无文字）';
+
+  @override
+  String get adminSuspendListing => '暂停房源';
+
+  @override
+  String get adminUsersSubtitle => '所有拥有 AngkorGo 账户的人。';
+
+  @override
+  String get adminSearchNameOrPhone => '搜索姓名或电话';
+
+  @override
+  String get adminFilterAll => '全部';
+
+  @override
+  String get adminFilterTravelers => '旅行者';
+
+  @override
+  String get adminFilterHosts => '房东';
+
+  @override
+  String get adminFilterAdmins => '管理员';
+
+  @override
+  String get adminSuspendedOnly => '仅显示已暂停';
+
+  @override
+  String get adminNoUsersMatch => '没有匹配的用户';
+
+  @override
+  String get adminSuspendUserMessage => '他们将无法再预订、评价或举报。如果是房东，其房源将被隐藏。';
+
+  @override
+  String get adminUserRestored => '用户已恢复。';
+
+  @override
+  String get adminUserSuspended => '用户已暂停。';
+
+  @override
+  String get adminNoName => '无姓名';
+
+  @override
+  String adminYou(Object name) {
+    return '$name（您）';
+  }
+
+  @override
+  String get adminLogSubtitle => '最近 200 条管理员决定，均不可编辑。';
+
+  @override
+  String get adminLogFilterReviewReports => '评价举报';
+
+  @override
+  String get adminLogFilterListings => '房源';
+
+  @override
+  String get adminNoActions => '暂无操作';
 }

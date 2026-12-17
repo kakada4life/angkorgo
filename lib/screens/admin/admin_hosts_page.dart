@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../data/admin_repository.dart';
+import '../../l10n/app_localizations.dart';
 import '../../models/profile.dart';
 import '../../theme/app_colors.dart';
 import '../../widgets/host/dash_widgets.dart';
@@ -37,14 +38,15 @@ class _AdminHostsPageState extends State<AdminHostsPage> {
   }
 
   Future<void> _decide(HostApplication a, bool approve) async {
+    final l = AppLocalizations.of(context);
     String? reason;
     if (!approve) {
       reason = await askDashReason(
         context,
-        title: 'Reject ${a.businessName}?',
-        message: 'The applicant will see this reason and can apply again.',
-        hint: 'e.g. Please add a real phone number',
-        confirmLabel: 'Reject',
+        title: l.adminRejectQuestion(a.businessName),
+        message: l.adminRejectApplicationMessage,
+        hint: l.adminRejectApplicationHint,
+        confirmLabel: l.adminReject,
         danger: true,
       );
       if (reason == null) return;
@@ -58,7 +60,7 @@ class _AdminHostsPageState extends State<AdminHostsPage> {
       if (!mounted) return;
       showDashMessage(
         context,
-        approve ? '${a.businessName} is now a host.' : 'Application rejected.',
+        approve ? l.adminNowHost(a.businessName) : l.adminApplicationRejected,
       );
       _reload();
     } catch (e) {
@@ -67,15 +69,14 @@ class _AdminHostsPageState extends State<AdminHostsPage> {
   }
 
   Future<void> _toggleSuspend(Profile u) async {
+    final l = AppLocalizations.of(context);
     String? reason;
     if (!u.suspended) {
       reason = await askDashReason(
         context,
-        title: 'Suspend ${u.fullName ?? 'this host'}?',
-        message:
-            'Their listings are hidden from travelers and they can no '
-            'longer book, review or report.',
-        confirmLabel: 'Suspend',
+        title: l.adminSuspendQuestion(u.fullName ?? l.adminThisHost),
+        message: l.adminSuspendHostMessage,
+        confirmLabel: l.adminSuspend,
         danger: true,
       );
       if (reason == null) return;
@@ -89,7 +90,7 @@ class _AdminHostsPageState extends State<AdminHostsPage> {
       if (!mounted) return;
       showDashMessage(
         context,
-        u.suspended ? 'Host restored.' : 'Host suspended.',
+        u.suspended ? l.adminHostRestored : l.adminHostSuspended,
       );
       _reload();
     } catch (e) {
@@ -99,21 +100,17 @@ class _AdminHostsPageState extends State<AdminHostsPage> {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const DashPageHeader(
-          title: 'Hosts',
-          subtitle:
-              'Travelers apply to become hosts. Approving one lets them '
-              'create listings.',
-        ),
+        DashPageHeader(title: l.adminHosts, subtitle: l.adminHostsSubtitle),
         DashTabs<_Tab>(
-          tabs: const {
-            _Tab.pending: 'Waiting',
-            _Tab.approved: 'Approved',
-            _Tab.rejected: 'Rejected',
-            _Tab.hosts: 'All hosts',
+          tabs: {
+            _Tab.pending: l.adminTabWaiting,
+            _Tab.approved: l.adminTabApproved,
+            _Tab.rejected: l.adminTabRejected,
+            _Tab.hosts: l.adminTabAllHosts,
           },
           selected: _tab,
           onChanged: (t) => setState(() {
@@ -133,8 +130,8 @@ class _AdminHostsPageState extends State<AdminHostsPage> {
                 child: DashEmpty(
                   icon: Icons.how_to_reg_outlined,
                   title: _tab == _Tab.pending
-                      ? 'No applications waiting'
-                      : 'Nothing here yet',
+                      ? l.adminNoApplications
+                      : l.hostNothingHereYet,
                 ),
               );
             }
@@ -168,12 +165,13 @@ class _AdminHostsPageState extends State<AdminHostsPage> {
   }
 
   Widget _hostsList(Iterable<Profile> all) {
+    final l = AppLocalizations.of(context);
     final hosts = all.where((u) => u.isHost).toList();
     if (hosts.isEmpty) {
-      return const DashCard(
+      return DashCard(
         child: DashEmpty(
           icon: Icons.storefront_outlined,
-          title: 'No hosts yet',
+          title: l.adminNoHosts,
         ),
       );
     }
@@ -192,11 +190,11 @@ class _AdminHostsPageState extends State<AdminHostsPage> {
                   style: const TextStyle(color: Colors.white),
                 ),
               ),
-              title: Text(hosts[i].fullName ?? 'Host'),
+              title: Text(hosts[i].fullName ?? l.roleHost),
               subtitle: Text(
                 [
                   if (hosts[i].phone != null) hosts[i].phone!,
-                  'Joined ${dashDate(hosts[i].createdAt.toLocal())}',
+                  l.adminJoined(dashDate(hosts[i].createdAt.toLocal())),
                 ].join(' · '),
               ),
               trailing: Wrap(
@@ -206,7 +204,9 @@ class _AdminHostsPageState extends State<AdminHostsPage> {
                   if (hosts[i].suspended) const StatusChip('suspended'),
                   TextButton(
                     onPressed: () => _toggleSuspend(hosts[i]),
-                    child: Text(hosts[i].suspended ? 'Restore' : 'Suspend'),
+                    child: Text(
+                      hosts[i].suspended ? l.adminRestore : l.adminSuspend,
+                    ),
                   ),
                 ],
               ),
@@ -232,6 +232,7 @@ class _ApplicationCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     final ink = dashInk(context);
     return DashCard(
       child: Column(
@@ -255,14 +256,14 @@ class _ApplicationCard extends StatelessWidget {
           const SizedBox(height: 6),
           DashInfoLine(
             Icons.person_outline,
-            'Applicant: ${applicant?.fullName ?? 'unknown'}'
-            '${applicant?.suspended == true ? ' (suspended)' : ''}',
+            l.adminApplicant(applicant?.fullName ?? l.adminUnknown) +
+                (applicant?.suspended == true ? ' ${l.adminSuspendedTag}' : ''),
           ),
           DashInfoLine(Icons.mail_outline, app.email),
           DashInfoLine(Icons.phone_outlined, app.phone),
           DashInfoLine(
             Icons.event_outlined,
-            'Applied ${dashDate(app.createdAt.toLocal())}',
+            l.adminApplied(dashDate(app.createdAt.toLocal())),
           ),
           if ((app.description ?? '').isNotEmpty) ...[
             const SizedBox(height: 10),
@@ -280,7 +281,7 @@ class _ApplicationCard extends StatelessWidget {
             ),
           ],
           if (app.status == 'rejected' && app.rejectReason != null)
-            DashInfoLine(Icons.block, 'Reason: ${app.rejectReason}'),
+            DashInfoLine(Icons.block, l.adminReasonLine(app.rejectReason!)),
           if (app.status == 'pending') ...[
             const SizedBox(height: 14),
             Wrap(
@@ -288,13 +289,13 @@ class _ApplicationCard extends StatelessWidget {
               runSpacing: 8,
               children: [
                 DashButton(
-                  label: 'Reject',
+                  label: l.adminReject,
                   outlined: true,
                   danger: true,
                   onPressed: onReject,
                 ),
                 DashButton(
-                  label: 'Approve',
+                  label: l.adminApprove,
                   icon: Icons.check,
                   onPressed: onApprove,
                 ),

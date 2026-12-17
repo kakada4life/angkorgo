@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../data/admin_repository.dart';
 import '../../data/auth_repository.dart';
+import '../../l10n/app_localizations.dart';
 import '../../models/profile.dart';
 import '../../theme/app_colors.dart';
 import '../../widgets/host/dash_widgets.dart';
@@ -26,15 +27,14 @@ class _AdminUsersPageState extends State<AdminUsersPage> {
   });
 
   Future<void> _toggle(Profile u) async {
+    final l = AppLocalizations.of(context);
     String? reason;
     if (!u.suspended) {
       reason = await askDashReason(
         context,
-        title: 'Suspend ${u.fullName ?? 'this user'}?',
-        message:
-            'They can no longer book, review or report. If they are a host, '
-            'their listings are hidden.',
-        confirmLabel: 'Suspend',
+        title: l.adminSuspendQuestion(u.fullName ?? l.adminThisUser),
+        message: l.adminSuspendUserMessage,
+        confirmLabel: l.adminSuspend,
         danger: true,
       );
       if (reason == null) return;
@@ -48,7 +48,7 @@ class _AdminUsersPageState extends State<AdminUsersPage> {
       if (!mounted) return;
       showDashMessage(
         context,
-        u.suspended ? 'User restored.' : 'User suspended.',
+        u.suspended ? l.adminUserRestored : l.adminUserSuspended,
       );
       _reload();
     } catch (e) {
@@ -59,13 +59,11 @@ class _AdminUsersPageState extends State<AdminUsersPage> {
   @override
   Widget build(BuildContext context) {
     final me = AuthRepository.currentUserId;
+    final l = AppLocalizations.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const DashPageHeader(
-          title: 'Users',
-          subtitle: 'Everyone with an AngkorGo account.',
-        ),
+        DashPageHeader(title: l.adminUsers, subtitle: l.adminUsersSubtitle),
         Wrap(
           spacing: 10,
           runSpacing: 10,
@@ -76,7 +74,7 @@ class _AdminUsersPageState extends State<AdminUsersPage> {
               child: TextField(
                 onChanged: (v) => setState(() => _query = v.toLowerCase()),
                 decoration: InputDecoration(
-                  hintText: 'Search name or phone',
+                  hintText: l.adminSearchNameOrPhone,
                   prefixIcon: const Icon(Icons.search),
                   isDense: true,
                   filled: true,
@@ -92,11 +90,11 @@ class _AdminUsersPageState extends State<AdminUsersPage> {
                 ),
               ),
             ),
-            for (final (value, label) in const [
-              (null, 'All'),
-              ('traveler', 'Travelers'),
-              ('host', 'Hosts'),
-              ('admin', 'Admins'),
+            for (final (value, label) in [
+              (null, l.adminFilterAll),
+              ('traveler', l.adminFilterTravelers),
+              ('host', l.adminFilterHosts),
+              ('admin', l.adminFilterAdmins),
             ])
               ChoiceChip(
                 label: Text(label),
@@ -105,7 +103,7 @@ class _AdminUsersPageState extends State<AdminUsersPage> {
                 onSelected: (_) => setState(() => _role = value),
               ),
             FilterChip(
-              label: const Text('Suspended only'),
+              label: Text(l.adminSuspendedOnly),
               selected: _onlySuspended,
               selectedColor: AppColors.saffron100,
               onSelected: (v) => setState(() => _onlySuspended = v),
@@ -127,10 +125,10 @@ class _AdminUsersPageState extends State<AdminUsersPage> {
                 )
                 .toList();
             if (list.isEmpty) {
-              return const DashCard(
+              return DashCard(
                 child: DashEmpty(
                   icon: Icons.person_search,
-                  title: 'No users match',
+                  title: l.adminNoUsersMatch,
                 ),
               );
             }
@@ -168,8 +166,9 @@ class _UserRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     final ink = dashInk(context);
-    final name = user.fullName ?? 'No name';
+    final name = user.fullName ?? l.adminNoName;
     final roleColor = switch (user.role) {
       'admin' => AppColors.cityNeon,
       'host' => AppColors.seaside,
@@ -195,7 +194,7 @@ class _UserRow extends StatelessWidget {
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
                   Text(
-                    isMe ? '$name (you)' : name,
+                    isMe ? l.adminYou(name) : name,
                     style: GoogleFonts.workSans(
                       fontWeight: FontWeight.w600,
                       color: ink,
@@ -211,7 +210,7 @@ class _UserRow extends StatelessWidget {
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Text(
-                      user.role,
+                      roleLabel(l, user.role),
                       style: GoogleFonts.workSans(
                         fontSize: 11,
                         fontWeight: FontWeight.w600,
@@ -225,7 +224,7 @@ class _UserRow extends StatelessWidget {
               Text(
                 [
                   if (user.phone != null && user.phone!.isNotEmpty) user.phone!,
-                  'Joined ${dashDate(user.createdAt.toLocal())}',
+                  l.adminJoined(dashDate(user.createdAt.toLocal())),
                 ].join(' · '),
                 style: GoogleFonts.workSans(
                   fontSize: 12,
@@ -251,7 +250,7 @@ class _UserRow extends StatelessWidget {
               user.suspended ? Icons.lock_open : Icons.block,
               size: 18,
             ),
-            label: Text(user.suspended ? 'Restore' : 'Suspend'),
+            label: Text(user.suspended ? l.adminRestore : l.adminSuspend),
           );
 
     return Padding(

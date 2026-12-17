@@ -529,6 +529,39 @@ String reportReasonLabel(AppLocalizations l, String key) => switch (key) {
   _ => key,
 };
 
+/// An admin_actions.action ('approve_host', 'place_rejected'…) in the
+/// user's language.
+String adminActionLabel(AppLocalizations l, String action) => switch (action) {
+  'approve_host' => l.actionApproveHost,
+  'reject_host' => l.actionRejectHost,
+  'suspend_user' => l.actionSuspendUser,
+  'unsuspend_user' => l.actionUnsuspendUser,
+  'uphold_report' => l.actionUpholdReport,
+  'reject_report' => l.actionRejectReport,
+  'place_approved' => l.actionPlaceApproved,
+  'place_rejected' => l.actionPlaceRejected,
+  'place_suspended' => l.actionPlaceSuspended,
+  'place_pending' => l.actionPlacePending,
+  _ => action.replaceAll('_', ' '),
+};
+
+/// A target type ('review', 'place', 'user'…) in the user's language.
+String targetTypeLabel(AppLocalizations l, String type) => switch (type) {
+  'review' => l.adminTargetReview,
+  'place' => l.adminTargetPlace,
+  'host_application' => l.adminTargetHostApplication,
+  'user' => l.adminTargetUser,
+  _ => type.replaceAll('_', ' '),
+};
+
+/// A role ('traveler', 'host', 'admin') in the user's language.
+String roleLabel(AppLocalizations l, String role) => switch (role) {
+  'traveler' => l.roleTraveler,
+  'host' => l.roleHost,
+  'admin' => l.roleAdmin,
+  _ => role,
+};
+
 /// A mood key ('city', 'sea'…) in the user's language.
 String moodLabel(AppLocalizations l, String mood) => switch (mood) {
   'city' => l.moodCity,

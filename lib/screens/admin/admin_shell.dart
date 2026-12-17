@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../data/admin_repository.dart';
 import '../../data/profile_repository.dart';
+import '../../l10n/app_localizations.dart';
 import '../../widgets/host/dash_shell.dart';
 import '../host/host_settings_page.dart';
 import 'admin_hosts_page.dart';
@@ -74,24 +75,29 @@ class _AdminShellState extends State<AdminShell> {
       AdminPage.settings => const HostSettingsPage(showDeleteAccount: false),
     };
 
+    final l = AppLocalizations.of(context);
     return DashShell(
-      subtitle: 'Admin console',
+      subtitle: l.adminConsole,
       userName: _name,
       selected: _page.index,
       onSelect: (i) => go(AdminPage.values[i]),
       pageKey: _page.name,
       items: [
-        const DashNavItem(Icons.space_dashboard_outlined, 'Overview'),
-        DashNavItem(Icons.how_to_reg_outlined, 'Hosts', badge: _pendingHosts),
+        DashNavItem(Icons.space_dashboard_outlined, l.adminOverview),
+        DashNavItem(
+          Icons.how_to_reg_outlined,
+          l.adminHosts,
+          badge: _pendingHosts,
+        ),
         DashNavItem(
           Icons.storefront_outlined,
-          'All listings',
+          l.adminAllListings,
           badge: _pendingPlaces,
         ),
-        DashNavItem(Icons.flag_outlined, 'Reports', badge: _openReports),
-        const DashNavItem(Icons.people_outline, 'Users'),
-        const DashNavItem(Icons.history, 'Action log'),
-        const DashNavItem(Icons.settings_outlined, 'Settings'),
+        DashNavItem(Icons.flag_outlined, l.adminReports, badge: _openReports),
+        DashNavItem(Icons.people_outline, l.adminUsers),
+        DashNavItem(Icons.history, l.adminActionLog),
+        DashNavItem(Icons.settings_outlined, l.settings),
       ],
       child: content,
     );

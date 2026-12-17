@@ -964,4 +964,494 @@ class AppLocalizationsEn extends AppLocalizations {
   String hostFromPrice(Object price) {
     return 'From $price / person';
   }
+
+  @override
+  String get adminConsole => 'Admin console';
+
+  @override
+  String get adminOverview => 'Overview';
+
+  @override
+  String get adminHosts => 'Hosts';
+
+  @override
+  String get adminAllListings => 'All listings';
+
+  @override
+  String get adminReports => 'Reports';
+
+  @override
+  String get adminUsers => 'Users';
+
+  @override
+  String get adminActionLog => 'Action log';
+
+  @override
+  String get adminOverviewSubtitle => 'Keep AngkorGo safe and up to date.';
+
+  @override
+  String get adminHostApplications => 'Host applications';
+
+  @override
+  String get adminWaitingDecision => 'waiting for a decision';
+
+  @override
+  String get adminListingsToReview => 'Listings to review';
+
+  @override
+  String get adminNewOrEdited => 'new or edited';
+
+  @override
+  String get adminOpenReports => 'Open reports';
+
+  @override
+  String get adminReviewsAndPlaces => 'reviews and places';
+
+  @override
+  String adminUserCounts(int travelers, int hosts) {
+    return '$travelers travelers · $hosts hosts';
+  }
+
+  @override
+  String adminSuspendedCount(int count) {
+    return '$count suspended';
+  }
+
+  @override
+  String get adminToDo => 'To do';
+
+  @override
+  String get adminAllClear => 'All clear!';
+
+  @override
+  String get adminNothingWaiting => 'Nothing is waiting for a decision.';
+
+  @override
+  String adminTodoHostApplication(Object name) {
+    return 'Host application: $name';
+  }
+
+  @override
+  String adminApplied(Object date) {
+    return 'Applied $date';
+  }
+
+  @override
+  String adminTodoListing(Object name) {
+    return 'Listing: $name';
+  }
+
+  @override
+  String adminByHost(Object name) {
+    return 'by $name';
+  }
+
+  @override
+  String get adminUnknownHost => 'unknown host';
+
+  @override
+  String adminTodoReport(Object type, Object reason) {
+    return 'Report on a $type: $reason';
+  }
+
+  @override
+  String adminFromUser(Object name) {
+    return 'from $name';
+  }
+
+  @override
+  String get adminAUser => 'a user';
+
+  @override
+  String get adminTargetReview => 'review';
+
+  @override
+  String get adminTargetPlace => 'listing';
+
+  @override
+  String get adminTargetHostApplication => 'host application';
+
+  @override
+  String get adminTargetUser => 'user';
+
+  @override
+  String get adminRecentDecisions => 'Recent decisions';
+
+  @override
+  String get adminFullLog => 'Full log';
+
+  @override
+  String get adminNoDecisions => 'No decisions yet';
+
+  @override
+  String get adminDefaultName => 'Admin';
+
+  @override
+  String get adminDefaultUser => 'User';
+
+  @override
+  String get actionApproveHost => 'Approved host';
+
+  @override
+  String get actionRejectHost => 'Rejected host';
+
+  @override
+  String get actionSuspendUser => 'Suspended user';
+
+  @override
+  String get actionUnsuspendUser => 'Restored user';
+
+  @override
+  String get actionUpholdReport => 'Upheld report';
+
+  @override
+  String get actionRejectReport => 'Rejected report';
+
+  @override
+  String get actionPlaceApproved => 'Approved listing';
+
+  @override
+  String get actionPlaceRejected => 'Rejected listing';
+
+  @override
+  String get actionPlaceSuspended => 'Suspended listing';
+
+  @override
+  String get actionPlacePending => 'Listing back to review';
+
+  @override
+  String get adminHostsSubtitle =>
+      'Travelers apply to become hosts. Approving one lets them create listings.';
+
+  @override
+  String get adminTabWaiting => 'Waiting';
+
+  @override
+  String get adminTabApproved => 'Approved';
+
+  @override
+  String get adminTabRejected => 'Rejected';
+
+  @override
+  String get adminTabAllHosts => 'All hosts';
+
+  @override
+  String get adminNoApplications => 'No applications waiting';
+
+  @override
+  String get adminNoHosts => 'No hosts yet';
+
+  @override
+  String adminRejectQuestion(Object name) {
+    return 'Reject $name?';
+  }
+
+  @override
+  String get adminRejectApplicationMessage =>
+      'The applicant will see this reason and can apply again.';
+
+  @override
+  String get adminRejectApplicationHint =>
+      'e.g. Please add a real phone number';
+
+  @override
+  String get adminReject => 'Reject';
+
+  @override
+  String get adminApprove => 'Approve';
+
+  @override
+  String get adminApproveNow => 'Approve now';
+
+  @override
+  String get adminSuspend => 'Suspend';
+
+  @override
+  String get adminRestore => 'Restore';
+
+  @override
+  String adminNowHost(Object name) {
+    return '$name is now a host.';
+  }
+
+  @override
+  String get adminApplicationRejected => 'Application rejected.';
+
+  @override
+  String adminSuspendQuestion(Object name) {
+    return 'Suspend $name?';
+  }
+
+  @override
+  String get adminThisHost => 'this host';
+
+  @override
+  String get adminThisUser => 'this user';
+
+  @override
+  String get adminSuspendHostMessage =>
+      'Their listings are hidden from travelers and they can no longer book, review or report.';
+
+  @override
+  String get adminHostRestored => 'Host restored.';
+
+  @override
+  String get adminHostSuspended => 'Host suspended.';
+
+  @override
+  String adminJoined(Object date) {
+    return 'Joined $date';
+  }
+
+  @override
+  String adminApplicant(Object name) {
+    return 'Applicant: $name';
+  }
+
+  @override
+  String get adminUnknown => 'unknown';
+
+  @override
+  String get adminSuspendedTag => '(suspended)';
+
+  @override
+  String adminReasonLine(Object reason) {
+    return 'Reason: $reason';
+  }
+
+  @override
+  String get adminListingsSubtitle =>
+      'Check new and edited listings before travelers see them.';
+
+  @override
+  String get adminTabToReview => 'To review';
+
+  @override
+  String get adminSearchNameOrHost => 'Search name or host';
+
+  @override
+  String get adminNothingToReview => 'Nothing to review';
+
+  @override
+  String get adminNiceWork => 'Nice work!';
+
+  @override
+  String get adminNoListingsHere => 'No listings here';
+
+  @override
+  String get adminRejectListingMessage =>
+      'The host sees this reason and can fix the listing.';
+
+  @override
+  String get adminSuspendListingMessage =>
+      'The listing is hidden from travelers right away.';
+
+  @override
+  String get adminRejectListingHint =>
+      'e.g. Photos are blurry, please add clearer ones';
+
+  @override
+  String get adminSuspendListingHint => 'e.g. Several reports of unsafe boats';
+
+  @override
+  String adminListingLive(Object name) {
+    return '“$name” is live.';
+  }
+
+  @override
+  String get adminListingRejected => 'Listing rejected.';
+
+  @override
+  String get adminListingSuspended => 'Listing suspended.';
+
+  @override
+  String adminHostLine(Object name) {
+    return 'Host: $name';
+  }
+
+  @override
+  String get adminNone => 'none';
+
+  @override
+  String adminBookableMax(int count) {
+    return 'bookable (max $count)';
+  }
+
+  @override
+  String get adminCheckMaps => 'Check on Google Maps';
+
+  @override
+  String adminLastReason(Object reason) {
+    return 'Last reason: $reason';
+  }
+
+  @override
+  String get adminNoPhotos => 'No photos';
+
+  @override
+  String get adminReportsSubtitle =>
+      'Check what travelers and hosts flagged. Look at the reporter\'s track record before deciding.';
+
+  @override
+  String get adminTabOpen => 'Open';
+
+  @override
+  String get adminTabUpheld => 'Upheld';
+
+  @override
+  String get adminNoOpenReports => 'No open reports';
+
+  @override
+  String get adminCommunityGood => 'The community is behaving!';
+
+  @override
+  String get adminNothingHere => 'Nothing here';
+
+  @override
+  String get adminUpholdDeleteQuestion => 'Uphold and delete the review?';
+
+  @override
+  String get adminUpholdQuestion => 'Uphold this report?';
+
+  @override
+  String get adminRejectReportQuestion => 'Reject this report?';
+
+  @override
+  String get adminUpholdReviewMessage =>
+      'The review is deleted and every other open report on it is closed.';
+
+  @override
+  String get adminUpholdPlaceMessage =>
+      'After this, suspend the listing or its host if needed.';
+
+  @override
+  String get adminRejectReportMessage =>
+      'Nothing changes for the reported content.';
+
+  @override
+  String get adminUphold => 'Uphold';
+
+  @override
+  String get adminUpholdDelete => 'Uphold & delete review';
+
+  @override
+  String get adminRejectReport => 'Reject report';
+
+  @override
+  String get adminReportUpheld => 'Report upheld.';
+
+  @override
+  String get adminReportRejected => 'Report rejected.';
+
+  @override
+  String get adminSuspendListingQuestion => 'Suspend this listing?';
+
+  @override
+  String get adminHiddenRightAway => 'It is hidden from travelers right away.';
+
+  @override
+  String adminOnTarget(Object type, Object date) {
+    return 'on a $type · $date';
+  }
+
+  @override
+  String adminReportedBy(Object name, Object role) {
+    return 'Reported by $name ($role)';
+  }
+
+  @override
+  String get adminLoadingTrackRecord => 'Loading track record…';
+
+  @override
+  String adminTrackRecord(int sent, int upheld, int rejected) {
+    return '$sent reports sent · $upheld upheld · $rejected rejected';
+  }
+
+  @override
+  String adminRightRate(int rate) {
+    return '$rate% were right';
+  }
+
+  @override
+  String adminNoteLine(Object note) {
+    return 'Admin note: $note';
+  }
+
+  @override
+  String get adminReviewGone => 'This review no longer exists (deleted).';
+
+  @override
+  String get adminListingGone => 'This listing no longer exists.';
+
+  @override
+  String adminOnPlace(Object name) {
+    return 'on $name';
+  }
+
+  @override
+  String get adminAListing => 'a listing';
+
+  @override
+  String get adminVerifiedVisitTag => 'verified visit';
+
+  @override
+  String get adminNoText => '(no text)';
+
+  @override
+  String get adminSuspendListing => 'Suspend listing';
+
+  @override
+  String get adminUsersSubtitle => 'Everyone with an AngkorGo account.';
+
+  @override
+  String get adminSearchNameOrPhone => 'Search name or phone';
+
+  @override
+  String get adminFilterAll => 'All';
+
+  @override
+  String get adminFilterTravelers => 'Travelers';
+
+  @override
+  String get adminFilterHosts => 'Hosts';
+
+  @override
+  String get adminFilterAdmins => 'Admins';
+
+  @override
+  String get adminSuspendedOnly => 'Suspended only';
+
+  @override
+  String get adminNoUsersMatch => 'No users match';
+
+  @override
+  String get adminSuspendUserMessage =>
+      'They can no longer book, review or report. If they are a host, their listings are hidden.';
+
+  @override
+  String get adminUserRestored => 'User restored.';
+
+  @override
+  String get adminUserSuspended => 'User suspended.';
+
+  @override
+  String get adminNoName => 'No name';
+
+  @override
+  String adminYou(Object name) {
+    return '$name (you)';
+  }
+
+  @override
+  String get adminLogSubtitle =>
+      'The last 200 admin decisions. Nothing here can be edited.';
+
+  @override
+  String get adminLogFilterReviewReports => 'Review reports';
+
+  @override
+  String get adminLogFilterListings => 'Listings';
+
+  @override
+  String get adminNoActions => 'No actions yet';
 }

@@ -929,4 +929,494 @@ class AppLocalizationsKm extends AppLocalizations {
   String hostFromPrice(Object price) {
     return 'ចាប់ពី $price / នាក់';
   }
+
+  @override
+  String get adminConsole => 'ផ្ទាំងគ្រប់គ្រងអ្នកគ្រប់គ្រង';
+
+  @override
+  String get adminOverview => 'ទិដ្ឋភាពទូទៅ';
+
+  @override
+  String get adminHosts => 'ម្ចាស់ផ្ទះ';
+
+  @override
+  String get adminAllListings => 'បញ្ជីទាំងអស់';
+
+  @override
+  String get adminReports => 'របាយការណ៍';
+
+  @override
+  String get adminUsers => 'អ្នកប្រើប្រាស់';
+
+  @override
+  String get adminActionLog => 'កំណត់ហេតុសកម្មភាព';
+
+  @override
+  String get adminOverviewSubtitle =>
+      'រក្សា AngkorGo ឱ្យមានសុវត្ថិភាព និងទាន់សម័យ។';
+
+  @override
+  String get adminHostApplications => 'ពាក្យស្នើសុំធ្វើម្ចាស់ផ្ទះ';
+
+  @override
+  String get adminWaitingDecision => 'កំពុងរង់ចាំការសម្រេច';
+
+  @override
+  String get adminListingsToReview => 'បញ្ជីត្រូវពិនិត្យ';
+
+  @override
+  String get adminNewOrEdited => 'ថ្មី ឬបានកែ';
+
+  @override
+  String get adminOpenReports => 'របាយការណ៍បើកចំហ';
+
+  @override
+  String get adminReviewsAndPlaces => 'ការវាយតម្លៃ និងកន្លែង';
+
+  @override
+  String adminUserCounts(int travelers, int hosts) {
+    return 'អ្នកដំណើរ $travelers · ម្ចាស់ផ្ទះ $hosts';
+  }
+
+  @override
+  String adminSuspendedCount(int count) {
+    return 'បានផ្អាក $count';
+  }
+
+  @override
+  String get adminToDo => 'ត្រូវធ្វើ';
+
+  @override
+  String get adminAllClear => 'គ្មានអ្វីត្រូវធ្វើ!';
+
+  @override
+  String get adminNothingWaiting => 'គ្មានអ្វីកំពុងរង់ចាំការសម្រេចទេ។';
+
+  @override
+  String adminTodoHostApplication(Object name) {
+    return 'ពាក្យស្នើសុំធ្វើម្ចាស់ផ្ទះ៖ $name';
+  }
+
+  @override
+  String adminApplied(Object date) {
+    return 'បានដាក់ពាក្យ $date';
+  }
+
+  @override
+  String adminTodoListing(Object name) {
+    return 'បញ្ជី៖ $name';
+  }
+
+  @override
+  String adminByHost(Object name) {
+    return 'ដោយ $name';
+  }
+
+  @override
+  String get adminUnknownHost => 'ម្ចាស់ផ្ទះមិនស្គាល់';
+
+  @override
+  String adminTodoReport(Object type, Object reason) {
+    return 'របាយការណ៍លើ$type៖ $reason';
+  }
+
+  @override
+  String adminFromUser(Object name) {
+    return 'ពី $name';
+  }
+
+  @override
+  String get adminAUser => 'អ្នកប្រើម្នាក់';
+
+  @override
+  String get adminTargetReview => 'ការវាយតម្លៃ';
+
+  @override
+  String get adminTargetPlace => 'បញ្ជី';
+
+  @override
+  String get adminTargetHostApplication => 'ពាក្យស្នើសុំធ្វើម្ចាស់ផ្ទះ';
+
+  @override
+  String get adminTargetUser => 'អ្នកប្រើ';
+
+  @override
+  String get adminRecentDecisions => 'ការសម្រេចថ្មីៗ';
+
+  @override
+  String get adminFullLog => 'កំណត់ហេតុពេញ';
+
+  @override
+  String get adminNoDecisions => 'មិនទាន់មានការសម្រេច';
+
+  @override
+  String get adminDefaultName => 'អ្នកគ្រប់គ្រង';
+
+  @override
+  String get adminDefaultUser => 'អ្នកប្រើ';
+
+  @override
+  String get actionApproveHost => 'បានអនុម័តម្ចាស់ផ្ទះ';
+
+  @override
+  String get actionRejectHost => 'បានបដិសេធម្ចាស់ផ្ទះ';
+
+  @override
+  String get actionSuspendUser => 'បានផ្អាកអ្នកប្រើ';
+
+  @override
+  String get actionUnsuspendUser => 'បានស្ដារអ្នកប្រើ';
+
+  @override
+  String get actionUpholdReport => 'បានគាំទ្ររបាយការណ៍';
+
+  @override
+  String get actionRejectReport => 'បានបដិសេធរបាយការណ៍';
+
+  @override
+  String get actionPlaceApproved => 'បានអនុម័តបញ្ជី';
+
+  @override
+  String get actionPlaceRejected => 'បានបដិសេធបញ្ជី';
+
+  @override
+  String get actionPlaceSuspended => 'បានផ្អាកបញ្ជី';
+
+  @override
+  String get actionPlacePending => 'បញ្ជីត្រឡប់ទៅពិនិត្យវិញ';
+
+  @override
+  String get adminHostsSubtitle =>
+      'អ្នកដំណើរដាក់ពាក្យធ្វើជាម្ចាស់ផ្ទះ។ ការអនុម័តអនុញ្ញាតឱ្យពួកគេបង្កើតបញ្ជី។';
+
+  @override
+  String get adminTabWaiting => 'កំពុងរង់ចាំ';
+
+  @override
+  String get adminTabApproved => 'បានអនុម័ត';
+
+  @override
+  String get adminTabRejected => 'បានបដិសេធ';
+
+  @override
+  String get adminTabAllHosts => 'ម្ចាស់ផ្ទះទាំងអស់';
+
+  @override
+  String get adminNoApplications => 'គ្មានពាក្យស្នើសុំកំពុងរង់ចាំ';
+
+  @override
+  String get adminNoHosts => 'មិនទាន់មានម្ចាស់ផ្ទះ';
+
+  @override
+  String adminRejectQuestion(Object name) {
+    return 'បដិសេធ $name?';
+  }
+
+  @override
+  String get adminRejectApplicationMessage =>
+      'អ្នកដាក់ពាក្យនឹងឃើញមូលហេតុនេះ ហើយអាចដាក់ពាក្យម្ដងទៀត។';
+
+  @override
+  String get adminRejectApplicationHint => 'ឧ. សូមបន្ថែមលេខទូរស័ព្ទពិតប្រាកដ';
+
+  @override
+  String get adminReject => 'បដិសេធ';
+
+  @override
+  String get adminApprove => 'អនុម័ត';
+
+  @override
+  String get adminApproveNow => 'អនុម័តឥឡូវ';
+
+  @override
+  String get adminSuspend => 'ផ្អាក';
+
+  @override
+  String get adminRestore => 'ស្ដារ';
+
+  @override
+  String adminNowHost(Object name) {
+    return '$name ឥឡូវជាម្ចាស់ផ្ទះហើយ។';
+  }
+
+  @override
+  String get adminApplicationRejected => 'បានបដិសេធពាក្យស្នើសុំ។';
+
+  @override
+  String adminSuspendQuestion(Object name) {
+    return 'ផ្អាក $name?';
+  }
+
+  @override
+  String get adminThisHost => 'ម្ចាស់ផ្ទះនេះ';
+
+  @override
+  String get adminThisUser => 'អ្នកប្រើនេះ';
+
+  @override
+  String get adminSuspendHostMessage =>
+      'បញ្ជីរបស់ពួកគេនឹងត្រូវលាក់ពីអ្នកដំណើរ ហើយពួកគេមិនអាចកក់ វាយតម្លៃ ឬរាយការណ៍បានទៀតទេ។';
+
+  @override
+  String get adminHostRestored => 'បានស្ដារម្ចាស់ផ្ទះ។';
+
+  @override
+  String get adminHostSuspended => 'បានផ្អាកម្ចាស់ផ្ទះ។';
+
+  @override
+  String adminJoined(Object date) {
+    return 'បានចូលរួម $date';
+  }
+
+  @override
+  String adminApplicant(Object name) {
+    return 'អ្នកដាក់ពាក្យ៖ $name';
+  }
+
+  @override
+  String get adminUnknown => 'មិនស្គាល់';
+
+  @override
+  String get adminSuspendedTag => '(បានផ្អាក)';
+
+  @override
+  String adminReasonLine(Object reason) {
+    return 'មូលហេតុ៖ $reason';
+  }
+
+  @override
+  String get adminListingsSubtitle =>
+      'ពិនិត្យបញ្ជីថ្មី និងបញ្ជីដែលបានកែ មុនពេលអ្នកដំណើរមើលឃើញ។';
+
+  @override
+  String get adminTabToReview => 'ត្រូវពិនិត្យ';
+
+  @override
+  String get adminSearchNameOrHost => 'ស្វែងរកឈ្មោះ ឬម្ចាស់ផ្ទះ';
+
+  @override
+  String get adminNothingToReview => 'គ្មានអ្វីត្រូវពិនិត្យ';
+
+  @override
+  String get adminNiceWork => 'ល្អណាស់!';
+
+  @override
+  String get adminNoListingsHere => 'គ្មានបញ្ជីនៅទីនេះ';
+
+  @override
+  String get adminRejectListingMessage =>
+      'ម្ចាស់ផ្ទះនឹងឃើញមូលហេតុនេះ ហើយអាចកែបញ្ជីបាន។';
+
+  @override
+  String get adminSuspendListingMessage =>
+      'បញ្ជីនឹងត្រូវលាក់ពីអ្នកដំណើរភ្លាមៗ។';
+
+  @override
+  String get adminRejectListingHint => 'ឧ. រូបថតព្រិល សូមបន្ថែមរូបច្បាស់ជាងនេះ';
+
+  @override
+  String get adminSuspendListingHint =>
+      'ឧ. មានរបាយការណ៍ច្រើនអំពីទូកគ្មានសុវត្ថិភាព';
+
+  @override
+  String adminListingLive(Object name) {
+    return '“$name” កំពុងបង្ហាញហើយ។';
+  }
+
+  @override
+  String get adminListingRejected => 'បានបដិសេធបញ្ជី។';
+
+  @override
+  String get adminListingSuspended => 'បានផ្អាកបញ្ជី។';
+
+  @override
+  String adminHostLine(Object name) {
+    return 'ម្ចាស់ផ្ទះ៖ $name';
+  }
+
+  @override
+  String get adminNone => 'គ្មាន';
+
+  @override
+  String adminBookableMax(int count) {
+    return 'អាចកក់បាន (អតិបរមា $count)';
+  }
+
+  @override
+  String get adminCheckMaps => 'ពិនិត្យលើ Google Maps';
+
+  @override
+  String adminLastReason(Object reason) {
+    return 'មូលហេតុចុងក្រោយ៖ $reason';
+  }
+
+  @override
+  String get adminNoPhotos => 'គ្មានរូបថត';
+
+  @override
+  String get adminReportsSubtitle =>
+      'ពិនិត្យអ្វីដែលអ្នកដំណើរ និងម្ចាស់ផ្ទះបានរាយការណ៍។ មើលប្រវត្តិរបស់អ្នករាយការណ៍ មុនពេលសម្រេច។';
+
+  @override
+  String get adminTabOpen => 'បើកចំហ';
+
+  @override
+  String get adminTabUpheld => 'បានគាំទ្រ';
+
+  @override
+  String get adminNoOpenReports => 'គ្មានរបាយការណ៍បើកចំហ';
+
+  @override
+  String get adminCommunityGood => 'សហគមន៍កំពុងប្រព្រឹត្តល្អ!';
+
+  @override
+  String get adminNothingHere => 'គ្មានអ្វីនៅទីនេះ';
+
+  @override
+  String get adminUpholdDeleteQuestion => 'គាំទ្រ ហើយលុបការវាយតម្លៃ?';
+
+  @override
+  String get adminUpholdQuestion => 'គាំទ្ររបាយការណ៍នេះ?';
+
+  @override
+  String get adminRejectReportQuestion => 'បដិសេធរបាយការណ៍នេះ?';
+
+  @override
+  String get adminUpholdReviewMessage =>
+      'ការវាយតម្លៃនឹងត្រូវលុប ហើយរបាយការណ៍បើកចំហផ្សេងទៀតលើវានឹងត្រូវបិទ។';
+
+  @override
+  String get adminUpholdPlaceMessage =>
+      'បន្ទាប់ពីនេះ ផ្អាកបញ្ជី ឬម្ចាស់ផ្ទះរបស់វា ប្រសិនបើចាំបាច់។';
+
+  @override
+  String get adminRejectReportMessage =>
+      'គ្មានអ្វីផ្លាស់ប្ដូរសម្រាប់ខ្លឹមសារដែលត្រូវបានរាយការណ៍ទេ។';
+
+  @override
+  String get adminUphold => 'គាំទ្រ';
+
+  @override
+  String get adminUpholdDelete => 'គាំទ្រ និងលុបការវាយតម្លៃ';
+
+  @override
+  String get adminRejectReport => 'បដិសេធរបាយការណ៍';
+
+  @override
+  String get adminReportUpheld => 'របាយការណ៍ត្រូវបានគាំទ្រ។';
+
+  @override
+  String get adminReportRejected => 'បានបដិសេធរបាយការណ៍។';
+
+  @override
+  String get adminSuspendListingQuestion => 'ផ្អាកបញ្ជីនេះ?';
+
+  @override
+  String get adminHiddenRightAway => 'វានឹងត្រូវលាក់ពីអ្នកដំណើរភ្លាមៗ។';
+
+  @override
+  String adminOnTarget(Object type, Object date) {
+    return 'លើ$type · $date';
+  }
+
+  @override
+  String adminReportedBy(Object name, Object role) {
+    return 'រាយការណ៍ដោយ $name ($role)';
+  }
+
+  @override
+  String get adminLoadingTrackRecord => 'កំពុងផ្ទុកប្រវត្តិ…';
+
+  @override
+  String adminTrackRecord(int sent, int upheld, int rejected) {
+    return 'បានផ្ញើរបាយការណ៍ $sent · គាំទ្រ $upheld · បដិសេធ $rejected';
+  }
+
+  @override
+  String adminRightRate(int rate) {
+    return '$rate% ត្រឹមត្រូវ';
+  }
+
+  @override
+  String adminNoteLine(Object note) {
+    return 'កំណត់ចំណាំអ្នកគ្រប់គ្រង៖ $note';
+  }
+
+  @override
+  String get adminReviewGone => 'ការវាយតម្លៃនេះលែងមានទៀតហើយ (បានលុប)។';
+
+  @override
+  String get adminListingGone => 'បញ្ជីនេះលែងមានទៀតហើយ។';
+
+  @override
+  String adminOnPlace(Object name) {
+    return 'លើ $name';
+  }
+
+  @override
+  String get adminAListing => 'បញ្ជីមួយ';
+
+  @override
+  String get adminVerifiedVisitTag => 'ការមកលេងបានផ្ទៀងផ្ទាត់';
+
+  @override
+  String get adminNoText => '(គ្មានអត្ថបទ)';
+
+  @override
+  String get adminSuspendListing => 'ផ្អាកបញ្ជី';
+
+  @override
+  String get adminUsersSubtitle => 'អ្នកទាំងអស់ដែលមានគណនី AngkorGo។';
+
+  @override
+  String get adminSearchNameOrPhone => 'ស្វែងរកឈ្មោះ ឬទូរស័ព្ទ';
+
+  @override
+  String get adminFilterAll => 'ទាំងអស់';
+
+  @override
+  String get adminFilterTravelers => 'អ្នកដំណើរ';
+
+  @override
+  String get adminFilterHosts => 'ម្ចាស់ផ្ទះ';
+
+  @override
+  String get adminFilterAdmins => 'អ្នកគ្រប់គ្រង';
+
+  @override
+  String get adminSuspendedOnly => 'តែអ្នកដែលបានផ្អាក';
+
+  @override
+  String get adminNoUsersMatch => 'គ្មានអ្នកប្រើត្រូវគ្នា';
+
+  @override
+  String get adminSuspendUserMessage =>
+      'ពួកគេមិនអាចកក់ វាយតម្លៃ ឬរាយការណ៍បានទៀតទេ។ ប្រសិនបើជាម្ចាស់ផ្ទះ បញ្ជីរបស់ពួកគេនឹងត្រូវលាក់។';
+
+  @override
+  String get adminUserRestored => 'បានស្ដារអ្នកប្រើ។';
+
+  @override
+  String get adminUserSuspended => 'បានផ្អាកអ្នកប្រើ។';
+
+  @override
+  String get adminNoName => 'គ្មានឈ្មោះ';
+
+  @override
+  String adminYou(Object name) {
+    return '$name (អ្នក)';
+  }
+
+  @override
+  String get adminLogSubtitle =>
+      'ការសម្រេចចុងក្រោយ ២០០ របស់អ្នកគ្រប់គ្រង។ មិនអាចកែអ្វីនៅទីនេះបានទេ។';
+
+  @override
+  String get adminLogFilterReviewReports => 'របាយការណ៍ការវាយតម្លៃ';
+
+  @override
+  String get adminLogFilterListings => 'បញ្ជី';
+
+  @override
+  String get adminNoActions => 'មិនទាន់មានសកម្មភាព';
 }

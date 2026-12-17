@@ -66,12 +66,6 @@ class AdminAction {
     reason: m['reason'] as String?,
     createdAt: DateTime.parse(m['created_at'] as String),
   );
-
-  /// "approve_host" → "Approve host"
-  String get label {
-    final t = action.replaceAll('_', ' ');
-    return t[0].toUpperCase() + t.substring(1);
-  }
 }
 
 /// Reporter track record from admin_reporter_stats.
