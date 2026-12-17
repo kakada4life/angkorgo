@@ -34,14 +34,28 @@ create table if not exists public.profiles (
 alter table public.profiles add column if not exists suspend_reason text;
 
 -- Every new signup gets a profile automatically (role = traveler).
+-- Signing up as "Host" also sends a host application (update_04).
 create or replace function public.handle_new_user()
 returns trigger language plpgsql security definer set search_path = public as $$
+declare
+  meta       jsonb := coalesce(new.raw_user_meta_data, '{}'::jsonb);
+  business   text  := nullif(trim(meta->>'host_business_name'), '');
+  host_phone text  := nullif(trim(meta->>'host_phone'), '');
 begin
-  insert into public.profiles (user_id, full_name, created_at)
+  insert into public.profiles (user_id, full_name, phone, created_at)
   values (new.id,
-          coalesce(new.raw_user_meta_data->>'full_name', split_part(new.email, '@', 1)),
+          coalesce(meta->>'full_name', split_part(new.email, '@', 1)),
+          left(host_phone, 30),
           new.created_at)
   on conflict (user_id) do nothing;
+
+  -- Signed up as a host: send the application (admin must still approve).
+  if business is not null and host_phone is not null then
+    insert into public.host_applications (user_id, business_name, phone, email)
+    values (new.id, left(business, 100), left(host_phone, 30), new.email)
+    on conflict do nothing;
+  end if;
+
   return new;
 end $$;
 

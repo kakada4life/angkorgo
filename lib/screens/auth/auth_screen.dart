@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -9,6 +10,10 @@ import '../../theme/app_colors.dart';
 class AuthScreen extends StatefulWidget {
   const AuthScreen({super.key});
 
+  /// A message to show the next time this screen opens (set by AuthGate,
+  /// e.g. when a traveler is signed out of the web dashboard).
+  static String? notice;
+
   @override
   State<AuthScreen> createState() => _AuthScreenState();
 }
@@ -17,16 +22,46 @@ class _AuthScreenState extends State<AuthScreen> {
   final _nameCtrl = TextEditingController();
   final _emailCtrl = TextEditingController();
   final _passwordCtrl = TextEditingController();
+  final _businessCtrl = TextEditingController();
+  final _phoneCtrl = TextEditingController();
   bool _isSignUp = false;
+  // Phone app: the person picks Traveler or Host. Website: always Host,
+  // because travelers only use the phone app.
+  bool _asHost = false;
   bool _loading = false;
   bool _hidePassword = true;
   String? _error;
+
+  bool get _hostSignUp => _isSignUp && (kIsWeb || _asHost);
+
+  /// Small text under the "Create account" button.
+  String get _signUpNote {
+    if (kIsWeb) {
+      return 'An admin checks every host application, usually within a few '
+          'days. You can log in here once it is approved. '
+          'Travelers: please use the AngkorGo mobile app.';
+    }
+    if (_asHost) {
+      return 'An admin checks every host application, usually within a few '
+          'days. Until then you can use AngkorGo as a traveler.';
+    }
+    return 'Want to list your place? Choose Host above.';
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _error = AuthScreen.notice;
+    AuthScreen.notice = null;
+  }
 
   @override
   void dispose() {
     _nameCtrl.dispose();
     _emailCtrl.dispose();
     _passwordCtrl.dispose();
+    _businessCtrl.dispose();
+    _phoneCtrl.dispose();
     super.dispose();
   }
 
@@ -45,6 +80,11 @@ class _AuthScreenState extends State<AuthScreen> {
       setState(() => _error = 'Password needs at least 6 characters.');
       return;
     }
+    if (_hostSignUp &&
+        (_businessCtrl.text.trim().isEmpty || _phoneCtrl.text.trim().isEmpty)) {
+      setState(() => _error = 'Please enter your business name and phone.');
+      return;
+    }
     setState(() {
       _loading = true;
       _error = null;
@@ -55,11 +95,21 @@ class _AuthScreenState extends State<AuthScreen> {
           email: email,
           password: password,
           fullName: _nameCtrl.text,
+          businessName: _hostSignUp ? _businessCtrl.text : null,
+          phone: _hostSignUp ? _phoneCtrl.text : null,
         );
+        if (!mounted) return;
         // If email confirmation is on in Supabase, there is no session yet.
-        if (mounted && !AuthRepository.hasSession) {
-          _showMessage('Check your email to confirm your account.');
+        if (!AuthRepository.hasSession) {
+          _showMessage(
+            _hostSignUp
+                ? 'Check your email to confirm your account. '
+                      'Your host application was sent to the admin.'
+                : 'Check your email to confirm your account.',
+          );
           setState(() => _isSignUp = false);
+        } else if (_hostSignUp) {
+          _showMessage('Host application sent. An admin will review it soon.');
         }
       } else {
         await AuthRepository.signIn(email: email, password: password);
@@ -191,6 +241,47 @@ class _AuthScreenState extends State<AuthScreen> {
                     ),
                     const SizedBox(height: 20),
 
+                    // ---- Traveler or Host? (phone app only) ----
+                    if (_isSignUp && !kIsWeb) ...[
+                      Text(
+                        'I want to sign up as',
+                        style: GoogleFonts.workSans(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w600,
+                          color: AppColors.ink,
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      Container(
+                        padding: const EdgeInsets.all(4),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(24),
+                        ),
+                        child: Row(
+                          children: [
+                            _ModeTab(
+                              label: 'Traveler',
+                              active: !_asHost,
+                              onTap: () => setState(() {
+                                _asHost = false;
+                                _error = null;
+                              }),
+                            ),
+                            _ModeTab(
+                              label: 'Host',
+                              active: _asHost,
+                              onTap: () => setState(() {
+                                _asHost = true;
+                                _error = null;
+                              }),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                    ],
+
                     // ---- Fields ----
                     if (_isSignUp) ...[
                       _Field(
@@ -199,6 +290,24 @@ class _AuthScreenState extends State<AuthScreen> {
                         icon: Icons.person_outline,
                         autofill: AutofillHints.name,
                         capitalization: TextCapitalization.words,
+                      ),
+                      const SizedBox(height: 12),
+                    ],
+                    if (_hostSignUp) ...[
+                      _Field(
+                        controller: _businessCtrl,
+                        hint: 'Business name',
+                        icon: Icons.storefront_outlined,
+                        autofill: AutofillHints.organizationName,
+                        capitalization: TextCapitalization.words,
+                      ),
+                      const SizedBox(height: 12),
+                      _Field(
+                        controller: _phoneCtrl,
+                        hint: 'Phone',
+                        icon: Icons.phone_outlined,
+                        keyboard: TextInputType.phone,
+                        autofill: AutofillHints.telephoneNumber,
                       ),
                       const SizedBox(height: 12),
                     ],
@@ -295,7 +404,11 @@ class _AuthScreenState extends State<AuthScreen> {
                                 ),
                               )
                             : Text(
-                                _isSignUp ? 'Create account' : 'Log in',
+                                !_isSignUp
+                                    ? 'Log in'
+                                    : _hostSignUp
+                                    ? 'Create host account'
+                                    : 'Create account',
                                 style: GoogleFonts.workSans(
                                   fontSize: 15,
                                   fontWeight: FontWeight.w600,
@@ -306,8 +419,7 @@ class _AuthScreenState extends State<AuthScreen> {
                     if (_isSignUp) ...[
                       const SizedBox(height: 14),
                       Text(
-                        'Want to list your place? Sign up first, then apply '
-                        'as a host in Settings.',
+                        _signUpNote,
                         textAlign: TextAlign.center,
                         style: GoogleFonts.workSans(
                           fontSize: 12,
